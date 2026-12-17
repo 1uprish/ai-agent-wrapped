@@ -82,6 +82,14 @@ class RenderTests(unittest.TestCase):
         for needle in ('id="shareX"', 'id="shareIG"', "twitter.com/intent/tweet", "instagram.com", '"x_text":"', '"ig_text":"', "Beat my score:", "#AIWrapped",
                        "Share on Instagram", "share-board-link", 'id="boardLink"', "View leaderboard", "Post to board"):
             self.assertIn(needle, page)
+        # Row 2 of the share sheet: primary action, X and Instagram share one row; mode toggle is row 1.
+        act = page.index('class="share-actions"')
+        block = page[act:page.index('class="share-board"', act)]
+        for needle in ('id="shareBtn"', 'id="shareX"', 'id="shareIG"', '>X</span>', '>Instagram</span>'):
+            self.assertIn(needle, block)
+        self.assertLess(block.index('id="shareBtn"'), block.index('id="shareX"'))
+        self.assertLess(block.index('id="shareX"'), block.index('id="shareIG"'))
+        self.assertNotIn("share-socials", page)
 
     def test_full_example_keeps_dynamic_folios_and_aria(self):
         page, ids = render_html(load_fixture("full_example"))

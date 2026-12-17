@@ -816,12 +816,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 }
 @media (prefers-reduced-motion:reduce){#slide-share .sp-tab{transition:none!important}#slide-share .sp-tab:active{transform:none!important}}
 
-#slide-share .share-socials{display:none;grid-template-columns:1fr 1fr;gap:8px}
-#slide-share.share-picture .share-socials{display:grid}
-#slide-share .share-social{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;min-width:0;padding:0 8px;border-radius:13px;background:rgba(255,255,255,.085);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--ink);font-family:var(--pixel);font-weight:400;font-size:.6rem;line-height:1;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;outline:none;transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
+#slide-share .share-social{display:none;flex:1 1 0;align-items:center;justify-content:center;align-self:stretch;gap:5px;min-width:0;padding:0 8px;border-radius:15px;background:rgba(255,255,255,.085);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--ink);font-family:var(--pixel);font-weight:400;font-size:.6rem;line-height:1;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;outline:none;transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
+#slide-share.share-picture .share-social{display:inline-flex}
 #slide-share .share-social .ss-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
-#slide-share .share-social .ss-mark{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:6px;background:rgba(255,255,255,.1);color:var(--ink);font-family:var(--pixel);font-size:.52rem;line-height:1;flex:none;transition:background-color 160ms ease,color 160ms ease}
-#slide-share .share-social .ss-mark svg{display:block;width:14px;height:14px;shape-rendering:crispEdges}
+#slide-share .share-social .ss-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--ink);font-family:var(--pixel);font-size:.52rem;line-height:1;flex:none;transition:background-color 160ms ease,color 160ms ease}
+#slide-share .share-social .ss-mark svg{display:block;width:12px;height:12px;shape-rendering:crispEdges}
 #slide-share .share-social.x-cta .ss-mark{background:#fff;color:#05060c}
 #slide-share .share-social.ig-cta .ss-mark{background:radial-gradient(circle at 28% 110%,#fdf497 0%,#fd5949 45%,#d6249f 62%,#285AEB 92%);color:#fff}
 #slide-share .share-social:active{transform:scale(.97)}
@@ -830,15 +829,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   #slide-share .share-social:hover{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(216,255,62,.45);color:var(--lime)}
 }
 @media (max-width:380px) and (min-width:361px){
-  #slide-share .share-social{gap:5px;padding:0 6px;font-size:.56rem}
-  #slide-share .share-social .ss-mark{width:18px;height:18px;border-radius:5px}
-  #slide-share .share-social .ss-mark svg{width:12px;height:12px}
+  #slide-share .share-cta{font-size:.66rem;gap:5px;padding:0 6px}
+  #slide-share .share-social{gap:4px;padding:0 5px;font-size:.54rem}
+  #slide-share .share-social .ss-mark{width:16px;height:16px;border-radius:4px}
+  #slide-share .share-social .ss-mark svg{width:11px;height:11px}
 }
 @media (max-width:360px){
-  #slide-share .share-socials{gap:6px}
-  #slide-share .share-social{height:38px;padding:0 5px;gap:5px;border-radius:11px;font-size:.54rem}
-  #slide-share .share-social .ss-mark{width:18px;height:18px;border-radius:5px}
-  #slide-share .share-social .ss-mark svg{width:12px;height:12px}
+  #slide-share .share-social{flex:1 1 0;padding:0 4px;gap:3px;border-radius:13px;font-size:.5rem}
+  #slide-share .share-social .ss-mark{width:15px;height:15px;border-radius:4px}
+  #slide-share .share-social .ss-mark svg{width:10px;height:10px}
 }
 @media (prefers-reduced-motion:reduce){#slide-share .share-social{transition:none!important}#slide-share .share-social:active{transform:none!important}}
 
@@ -856,7 +855,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #slide-share .share-sheet{margin-top:auto;position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:28px;background:linear-gradient(180deg,rgba(22,26,42,.64) 0%,rgba(8,10,18,.84) 100%);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 0 0 1px rgba(255,255,255,.11),0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1);flex:none;opacity:0;transform:translateY(18px) scale(.985);transition:opacity 320ms var(--ease-out) 70ms,transform 420ms var(--ease-out) 70ms}
 #slide-share.in .share-sheet{opacity:1;transform:none}
 #slide-share .share-actions{display:flex;gap:8px;align-items:stretch}
-#slide-share .share-tabs{position:relative;flex:1 1 0;min-width:0;display:grid;grid-template-columns:1fr 1fr;height:44px;padding:3px;margin:0;border:0;border-radius:15px;background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);gap:0}
+#slide-share .share-tabs{position:relative;flex:none;width:100%;min-width:0;display:grid;grid-template-columns:1fr 1fr;height:44px;padding:3px;margin:0;border:0;border-radius:15px;background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);gap:0}
 #slide-share .share-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:12px;background:linear-gradient(180deg,#ffffff 0%,#eceef4 100%);box-shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.28);transition:transform 300ms var(--ease-out);transform:translateX(0);z-index:0;pointer-events:none}
 #slide-share.share-picture .share-thumb{transform:translateX(100%)}
 #slide-share .share-tab{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;min-width:0;padding:0 6px;border:0;border-radius:12px;background:transparent;color:rgba(242,241,234,.68);font-family:var(--pixel);font-weight:400;font-size:.72rem;line-height:1;white-space:nowrap;cursor:pointer;outline:none;box-shadow:none;transition:color 180ms ease,transform 140ms var(--ease-out),opacity .15s ease}
@@ -866,7 +865,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #slide-share .share-tab:active{transform:scale(.97)}
 #slide-share .share-tab:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 #slide-share .share-tab:disabled{opacity:.55;cursor:progress}
-#slide-share .share-cta{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 8px;border:0;border-radius:15px;background:linear-gradient(180deg,#e9ff86 0%,#d8ff3e 58%,#cbf32f 100%);color:#05060c;font-family:var(--pixel);font-weight:400;font-size:.76rem;line-height:1;letter-spacing:.005em;white-space:nowrap;cursor:pointer;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(216,255,62,.15);transition:transform 140ms var(--ease-out),filter 160ms ease}
+#slide-share .share-cta{flex:1.55 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 8px;border:0;border-radius:15px;background:linear-gradient(180deg,#e9ff86 0%,#d8ff3e 58%,#cbf32f 100%);color:#05060c;font-family:var(--pixel);font-weight:400;font-size:.76rem;line-height:1;letter-spacing:.005em;white-space:nowrap;cursor:pointer;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(216,255,62,.15);transition:transform 140ms var(--ease-out),filter 160ms ease}
 #slide-share .share-cta:active:not(:disabled){transform:scale(.97)}
 #slide-share .share-cta:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #slide-share .share-cta:disabled{opacity:.9;cursor:progress;transform:none}
@@ -923,7 +922,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 }
 @media (prefers-reduced-motion:reduce){#slide-share .share-board-btn,#slide-share .share-board-link{transition:none!important}#slide-share .share-board-btn:active:not(:disabled),#slide-share .share-board-link:active{transform:none!important}}
 
-@media (max-width:380px) and (min-width:361px){#slide-share .share-tab span{display:none}}
 @media (max-width:360px){
   #slide-share .slide-inner{padding:calc(44px + env(safe-area-inset-top,0px)) 14px calc(84px + env(safe-area-inset-bottom,0px))}
   #slide-share .eyebrow{font-size:.5rem;margin-bottom:.35rem}
@@ -934,8 +932,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   #slide-share .share-tabs{height:38px;padding:3px;border-radius:13px}
   #slide-share .share-thumb{top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:10px}
   #slide-share .share-tab{height:32px;font-size:.64rem;padding:0 4px}
-  #slide-share .share-tab span{display:none}
-  #slide-share .share-cta{height:38px;font-size:.66rem;border-radius:13px;gap:5px;padding:0 6px}
+  #slide-share .share-cta{font-size:.62rem;border-radius:13px;gap:4px;padding:0 5px}
   #slide-share .share-cta .sh-ico{width:11px;height:11px}
   #slide-share .reel-foot-head{font-size:.4rem;margin:0 2px 5px}
   #slide-share .reel-ch,#slide-share .card-chip{height:29px;padding:0 6px;gap:4px;font-size:.54rem;border-radius:8px}
@@ -1773,7 +1770,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="pr-top"><span class="pr-ico" id="prIco" style="--c:#9d8cff" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/></svg></span><span class="pr-count" id="prCount">01 / 07</span></div>
         <div class="pr-body" id="prSwap">
           <div class="verdict grad" id="prVerdict">The Delegator.</div>
-          <p class="psub" id="prSub"><built-in method copy of dict object at 0x1097d6080></p>
+          <p class="psub" id="prSub"><built-in method copy of dict object at 0x108026080></p>
           <div class="pr-score"><div class="pr-score-top"><span id="prLabel">DELEGATOR</span><b id="prPct">20.8%</b></div><div class="trait-bar"><i id="prBar" style="transform:scaleX(0.208)"></i></div></div>
         </div>
         <div class="pr-head"><span>All your sides · 7 personas</span><span>Tap to swap</span></div>
@@ -1814,19 +1811,17 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <h2 class="h2-serif">Go on, <em>brag a little.</em></h2>
         </div>
         <div class="share-sheet" id="shareSheet">
-          <div class="share-actions">
-            <div class="share-tabs" id="shareTabs" role="tablist" aria-label="Choose what to share">
-              <span class="share-thumb" aria-hidden="true"></span>
-              <button type="button" class="share-tab sel" data-mode="clip" role="tab" aria-selected="true" aria-controls="sharePreview" tabindex="0">Clip <span>0:12</span></button>
-              <button type="button" class="share-tab" data-mode="picture" role="tab" aria-selected="false" aria-controls="sharePreview" tabindex="-1">Picture <span>PNG</span></button>
-            </div>
+          <div class="share-tabs" id="shareTabs" role="tablist" aria-label="Choose what to share">
+            <span class="share-thumb" aria-hidden="true"></span>
+            <button type="button" class="share-tab sel" data-mode="clip" role="tab" aria-selected="true" aria-controls="sharePreview" tabindex="0">Clip <span>0:12</span></button>
+            <button type="button" class="share-tab" data-mode="picture" role="tab" aria-selected="false" aria-controls="sharePreview" tabindex="-1">Picture <span>PNG</span></button>
+          </div>
+          <div class="share-actions" role="group" aria-label="Share options">
             <button id="shareBtn" class="share-cta" type="button" aria-label="Share clip — 12-second recap video">
               <svg class="sh-ico" viewBox="0 0 11 11" aria-hidden="true"><rect x="4" y="0" width="3" height="1"/><rect x="3" y="1" width="5" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="1" y="9" width="11" height="1"/></svg><span id="shareBtnLabel">Share clip</span>
             </button>
-          </div>
-          <div class="share-socials" role="group" aria-label="Share your Picture with its caption and link">
-            <a id="shareX" class="share-social x-cta" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" title="Opens X with your caption and leaderboard link, and saves your Picture to attach"><span class="ss-mark" aria-hidden="true"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="0" y="0" width="2" height="1"/><rect x="9" y="0" width="2" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="8" y="1" width="3" height="1"/><rect x="1" y="2" width="3" height="1"/><rect x="7" y="2" width="3" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="6" y="3" width="3" height="1"/><rect x="3" y="4" width="5" height="1"/><rect x="4" y="5" width="3" height="1"/><rect x="3" y="6" width="5" height="1"/><rect x="2" y="7" width="3" height="1"/><rect x="6" y="7" width="3" height="1"/><rect x="1" y="8" width="3" height="1"/><rect x="7" y="8" width="3" height="1"/><rect x="0" y="9" width="3" height="1"/><rect x="8" y="9" width="3" height="1"/><rect x="0" y="10" width="2" height="1"/><rect x="9" y="10" width="2" height="1"/></g></svg></span><span class="ss-label">Share on X</span></a>
-            <a id="shareIG" class="share-social ig-cta" href="#" title="Copies your caption and leaderboard link, saves your Picture and opens Instagram"><span class="ss-mark" aria-hidden="true"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="1" width="9" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="5" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="3" y="7" width="5" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="1" y="9" width="9" height="1"/></g></svg></span><span class="ss-label">Share on Instagram</span></a>
+            <a id="shareX" class="share-social x-cta" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" aria-label="Share on X" title="Opens X with your caption and leaderboard link, and saves your Picture to attach"><span class="ss-mark" aria-hidden="true"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="0" y="0" width="2" height="1"/><rect x="9" y="0" width="2" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="8" y="1" width="3" height="1"/><rect x="1" y="2" width="3" height="1"/><rect x="7" y="2" width="3" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="6" y="3" width="3" height="1"/><rect x="3" y="4" width="5" height="1"/><rect x="4" y="5" width="3" height="1"/><rect x="3" y="6" width="5" height="1"/><rect x="2" y="7" width="3" height="1"/><rect x="6" y="7" width="3" height="1"/><rect x="1" y="8" width="3" height="1"/><rect x="7" y="8" width="3" height="1"/><rect x="0" y="9" width="3" height="1"/><rect x="8" y="9" width="3" height="1"/><rect x="0" y="10" width="2" height="1"/><rect x="9" y="10" width="2" height="1"/></g></svg></span><span class="ss-label">X</span></a>
+            <a id="shareIG" class="share-social ig-cta" href="#" aria-label="Share on Instagram" title="Copies your caption and leaderboard link, saves your Picture and opens Instagram"><span class="ss-mark" aria-hidden="true"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="1" width="9" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="5" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="3" y="7" width="5" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="1" y="9" width="9" height="1"/></g></svg></span><span class="ss-label">Instagram</span></a>
           </div>
           <div class="share-board" id="shareBoard">
             <div class="share-board-row" id="boardRow">
