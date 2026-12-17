@@ -299,6 +299,9 @@ class GenerateAndSafetyTests(unittest.TestCase):
         self.assertIn("No local token ledger found yet.", (ROOT / self.tmp_rel / "empty.html").read_text())
 
     def test_path_jail_and_tool_errors(self):
+        # rejected calls must be side-effect free: never overwrite existing wrapped data
+        guarded = [ROOT / "data" / "wrapped.json", ROOT / "data" / "days.json"]
+        before = {p: (p.read_bytes() if p.exists() else None) for p in guarded}
         # path traversal / outside-root paths are rejected with isError
         for tool, args in [
             ("render_wrapped_deck", {"out": "../../tmp/evil.html"}),
@@ -309,6 +312,8 @@ class GenerateAndSafetyTests(unittest.TestCase):
             self.assertTrue(r["isError"], tool)
             self.assertIn("inside the project folder", r["content"][0]["text"])
         self.assertFalse((ROOT.parent / "tmp" / "evil.html").exists())
+        for p, snapshot in before.items():
+            self.assertEqual(p.read_bytes() if p.exists() else None, snapshot, f"rejected tool call modified {p.name}")
 
         # missing import / missing dataset are tool errors, not crashes
         r = self.p.tool("generate_wrapped", {"imports": ["does/not/exist.json"], "use_builtins": False, "use_probes": False, "use_auto_imports": False})["result"]

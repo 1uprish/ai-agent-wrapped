@@ -219,6 +219,25 @@ footer{margin-top:84px;border-top:1.5px solid var(--ink);padding:24px 0 34px}
 .foot-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:12.5px}
 .foot-links a{color:var(--muted);text-decoration:none;transition:color .15s ease}
 @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}}
+@media (max-width:420px){
+  .wrap{width:min(1120px,calc(100% - 20px))}
+  .podium{gap:6px}
+  .podium-card{padding:12px 6px 11px}
+  .podium-card.p1{padding:16px 6px 14px;transform:translateY(-6px)}
+  .podium-name{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+  .podium-tokens b{font-size:clamp(1.05rem,5vw,1.45rem)}
+  .tool-chip{font-size:8.5px;padding:2px 4px;gap:4px;max-width:100%;white-space:normal;line-height:1.25}
+  .persona-tag{font-size:10px}
+}
+@media (max-width:360px){
+  .podium{gap:5px}
+  .podium-card{padding:11px 4px 10px}
+  .podium-card.p1{padding:15px 4px 13px}
+  .podium-name{font-size:10.5px}
+  .podium-card .pixel-ava{--sz:4px;gap:1px}
+  .tool-chip{font-size:8px;padding:2px 3px;gap:3px}
+  .persona-tag{font-size:9px}
+}
 @media (max-width:520px){
   .lb-hero{padding:52px 0 24px}
   .board{padding-top:30px}

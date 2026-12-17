@@ -351,10 +351,12 @@ def tool_render_wrapped_deck(args):
 
 
 def tool_generate_wrapped(args):
+    do_render = _bool(args.get("render"), "render", True)
+    # Validate every output path before collecting so a bad deck_out can never clobber the dataset.
+    deck_out = _resolve_inside(args.get("deck_out"), default="arcade-wrapped.html") if do_render else None
     data, data_path, days, _ = _do_collect(args)
-    if not _bool(args.get("render"), "render", True):
+    if not do_render:
         return _summary_from_data(data, data_path, days_path=days)
-    deck_out = _resolve_inside(args.get("deck_out"), default="arcade-wrapped.html")
     page, ids = render_arcade.render(data)
     deck_out.parent.mkdir(parents=True, exist_ok=True)
     deck_out.write_text(page, encoding="utf-8")
