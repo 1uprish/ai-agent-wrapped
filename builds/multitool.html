@@ -1698,7 +1698,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="pr-top"><span class="pr-ico" id="prIco" style="--c:#9d8cff" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/></svg></span><span class="pr-count" id="prCount">01 / 07</span></div>
         <div class="pr-body" id="prSwap">
           <div class="verdict grad" id="prVerdict">The Delegator.</div>
-          <p class="psub" id="prSub"><built-in method copy of dict object at 0x107c5d880></p>
+          <p class="psub" id="prSub"><built-in method copy of dict object at 0x105655900></p>
           <div class="pr-score"><div class="pr-score-top"><span id="prLabel">DELEGATOR</span><b id="prPct">20.8%</b></div><div class="trait-bar"><i id="prBar" style="transform:scaleX(0.208)"></i></div></div>
         </div>
         <div class="pr-head"><span>All your sides · 7 personas</span><span>Tap to swap</span></div>
@@ -2907,6 +2907,8 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
   var REEL_SITE = REEL_D.site || 'ai-agent-wrapped.pages.dev';
   var REEL_X_TEXT = REEL_D.x_text || '';
   var REEL_IG_TEXT = REEL_D.ig_text || '';
+  var REEL_URL = 'https://' + REEL_SITE + '/leaderboard';
+  var REEL_CAPTION = REEL_IG_TEXT || (REEL_X_TEXT ? (REEL_X_TEXT + ' ' + REEL_URL) : ('My AI Agent Wrapped ' + META.year + ' — beat my score: ' + REEL_URL));
   var REEL_TOTAL = REEL_SCENES.reduce(function(s, sc){ return s + sc.dur; }, 0);
   var REEL_TOTAL_LABEL = String(Math.round(REEL_TOTAL * 10) / 10);
   var REEL_DUR_LABEL = '0:' + (REEL_TOTAL < 10 ? '0' : '') + Math.round(REEL_TOTAL);
@@ -3436,7 +3438,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
     try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
     if(canNative){
       resetShareBtn(); setShareStatus('Opening share sheet…');
-      navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:'My year in AI, in ' + REEL_TOTAL_LABEL + ' seconds.'}).then(function(){
+      navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:REEL_CAPTION}).then(function(){
         setShareStatus('Shared.'); notifyShared();
         clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3200);
       }, function(err){
@@ -3460,7 +3462,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
       var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       if(canNative){
         resetShareBtn(); setShareStatus('Opening share sheet…');
-        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:'My year in AI.'}).then(function(){ setShareStatus('Shared.'); notifyShared(); }, function(err){ if(!err || err.name !== 'AbortError'){ downloadBlob(blob, name); setShareStatus('Frame saved to your downloads.'); notifyShared(); } else setShareStatus(defaultStatus()); });
+        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:REEL_CAPTION}).then(function(){ setShareStatus('Shared.'); notifyShared(); }, function(err){ if(!err || err.name !== 'AbortError'){ downloadBlob(blob, name); setShareStatus('Frame saved to your downloads.'); notifyShared(); } else setShareStatus(defaultStatus()); });
       } else { try{ downloadBlob(blob, name); setShareStatus('Clip recording not supported here — saved a frame.'); }catch(e){} resetShareBtn(); }
     }
     if(c.toBlob) c.toBlob(finish, 'image/png'); else { resetShareBtn(); setShareStatus('Sharing is not supported here.'); }
@@ -3483,7 +3485,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
       var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       if(canNative){
         resetShareBtn(); setShareStatus('Opening share sheet…');
-        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:'My year in AI — summary.'}).then(function(){
+        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:REEL_CAPTION}).then(function(){
           setShareStatus('Shared.'); notifyShared();
           clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3200);
         }, function(err){
@@ -3510,16 +3512,18 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
     }catch(e){}
     legacyCopyText(txt);
   }
-  function saveSocialPicture(prefix, done){
+  function makeSummaryBlob(done){
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
-    var ctx = c.getContext('2d'); if(!ctx){ done && done(false); return; }
-    try{ drawSummaryReel(ctx); }catch(e){ done && done(false); return; }
-    function finish(blob){
+    var ctx = c.getContext('2d'); if(!ctx){ done(null); return; }
+    try{ drawSummaryReel(ctx); }catch(e){ done(null); return; }
+    if(c.toBlob) c.toBlob(function(blob){ done(blob || null); }, 'image/png'); else done(null);
+  }
+  function saveSocialPicture(prefix, done){
+    makeSummaryBlob(function(blob){
       if(!blob){ done && done(false); return; }
       try{ downloadBlob(blob, 'ai-agent-wrapped-' + META.year + '-' + prefix + '.png'); done && done(true); }
       catch(e){ done && done(false); }
-    }
-    if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
+    });
   }
   function shareInstagram(){
     if(shareBusy) return;
@@ -3634,10 +3638,41 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
   // ---------- X + Instagram share shortcuts
   var shareX = byId('shareX'), shareIG = byId('shareIG');
   if(shareX){
-    shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(REEL_X_TEXT) + '&url=' + encodeURIComponent('https://' + REEL_SITE + '/leaderboard');
-    shareX.addEventListener('click', function(){
-      setShareStatus('Opening X — saving your Picture to attach…');
-      saveSocialPicture('x', function(ok){ setShareStatus(ok ? 'X opened — attach your saved Picture to the post.' : 'X opened — add your stats and hit Post.'); });
+    var xShareText = REEL_X_TEXT + ' ' + REEL_URL;
+    shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(REEL_X_TEXT) + '&url=' + encodeURIComponent(REEL_URL);
+    shareX.addEventListener('click', function(e){
+      var nativeOk = false;
+      try{ var probe = new File([new Blob(['x'], {type:'image/png'})], 'probe.png', {type:'image/png'}); nativeOk = !!(navigator.canShare && navigator.canShare({files:[probe]})); }catch(err){}
+      if(!nativeOk){
+        setShareStatus('Opening X — saving your Picture to attach…');
+        saveSocialPicture('x', function(ok){ setShareStatus(ok ? 'X opened — attach your saved Picture to the post.' : 'X opened — add your stats and hit Post.'); });
+        return;
+      }
+      e.preventDefault(); e.stopPropagation();
+      if(shareBusy) return;
+      shareBusy = true; copyCaption(xShareText); setShareStatus('Making your X card…');
+      makeSummaryBlob(function(blob){
+        shareBusy = false;
+        if(!blob){ setShareStatus('Could not make the picture.'); return; }
+        var fname = 'ai-agent-wrapped-' + META.year + '-x.png';
+        var file = null; try{ file = new File([blob], fname, {type:'image/png'}); }catch(err){}
+        var can = false; try{ can = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(err){}
+        if(!can){
+          try{ downloadBlob(blob, fname); }catch(err){}
+          try{ window.open(shareX.href, '_blank', 'noopener'); }catch(err){}
+          setShareStatus('Picture saved — attach it to your X post.');
+          return;
+        }
+        setShareStatus('Opening share sheet — pick X to post Picture + link…');
+        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:xShareText}).then(function(){
+          setShareStatus('Shared. Link text is copied as backup.'); notifyShared();
+        }, function(err){
+          if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
+          try{ downloadBlob(blob, fname); }catch(e2){}
+          try{ window.open(shareX.href, '_blank', 'noopener'); }catch(e2){}
+          setShareStatus('Picture saved — attach it to your X post.');
+        });
+      });
     });
   }
   if(shareIG) shareIG.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); shareInstagram(); });

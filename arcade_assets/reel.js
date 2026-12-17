@@ -5,6 +5,8 @@
   var REEL_SITE = REEL_D.site || 'ai-agent-wrapped.pages.dev';
   var REEL_X_TEXT = REEL_D.x_text || '';
   var REEL_IG_TEXT = REEL_D.ig_text || '';
+  var REEL_URL = 'https://' + REEL_SITE + '/leaderboard';
+  var REEL_CAPTION = REEL_IG_TEXT || (REEL_X_TEXT ? (REEL_X_TEXT + ' ' + REEL_URL) : ('My AI Agent Wrapped ' + META.year + ' — beat my score: ' + REEL_URL));
   var REEL_TOTAL = REEL_SCENES.reduce(function(s, sc){ return s + sc.dur; }, 0);
   var REEL_TOTAL_LABEL = String(Math.round(REEL_TOTAL * 10) / 10);
   var REEL_DUR_LABEL = '0:' + (REEL_TOTAL < 10 ? '0' : '') + Math.round(REEL_TOTAL);
@@ -534,7 +536,7 @@
     try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
     if(canNative){
       resetShareBtn(); setShareStatus('Opening share sheet…');
-      navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:'My year in AI, in ' + REEL_TOTAL_LABEL + ' seconds.'}).then(function(){
+      navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:REEL_CAPTION}).then(function(){
         setShareStatus('Shared.'); notifyShared();
         clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3200);
       }, function(err){
@@ -558,7 +560,7 @@
       var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       if(canNative){
         resetShareBtn(); setShareStatus('Opening share sheet…');
-        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:'My year in AI.'}).then(function(){ setShareStatus('Shared.'); notifyShared(); }, function(err){ if(!err || err.name !== 'AbortError'){ downloadBlob(blob, name); setShareStatus('Frame saved to your downloads.'); notifyShared(); } else setShareStatus(defaultStatus()); });
+        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:REEL_CAPTION}).then(function(){ setShareStatus('Shared.'); notifyShared(); }, function(err){ if(!err || err.name !== 'AbortError'){ downloadBlob(blob, name); setShareStatus('Frame saved to your downloads.'); notifyShared(); } else setShareStatus(defaultStatus()); });
       } else { try{ downloadBlob(blob, name); setShareStatus('Clip recording not supported here — saved a frame.'); }catch(e){} resetShareBtn(); }
     }
     if(c.toBlob) c.toBlob(finish, 'image/png'); else { resetShareBtn(); setShareStatus('Sharing is not supported here.'); }
@@ -581,7 +583,7 @@
       var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       if(canNative){
         resetShareBtn(); setShareStatus('Opening share sheet…');
-        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:'My year in AI — summary.'}).then(function(){
+        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:REEL_CAPTION}).then(function(){
           setShareStatus('Shared.'); notifyShared();
           clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3200);
         }, function(err){
@@ -608,16 +610,18 @@
     }catch(e){}
     legacyCopyText(txt);
   }
-  function saveSocialPicture(prefix, done){
+  function makeSummaryBlob(done){
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
-    var ctx = c.getContext('2d'); if(!ctx){ done && done(false); return; }
-    try{ drawSummaryReel(ctx); }catch(e){ done && done(false); return; }
-    function finish(blob){
+    var ctx = c.getContext('2d'); if(!ctx){ done(null); return; }
+    try{ drawSummaryReel(ctx); }catch(e){ done(null); return; }
+    if(c.toBlob) c.toBlob(function(blob){ done(blob || null); }, 'image/png'); else done(null);
+  }
+  function saveSocialPicture(prefix, done){
+    makeSummaryBlob(function(blob){
       if(!blob){ done && done(false); return; }
       try{ downloadBlob(blob, 'ai-agent-wrapped-' + META.year + '-' + prefix + '.png'); done && done(true); }
       catch(e){ done && done(false); }
-    }
-    if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
+    });
   }
   function shareInstagram(){
     if(shareBusy) return;
@@ -732,10 +736,41 @@
   // ---------- X + Instagram share shortcuts
   var shareX = byId('shareX'), shareIG = byId('shareIG');
   if(shareX){
-    shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(REEL_X_TEXT) + '&url=' + encodeURIComponent('https://' + REEL_SITE + '/leaderboard');
-    shareX.addEventListener('click', function(){
-      setShareStatus('Opening X — saving your Picture to attach…');
-      saveSocialPicture('x', function(ok){ setShareStatus(ok ? 'X opened — attach your saved Picture to the post.' : 'X opened — add your stats and hit Post.'); });
+    var xShareText = REEL_X_TEXT + ' ' + REEL_URL;
+    shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(REEL_X_TEXT) + '&url=' + encodeURIComponent(REEL_URL);
+    shareX.addEventListener('click', function(e){
+      var nativeOk = false;
+      try{ var probe = new File([new Blob(['x'], {type:'image/png'})], 'probe.png', {type:'image/png'}); nativeOk = !!(navigator.canShare && navigator.canShare({files:[probe]})); }catch(err){}
+      if(!nativeOk){
+        setShareStatus('Opening X — saving your Picture to attach…');
+        saveSocialPicture('x', function(ok){ setShareStatus(ok ? 'X opened — attach your saved Picture to the post.' : 'X opened — add your stats and hit Post.'); });
+        return;
+      }
+      e.preventDefault(); e.stopPropagation();
+      if(shareBusy) return;
+      shareBusy = true; copyCaption(xShareText); setShareStatus('Making your X card…');
+      makeSummaryBlob(function(blob){
+        shareBusy = false;
+        if(!blob){ setShareStatus('Could not make the picture.'); return; }
+        var fname = 'ai-agent-wrapped-' + META.year + '-x.png';
+        var file = null; try{ file = new File([blob], fname, {type:'image/png'}); }catch(err){}
+        var can = false; try{ can = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(err){}
+        if(!can){
+          try{ downloadBlob(blob, fname); }catch(err){}
+          try{ window.open(shareX.href, '_blank', 'noopener'); }catch(err){}
+          setShareStatus('Picture saved — attach it to your X post.');
+          return;
+        }
+        setShareStatus('Opening share sheet — pick X to post Picture + link…');
+        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:xShareText}).then(function(){
+          setShareStatus('Shared. Link text is copied as backup.'); notifyShared();
+        }, function(err){
+          if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
+          try{ downloadBlob(blob, fname); }catch(e2){}
+          try{ window.open(shareX.href, '_blank', 'noopener'); }catch(e2){}
+          setShareStatus('Picture saved — attach it to your X post.');
+        });
+      });
     });
   }
   if(shareIG) shareIG.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); shareInstagram(); });
