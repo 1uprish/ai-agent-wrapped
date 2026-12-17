@@ -796,15 +796,21 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #slide-share .share-status{min-height:2.5em;font-size:.44rem}
 }
 
-#slide-share .share-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-#slide-share .share-socials{display:flex;gap:6px;flex:none;margin-top:-3px}
-#slide-share .x-cta,#slide-share .ig-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;border-radius:10px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--ink);font-family:var(--pixel);font-weight:400;font-size:.66rem;line-height:1;text-decoration:none;outline:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease}
-#slide-share .x-cta::before,#slide-share .ig-cta::before{content:"";position:absolute;inset:-7px;border-radius:14px}
-#slide-share .x-cta:active,#slide-share .ig-cta:active{transform:scale(.95)}
-#slide-share .x-cta:focus-visible,#slide-share .ig-cta:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-@media (hover:hover) and (pointer:fine){#slide-share .x-cta:hover,#slide-share .ig-cta:hover{background:rgba(255,255,255,.13);color:var(--lime)}}
-@media (max-width:360px){#slide-share .x-cta,#slide-share .ig-cta{width:30px;height:28px;border-radius:9px;font-size:.6rem}}
-@media (prefers-reduced-motion:reduce){#slide-share .x-cta,#slide-share .ig-cta{transition:none!important}#slide-share .x-cta:active,#slide-share .ig-cta:active{transform:none!important}}
+#slide-share .share-socials{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#slide-share .share-social{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;min-width:0;padding:0 8px;border-radius:13px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:var(--ink);font-family:var(--pixel);font-weight:400;font-size:.68rem;line-height:1;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;outline:none;transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
+#slide-share .share-social .ss-mark{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:6px;background:rgba(255,255,255,.1);color:var(--ink);font-family:var(--pixel);font-size:.52rem;line-height:1;flex:none;transition:background-color 160ms ease,color 160ms ease}
+#slide-share .share-social:active{transform:scale(.97)}
+#slide-share .share-social:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  #slide-share .share-social:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(216,255,62,.45);color:var(--lime)}
+  #slide-share .share-social:hover .ss-mark{background:rgba(216,255,62,.16);color:var(--lime)}
+}
+@media (max-width:360px){
+  #slide-share .share-socials{gap:6px}
+  #slide-share .share-social{height:38px;padding:0 6px;gap:5px;border-radius:11px;font-size:.6rem}
+  #slide-share .share-social .ss-mark{width:18px;height:18px;border-radius:5px;font-size:.46rem}
+}
+@media (prefers-reduced-motion:reduce){#slide-share .share-social{transition:none!important}#slide-share .share-social:active{transform:none!important}}
 
 /* ============ share page — screen-matched preview + floating glass tray ============ */
 #slide-share{overflow:hidden}
@@ -1351,7 +1357,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="pr-top"><span class="pr-ico" id="prIco" style="--c:#ff8a5c" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/></svg></span><span class="pr-count" id="prCount">01 / 07</span></div>
         <div class="pr-body" id="prSwap">
           <div class="verdict grad" id="prVerdict">The Marathoner.</div>
-          <p class="psub" id="prSub"><built-in method copy of dict object at 0x10761d340></p>
+          <p class="psub" id="prSub"><built-in method copy of dict object at 0x1064891c0></p>
           <div class="pr-score"><div class="pr-score-top"><span id="prLabel">MARATHONER</span><b id="prPct">46.3%</b></div><div class="trait-bar"><i id="prBar" style="transform:scaleX(0.463)"></i></div></div>
         </div>
         <div class="pr-head"><span>All your sides · 7 personas</span><span>Tap to swap</span></div>
@@ -1381,13 +1387,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       </div>
       <div class="share-content">
         <div class="share-head">
-          <div class="share-head-row">
-            <p class="eyebrow"><span class="folio">13</span><span>That's a wrap</span></p>
-            <div class="share-socials">
-              <a id="shareX" class="x-cta" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X — attach your saved Picture for the full flex">X</a>
-              <a id="shareIG" class="ig-cta" href="#" aria-label="Share to Instagram — saves your Picture and copies the caption" title="Share to Instagram — saves your Picture, copies the caption">IG</a>
-            </div>
-          </div>
+          <p class="eyebrow"><span class="folio">13</span><span>That's a wrap</span></p>
           <h2 class="h2-serif">Go on, <em>brag a little.</em></h2>
         </div>
         <div class="share-sheet" id="shareSheet">
@@ -1400,6 +1400,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
             <button id="shareBtn" class="share-cta" type="button" aria-label="Share clip — 12-second recap video">
               <svg class="sh-ico" viewBox="0 0 11 11" aria-hidden="true"><rect x="4" y="0" width="3" height="1"/><rect x="3" y="1" width="5" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="1" y="9" width="11" height="1"/></svg><span id="shareBtnLabel">Share clip</span>
             </button>
+          </div>
+          <div class="share-socials" role="group" aria-label="Share your recap on social">
+            <a id="shareX" class="share-social x-cta" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" title="Opens X with your stats and saves your Picture to attach"><span class="ss-mark" aria-hidden="true">X</span><span>Share on X</span></a>
+            <a id="shareIG" class="share-social ig-cta" href="#" title="Saves your Picture, copies the caption and opens Instagram — or the native share sheet on mobile"><span class="ss-mark" aria-hidden="true">IG</span><span>Share to IG</span></a>
           </div>
           <div class="share-board" id="shareBoard">
             <label class="sr-only" for="boardName">Leaderboard handle</label>
@@ -3152,6 +3156,30 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
     }
     if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
   }
+  function legacyCopyText(txt){
+    try{
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} ta.remove(); return ok;
+    }catch(e){ return false; }
+  }
+  function copyCaption(txt){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).catch(function(){ legacyCopyText(txt); }); return; }
+    }catch(e){}
+    legacyCopyText(txt);
+  }
+  function saveSocialPicture(prefix, done){
+    var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
+    var ctx = c.getContext('2d'); if(!ctx){ done && done(false); return; }
+    try{ drawSummaryReel(ctx); }catch(e){ done && done(false); return; }
+    function finish(blob){
+      if(!blob){ done && done(false); return; }
+      try{ downloadBlob(blob, 'ai-agent-wrapped-' + META.year + '-' + prefix + '.png'); done && done(true); }
+      catch(e){ done && done(false); }
+    }
+    if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
+  }
   function shareInstagram(){
     if(shareBusy) return;
     clearTimeout(statusTimer);
@@ -3162,7 +3190,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
     shareBusy = true; setTabsDisabled(true);
     if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
     setShareStatus('Making your Instagram card…');
-    try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cap).catch(function(){}); }catch(e){}
+    copyCaption(cap);
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
     var ctx = c.getContext('2d');
     if(!ctx){ resetShareBtn(); setShareStatus('Sharing is not supported here.'); return; }
@@ -3179,10 +3207,10 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
           clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3400);
         }, function(err){
           if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
-          try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it on Instagram.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
+          try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it to IG.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
         });
       } else {
-        try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it on Instagram.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
+        try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it to IG.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
         resetShareBtn();
       }
     }
@@ -3266,7 +3294,10 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
   var shareX = byId('shareX'), shareIG = byId('shareIG');
   if(shareX){
     shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(REEL_X_TEXT) + '&url=' + encodeURIComponent('https://' + REEL_SITE + '/leaderboard');
-    shareX.addEventListener('click', function(){ setShareStatus('X opened — attach your saved Picture for the full flex.'); });
+    shareX.addEventListener('click', function(){
+      setShareStatus('Opening X — saving your Picture to attach…');
+      saveSocialPicture('x', function(ok){ setShareStatus(ok ? 'X opened — attach your saved Picture to the post.' : 'X opened — add your stats and hit Post.'); });
+    });
   }
   if(shareIG) shareIG.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); shareInstagram(); });
 

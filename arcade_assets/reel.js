@@ -595,6 +595,30 @@
     }
     if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
   }
+  function legacyCopyText(txt){
+    try{
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} ta.remove(); return ok;
+    }catch(e){ return false; }
+  }
+  function copyCaption(txt){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).catch(function(){ legacyCopyText(txt); }); return; }
+    }catch(e){}
+    legacyCopyText(txt);
+  }
+  function saveSocialPicture(prefix, done){
+    var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
+    var ctx = c.getContext('2d'); if(!ctx){ done && done(false); return; }
+    try{ drawSummaryReel(ctx); }catch(e){ done && done(false); return; }
+    function finish(blob){
+      if(!blob){ done && done(false); return; }
+      try{ downloadBlob(blob, 'ai-agent-wrapped-' + META.year + '-' + prefix + '.png'); done && done(true); }
+      catch(e){ done && done(false); }
+    }
+    if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
+  }
   function shareInstagram(){
     if(shareBusy) return;
     clearTimeout(statusTimer);
@@ -605,7 +629,7 @@
     shareBusy = true; setTabsDisabled(true);
     if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
     setShareStatus('Making your Instagram card…');
-    try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cap).catch(function(){}); }catch(e){}
+    copyCaption(cap);
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
     var ctx = c.getContext('2d');
     if(!ctx){ resetShareBtn(); setShareStatus('Sharing is not supported here.'); return; }
@@ -622,10 +646,10 @@
           clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3400);
         }, function(err){
           if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
-          try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it on Instagram.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
+          try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it to IG.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
         });
       } else {
-        try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it on Instagram.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
+        try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it to IG.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
         resetShareBtn();
       }
     }
@@ -709,7 +733,10 @@
   var shareX = byId('shareX'), shareIG = byId('shareIG');
   if(shareX){
     shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(REEL_X_TEXT) + '&url=' + encodeURIComponent('https://' + REEL_SITE + '/leaderboard');
-    shareX.addEventListener('click', function(){ setShareStatus('X opened — attach your saved Picture for the full flex.'); });
+    shareX.addEventListener('click', function(){
+      setShareStatus('Opening X — saving your Picture to attach…');
+      saveSocialPicture('x', function(ok){ setShareStatus(ok ? 'X opened — attach your saved Picture to the post.' : 'X opened — add your stats and hit Post.'); });
+    });
   }
   if(shareIG) shareIG.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); shareInstagram(); });
 

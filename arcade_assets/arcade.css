@@ -787,15 +787,21 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #slide-share .share-status{min-height:2.5em;font-size:.44rem}
 }
 
-#slide-share .share-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-#slide-share .share-socials{display:flex;gap:6px;flex:none;margin-top:-3px}
-#slide-share .x-cta,#slide-share .ig-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;border-radius:10px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--ink);font-family:var(--pixel);font-weight:400;font-size:.66rem;line-height:1;text-decoration:none;outline:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease}
-#slide-share .x-cta::before,#slide-share .ig-cta::before{content:"";position:absolute;inset:-7px;border-radius:14px}
-#slide-share .x-cta:active,#slide-share .ig-cta:active{transform:scale(.95)}
-#slide-share .x-cta:focus-visible,#slide-share .ig-cta:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-@media (hover:hover) and (pointer:fine){#slide-share .x-cta:hover,#slide-share .ig-cta:hover{background:rgba(255,255,255,.13);color:var(--lime)}}
-@media (max-width:360px){#slide-share .x-cta,#slide-share .ig-cta{width:30px;height:28px;border-radius:9px;font-size:.6rem}}
-@media (prefers-reduced-motion:reduce){#slide-share .x-cta,#slide-share .ig-cta{transition:none!important}#slide-share .x-cta:active,#slide-share .ig-cta:active{transform:none!important}}
+#slide-share .share-socials{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#slide-share .share-social{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;min-width:0;padding:0 8px;border-radius:13px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:var(--ink);font-family:var(--pixel);font-weight:400;font-size:.68rem;line-height:1;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;outline:none;transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
+#slide-share .share-social .ss-mark{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:6px;background:rgba(255,255,255,.1);color:var(--ink);font-family:var(--pixel);font-size:.52rem;line-height:1;flex:none;transition:background-color 160ms ease,color 160ms ease}
+#slide-share .share-social:active{transform:scale(.97)}
+#slide-share .share-social:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  #slide-share .share-social:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(216,255,62,.45);color:var(--lime)}
+  #slide-share .share-social:hover .ss-mark{background:rgba(216,255,62,.16);color:var(--lime)}
+}
+@media (max-width:360px){
+  #slide-share .share-socials{gap:6px}
+  #slide-share .share-social{height:38px;padding:0 6px;gap:5px;border-radius:11px;font-size:.6rem}
+  #slide-share .share-social .ss-mark{width:18px;height:18px;border-radius:5px;font-size:.46rem}
+}
+@media (prefers-reduced-motion:reduce){#slide-share .share-social{transition:none!important}#slide-share .share-social:active{transform:none!important}}
 
 /* ============ share page — screen-matched preview + floating glass tray ============ */
 #slide-share{overflow:hidden}

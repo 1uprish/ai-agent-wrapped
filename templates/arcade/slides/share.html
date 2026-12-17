@@ -4,13 +4,7 @@
       </div>
       <div class="share-content">
         <div class="share-head">
-          <div class="share-head-row">
-            <p class="eyebrow"><span class="folio">{{ folio }}</span><span>That's a wrap</span></p>
-            <div class="share-socials">
-              <a id="shareX" class="x-cta" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X — attach your saved Picture for the full flex">X</a>
-              <a id="shareIG" class="ig-cta" href="#" aria-label="Share to Instagram — saves your Picture and copies the caption" title="Share to Instagram — saves your Picture, copies the caption">IG</a>
-            </div>
-          </div>
+          <p class="eyebrow"><span class="folio">{{ folio }}</span><span>That's a wrap</span></p>
           <h2 class="h2-serif">Go on, <em>brag a little.</em></h2>
         </div>
         <div class="share-sheet" id="shareSheet">
@@ -23,6 +17,10 @@
             <button id="shareBtn" class="share-cta" type="button" aria-label="Share clip — {{ v.dur }}-second recap video">
               <svg class="sh-ico" viewBox="0 0 11 11" aria-hidden="true"><rect x="4" y="0" width="3" height="1"/><rect x="3" y="1" width="5" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="1" y="9" width="11" height="1"/></svg><span id="shareBtnLabel">Share clip</span>
             </button>
+          </div>
+          <div class="share-socials" role="group" aria-label="Share your recap on social">
+            <a id="shareX" class="share-social x-cta" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" title="Opens X with your stats and saves your Picture to attach"><span class="ss-mark" aria-hidden="true">X</span><span>Share on X</span></a>
+            <a id="shareIG" class="share-social ig-cta" href="#" title="Saves your Picture, copies the caption and opens Instagram — or the native share sheet on mobile"><span class="ss-mark" aria-hidden="true">IG</span><span>Share to IG</span></a>
           </div>
           {% if v.board %}
           <div class="share-board" id="shareBoard">
