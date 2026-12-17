@@ -82,7 +82,7 @@ button{font:inherit;color:inherit}
 .link-quiet:active{transform:translateY(1px)}
 
 /* hero */
-.hero{padding:104px 0 0}
+.hero{padding:80px 0 0}
 .hero-copy{max-width:720px;margin:0 auto;text-align:center}
 h1{margin:0;font-family:var(--serif);font-size:clamp(2.8rem,6.6vw,4.7rem);line-height:1.03;letter-spacing:-.022em;font-weight:400;color:var(--ink)}
 h1 .ital{font-style:italic}
@@ -91,9 +91,30 @@ h1 .dot{font-style:normal;color:var(--pink)}
 .hero-cta{display:flex;align-items:center;gap:10px 20px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .copy-next{margin:10px 0 0;min-height:20px;line-height:20px;text-align:center;font-size:13px;color:var(--muted);opacity:0;transform:translateY(-2px);transition:opacity .2s ease,transform .2s var(--ease)}
 .copy-next.show{opacity:1;transform:none}
+.paste-demo{width:min(560px,100%);margin:22px auto 0;text-align:left;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(20,25,40,.03),0 12px 30px rgba(20,25,40,.05);padding:11px 12px 12px}
+.pd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:1px 2px 9px;min-height:24px}
+.pd-app{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:560;color:var(--ink);min-width:0}
+.pd-app-logo{display:inline-flex;width:18px;height:18px;flex:none}
+.pd-app-logo svg{display:block;width:18px;height:18px}
+.pd-app-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-steps{display:flex;align-items:center;gap:3px;flex:none}
+.pd-step{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:540;color:var(--dim);transition:background-color .18s ease,color .18s ease}
+.pd-step.on{background:#f1f2f5;color:var(--ink)}
+.pd-composer{display:flex;align-items:flex-start;gap:10px;min-height:88px;padding:11px 11px 11px 13px;border:1px solid var(--line-2);border-radius:12px;background:#fbfbfd}
+.pd-caret{display:none;width:2px;height:17px;border-radius:1px;background:var(--ink);flex:none;margin-top:1px}
+.pd-placeholder{display:none;flex:1;min-width:0;font-size:13px;line-height:1.55;color:var(--dim);padding-top:1px}
+.pd-prompt{display:block;flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;line-height:1.62;color:#2d323d;max-height:58px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent);mask-image:linear-gradient(180deg,#000 68%,transparent)}
+.paste-demo[data-phase="copy"] .pd-placeholder,.paste-demo[data-phase="copy"] .pd-caret{display:block}
+.paste-demo[data-phase="copy"] .pd-prompt{display:none}
+@keyframes pdcaret{50%{opacity:0}}
+.paste-demo[data-phase="copy"] .pd-caret{animation:pdcaret 1.05s steps(1) infinite}
+.pd-keys{display:flex;flex-direction:column;gap:5px;flex:none;padding-top:1px}
+.pd-key{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:21px;padding:0 6px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;background:#fff;font:500 10.5px/1 var(--mono);color:var(--muted);transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .12s var(--ease)}
+.pd-key.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(1px)}
+.pd-caption{margin:12px auto 0;max-width:460px;font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}
 
 /* logo trail */
-.strip{padding:46px 0 0}
+.strip{padding:40px 0 0}
 .marquee{position:relative;overflow:hidden;padding:2px 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
 .marquee-track{display:flex;width:max-content;animation:marquee 58s linear infinite;will-change:transform}
 @media (hover:hover) and (pointer:fine){.marquee:hover .marquee-track{animation-play-state:paused}}
@@ -107,7 +128,7 @@ h1 .dot{font-style:normal;color:var(--pink)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* prompt + live sample */
-.prompt-section{padding:88px 0 0}
+.prompt-section{padding:76px 0 0}
 .showcase-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);gap:20px;align-items:start}
 .prompt-card,.viewport{min-width:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(20,25,40,.03),0 14px 36px rgba(20,25,40,.05)}
 .prompt-top{height:44px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:560;color:var(--ink)}
@@ -200,16 +221,26 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
 @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--ink)}}
 
 @media (max-width:720px){
-  .hero{padding:64px 0 0}
+  .hero{padding:48px 0 0}
   .strip{padding-top:30px}
+  .paste-demo{margin-top:18px}
   .prompt-section{padding-top:52px}
   .block{padding-top:72px}
   .steps{grid-template-columns:1fr;gap:24px;margin-top:30px}
   .faq-a{padding-right:4px}
   footer{margin-top:72px}
 }
+@media (max-width:480px){
+  .pd-keys{display:none}
+  .pd-composer{min-height:82px;padding:11px 12px}
+  .pd-prompt{font-size:11px;max-height:53px}
+  .pd-top{gap:6px}
+  .pd-step{padding:4px 7px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .pd-key,.pd-step{transition:none}
+  .pd-caret{animation:none!important}
   .marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;padding:0 12px}
   .marquee-group[aria-hidden="true"]{display:none}
   .marquee-group{flex-wrap:wrap;justify-content:center;padding-right:0;gap:10px}
@@ -251,7 +282,28 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
         </button>
         <a class="link-quiet" href="builds/multitool.html" target="_blank" rel="noopener">See a sample <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="copy-next" id="copyNext" aria-hidden="true">Paste it into your coding agent.</p>
+      <p class="copy-next" id="copyNext" aria-hidden="true">Paste it into your coding agent, then press Enter.</p>
+      <div class="paste-demo" id="pasteDemo" data-phase="paste" role="img" aria-label="Illustration: copy the prompt, paste it into your coding agent’s composer, then press Enter.">
+        <div class="pd-top" aria-hidden="true">
+          <span class="pd-app"><span class="pd-app-logo" id="pdAppLogo"></span><span class="pd-app-name" id="pdAppName">Claude Code</span></span>
+          <span class="pd-steps">
+            <span class="pd-step" data-step="copy">Copy</span>
+            <span class="pd-step on" data-step="paste">Paste</span>
+            <span class="pd-step" data-step="enter">Enter</span>
+          </span>
+        </div>
+        <div class="pd-composer" aria-hidden="true">
+          <span class="pd-caret"></span>
+          <span class="pd-placeholder">Paste the prompt here…</span>
+          <span class="pd-prompt">Build my personal "AI Agent Wrapped" from the AI coding-agent logs on this machine. Use the real pipeline (do not invent numbers, do not rewrite the templates or UI…</span>
+          <span class="pd-keys">
+            <kbd class="pd-key" data-key="copy" id="pdKeyCopy">⌘C</kbd>
+            <kbd class="pd-key on" data-key="paste" id="pdKeyPaste">⌘V</kbd>
+            <kbd class="pd-key" data-key="enter">↵</kbd>
+          </span>
+        </div>
+      </div>
+      <p class="pd-caption">Works in any coding agent. Paste the prompt into its composer, then press Enter.</p>
     </div>
   </section>
 
@@ -523,7 +575,8 @@ DISPLAY NAME (optional, never block the deck for it)
     btn.classList.add('copied');
     if(label) label.textContent = 'Copied';
     if(copyNext) copyNext.classList.add('show');
-    if(live) live.textContent = 'Prompt copied to clipboard. Paste it into your coding agent.';
+    try{ document.dispatchEvent(new CustomEvent('prompt-copied')); }catch(e){}
+    if(live) live.textContent = 'Prompt copied to clipboard. Paste it into your coding agent, then press Enter.';
     btn._copyTimer = setTimeout(function(){ resetCopyBtn(btn); }, 2000);
     copyNextTimer = setTimeout(function(){ if(copyNext) copyNext.classList.remove('show'); }, 4500);
   }
@@ -629,6 +682,74 @@ DISPLAY NAME (optional, never block the deck for it)
       });
     });
   }
+
+  // paste-into-composer demo
+  (function(){
+    var demo = document.getElementById('pasteDemo');
+    if(!demo) return;
+    var appLogo = document.getElementById('pdAppLogo');
+    var appName = document.getElementById('pdAppName');
+    var keyCopy = document.getElementById('pdKeyCopy');
+    var keyPaste = document.getElementById('pdKeyPaste');
+    var isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '');
+    if(keyCopy) keyCopy.textContent = isMac ? '⌘C' : 'Ctrl C';
+    if(keyPaste) keyPaste.textContent = isMac ? '⌘V' : 'Ctrl V';
+    var stepEls = Array.prototype.slice.call(demo.querySelectorAll('.pd-step'));
+    var keyEls = Array.prototype.slice.call(demo.querySelectorAll('.pd-key'));
+    var apps = [];
+    var group = document.querySelector('.marquee-group');
+    if(group){
+      Array.prototype.slice.call(group.querySelectorAll('.mq-item')).slice(0, 4).forEach(function(el){
+        var logo = el.querySelector('.mq-logo');
+        if(!logo) return;
+        apps.push({name: el.textContent.replace(/\s+/g, ' ').trim(), logo: logo.innerHTML});
+      });
+    }
+    var appIdx = 0;
+    function setApp(i){
+      if(!apps.length) return;
+      appIdx = ((i % apps.length) + apps.length) % apps.length;
+      if(appLogo) appLogo.innerHTML = apps[appIdx].logo;
+      if(appName) appName.textContent = apps[appIdx].name;
+    }
+    function setPhase(phase){
+      demo.setAttribute('data-phase', phase);
+      stepEls.forEach(function(el){ el.classList.toggle('on', el.getAttribute('data-step') === phase); });
+      keyEls.forEach(function(el){ el.classList.toggle('on', el.getAttribute('data-key') === phase); });
+    }
+    setApp(0);
+    setPhase('paste');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || !('IntersectionObserver' in window)) return;
+    var phases = [['paste', 1900], ['enter', 1500], ['copy', 1200]];
+    var pi = 0, timer = 0, visible = true, paused = false, cycles = 0;
+    function schedule(){
+      clearTimeout(timer);
+      if(!visible || paused || document.hidden) return;
+      timer = setTimeout(function(){
+        pi = (pi + 1) % phases.length;
+        if(pi === 0){
+          cycles++;
+          if(cycles % 2 === 0) setApp(appIdx + 1);
+        }
+        setPhase(phases[pi][0]);
+        schedule();
+      }, phases[pi][1]);
+    }
+    var io = new IntersectionObserver(function(es){
+      visible = !!es[0].isIntersecting;
+      if(visible) schedule(); else clearTimeout(timer);
+    }, {threshold:.25});
+    io.observe(demo);
+    demo.addEventListener('mouseenter', function(){ paused = true; clearTimeout(timer); });
+    demo.addEventListener('mouseleave', function(){ paused = false; schedule(); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) clearTimeout(timer); else schedule();
+    });
+    document.addEventListener('prompt-copied', function(){
+      pi = 0; paused = false; setPhase('paste'); schedule();
+    });
+  })();
 
   // preview: fit the 760x880 deck into its frame with a transform scale
   (function(){
