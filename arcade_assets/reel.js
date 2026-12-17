@@ -3,6 +3,8 @@
     PIX:'"Geist Pixel","Courier New",monospace', MONO:'ui-monospace,Menlo,Consolas,monospace' };
   var REEL_D = EXTRA.reel, REEL_SCENES = REEL_D.scenes, REEL_SUMMARY = REEL_D.summary;
   var REEL_SITE = REEL_D.site || 'ai-agent-wrapped.pages.dev';
+  var REEL_X_TEXT = REEL_D.x_text || '';
+  var REEL_IG_TEXT = REEL_D.ig_text || '';
   var REEL_TOTAL = REEL_SCENES.reduce(function(s, sc){ return s + sc.dur; }, 0);
   var REEL_TOTAL_LABEL = String(Math.round(REEL_TOTAL * 10) / 10);
   var REEL_DUR_LABEL = '0:' + (REEL_TOTAL < 10 ? '0' : '') + Math.round(REEL_TOTAL);
@@ -593,6 +595,42 @@
     }
     if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
   }
+  function shareInstagram(){
+    if(shareBusy) return;
+    clearTimeout(statusTimer);
+    var cap = REEL_IG_TEXT || REEL_X_TEXT || ('My AI Agent Wrapped ' + META.year);
+    var nativeOk = false;
+    try{ var probe = new File([new Blob(['x'], {type:'image/png'})], 'probe.png', {type:'image/png'}); nativeOk = !!(navigator.canShare && navigator.canShare({files:[probe]})); }catch(e){}
+    if(!nativeOk){ try{ window.open('https://www.instagram.com/', '_blank', 'noopener'); }catch(e){} }
+    shareBusy = true; setTabsDisabled(true);
+    if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
+    setShareStatus('Making your Instagram card…');
+    try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cap).catch(function(){}); }catch(e){}
+    var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
+    var ctx = c.getContext('2d');
+    if(!ctx){ resetShareBtn(); setShareStatus('Sharing is not supported here.'); return; }
+    try{ drawSummaryReel(ctx); }catch(e){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
+    function finish(blob){
+      if(!blob){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
+      var name = 'ai-agent-wrapped-' + META.year + '-instagram.png';
+      var file = null; try{ file = new File([blob], name, {type:'image/png'}); }catch(e){}
+      var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
+      if(canNative){
+        resetShareBtn(); setShareStatus('Opening share sheet — pick Instagram…');
+        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:cap}).then(function(){
+          setShareStatus('Shared. Caption is copied for your post.'); notifyShared();
+          clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3400);
+        }, function(err){
+          if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
+          try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it on Instagram.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
+        });
+      } else {
+        try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it on Instagram.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
+        resetShareBtn();
+      }
+    }
+    if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
+  }
   function startShare(){
     if(shareBusy) return;
     clearTimeout(statusTimer);
@@ -666,6 +704,14 @@
     sizePreview(); drawPreviewAt(reelT);
   });
   applyShareMode('clip');
+
+  // ---------- X + Instagram share shortcuts
+  var shareX = byId('shareX'), shareIG = byId('shareIG');
+  if(shareX){
+    shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(REEL_X_TEXT) + '&url=' + encodeURIComponent('https://' + REEL_SITE + '/leaderboard');
+    shareX.addEventListener('click', function(){ setShareStatus('X opened — attach your saved Picture for the full flex.'); });
+  }
+  if(shareIG) shareIG.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); shareInstagram(); });
 
   // ---------- deep link + initial enter
   var m0 = (location.hash || '').match(/^#s(\d+)$/);

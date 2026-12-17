@@ -920,6 +920,13 @@ def build_share(d, X):
         "sub": f"{fmt_tok(t['tokens'])} tokens · {sessions_label(t['sessions'])} · {fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')}",
         "tools": sum_tools, "tiles": tiles,
     }
+    tool_names = list_names([bt[i]["label"] for i in ids[:3]]) if ids else "coding agents"
+    if len(ids) > 3:
+        tool_names += " and more"
+    persona_short = traits[0]["short"] if traits else "Mystery"
+    x_text = f"{fmt_tok(t['tokens'])} tokens through {tool_names} in {year}. Persona: {persona_short}. Beat my score:"
+    X["reel"]["x_text"] = x_text
+    X["reel"]["ig_text"] = f"My AI Agent Wrapped {year}: {fmt_tok(t['tokens'])} tokens through {tool_names}. Persona: {persona_short}. Beat my score → {site_host}/leaderboard #AIWrapped #CodingAgents"
     chapter_labels = [{"label": sc["label"], "chapter": sc["chapter"], "dur": f"{sc['dur']:g}s"} for sc in scenes]
     scene_text = ", ".join(sc["chapter"] for sc in scenes[:-1]) + ", and " + scenes[-1]["chapter"]
     chip_names = {"TOP MODEL": "Top model", "PEAK MONTH": "Peak month", "LONGEST STREAK": "Streak", "PERSONA": "Persona",

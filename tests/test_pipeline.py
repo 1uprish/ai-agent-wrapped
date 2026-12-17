@@ -76,6 +76,12 @@ class RenderTests(unittest.TestCase):
         self.assertIn("Cursor", page)
         self.assertNotIn("<section class=\"slide\"", page)
 
+    def test_share_slide_has_x_and_instagram_share(self):
+        page, ids = render_html(load_fixture("full_example"))
+        self.assertIn("slide-share", ids)
+        for needle in ('id="shareX"', 'id="shareIG"', "twitter.com/intent/tweet", "instagram.com", '"x_text":"', '"ig_text":"', "Beat my score:", "#AIWrapped"):
+            self.assertIn(needle, page)
+
     def test_full_example_keeps_dynamic_folios_and_aria(self):
         page, ids = render_html(load_fixture("full_example"))
         self.assertEqual(len(ids), 16)
