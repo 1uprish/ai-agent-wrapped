@@ -21,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2315171c'/%3E%3Cpath d='M8 2l1.5 4.5L14 8l-4.5 1.5L8 14 6.5 9.5 2 8l4.5-1.5z' fill='%23d8ff3e'/%3E%3C/svg%3E">
 <style>
 :root{
-  --page:#f5f5f7; --bg:#ffffff; --ink:#15171c; --muted:#666b76; --dim:#8a8f9a;
+  --page:#f5f5f7; --bg:#ffffff; --ink:#15171c; --muted:#666b76; --dim:#6b7080;
   --line:#e8e9ee; --line-2:#d6d9e0;
   --lime:#d8ff3e;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -29,8 +29,8 @@
   --ease:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;color-scheme:light;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
 ::selection{background:var(--lime);color:var(--ink)}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -48,11 +48,14 @@ button{font:inherit;color:inherit}
 .nav .prompt-link{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:560;font-size:13px;text-decoration:none;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease}
 @media (hover:hover) and (pointer:fine){.nav .prompt-link:hover{background:#2b2e36}}
 .nav .prompt-link:active{transform:scale(.97)}
+@media (max-width:720px){
+  .nav .prompt-link{height:40px;padding:0 15px}
+}
 @media (max-width:380px){
   .wrap{width:calc(100% - 28px)}
   .brand{font-size:14px;gap:7px}
   .brand svg{width:20px;height:20px}
-  .nav .prompt-link{height:36px;padding:0 12px;font-size:12px}
+  .nav .prompt-link{height:38px;padding:0 12px;font-size:12px}
 }
 
 /* page */
@@ -84,7 +87,7 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .podium-col.p1 .podium-name{font-size:15px}
 .cc{font-size:10px;letter-spacing:.05em;color:var(--dim);font-weight:600;text-transform:uppercase}
 .podium-tokens{margin:3px 0 14px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.podium-step{width:100%;background:#f2f3f6;border:1px solid #e7e8ed;border-bottom:0;border-radius:12px 12px 0 0;display:flex;justify-content:center;align-items:flex-start;padding-top:10px;font-size:19px;font-weight:600;color:#8b90a0;line-height:1;font-variant-numeric:tabular-nums}
+.podium-step{width:100%;background:#f2f3f6;border:1px solid #e7e8ed;border-bottom:0;border-radius:12px 12px 0 0;display:flex;justify-content:center;align-items:flex-start;padding-top:10px;font-size:19px;font-weight:600;color:#7c8192;line-height:1;font-variant-numeric:tabular-nums}
 .podium-col.p1 .podium-step{height:100px;font-size:24px;padding-top:12px;background:#e9eaef;border-color:#dcdee5}
 .podium-col.p2 .podium-step{height:66px}
 .podium-col.p3 .podium-step{height:48px;font-size:17px}
@@ -92,7 +95,7 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
   .board-top{padding:22px 18px 14px}
   .demo-note{padding:0 18px 10px}
   .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:12px}
-  .filter{height:36px}
+  .filter{height:36px;padding:0 6px;font-size:12px}
   .podium{padding:22px 18px 0;gap:8px}
   .podium-col .ava-lg{width:46px;height:46px;border-radius:14px;margin-bottom:8px}
   .podium-col .ava-lg svg{width:30px;height:30px}
@@ -107,9 +110,10 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
   .podium-col.p3 .podium-step{height:42px;font-size:15px}
 }
 @media (max-width:380px){
-  .podium{gap:6px;padding-left:14px;padding-right:14px}
-  .podium-name,.podium-col.p1 .podium-name{font-size:10.5px}
-  .podium-tokens{font-size:10.8px}
+  .podium{gap:6px;padding-left:12px;padding-right:12px}
+  .podium-name,.podium-col.p1 .podium-name{font-size:10px;letter-spacing:-.03em}
+  .podium-tokens{font-size:10.4px}
+  .filter{padding:0 4px;font-size:11.5px}
 }
 
 /* list rows */
@@ -174,13 +178,14 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .you-stat span{display:block;font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:2px;font-weight:500}
 .you-stat b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .you-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.js-copy-card{min-width:136px}
 .copy-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:570;font-size:13px;cursor:pointer;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease}
 @media (hover:hover) and (pointer:fine){.copy-btn:hover{background:#2b2e36}}
 .copy-btn:active{transform:scale(.97)}
 .btn-ghost{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font-weight:570;font-size:13px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .12s var(--ease)}
 .btn-ghost:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.btn-ghost:hover{background:#f5f5f8}}
-.you-note{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--dim)}
+.you-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}
 @media (max-width:760px){
   .rank-card{grid-template-columns:1fr}
   .rank-copy{padding:22px 18px 18px}
@@ -227,15 +232,15 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
             <p class="lb-meta" id="lbMeta">{{ count }} player{{ '' if count == 1 else 's' }}{% if board.updated %} · Updated {{ board.updated }}{% endif %}</p>
           </div>
           <div class="filters" id="filters" role="group" aria-label="Filter leaderboard by top tool">
-            <button type="button" class="filter sel" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter" data-filter="Claude Code" aria-pressed="false">Claude Code</button>
-            <button type="button" class="filter" data-filter="Codex" aria-pressed="false">Codex</button>
-            <button type="button" class="filter" data-filter="OpenCode" aria-pressed="false">OpenCode</button>
-            <button type="button" class="filter" data-filter="Other" aria-pressed="false">Other</button>
+            <button type="button" class="filter sel" data-filter="all" aria-pressed="true" tabindex="0">All</button>
+            <button type="button" class="filter" data-filter="Claude Code" aria-pressed="false" tabindex="-1">Claude Code</button>
+            <button type="button" class="filter" data-filter="Codex" aria-pressed="false" tabindex="-1">Codex</button>
+            <button type="button" class="filter" data-filter="OpenCode" aria-pressed="false" tabindex="-1">OpenCode</button>
+            <button type="button" class="filter" data-filter="Other" aria-pressed="false" tabindex="-1">Other</button>
           </div>
         </div>
         <h2 id="boardTitle" class="sr-only" aria-live="polite">The board.</h2>
-        {% if board.demo %}<p class="demo-note" id="demoNote"><b>Demo roster</b> — sample players.</p>{% endif %}
+        {% if board.demo %}<p class="demo-note" id="demoNote"><b>Demo roster</b> · sample players.</p>{% endif %}
 
         <div class="podium" id="podium" aria-label="Top three players">
           {% for idx in [1, 0, 2] %}{% if idx < entries|length %}{% set e = entries[idx] %}
@@ -270,7 +275,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
         <div class="rank-card">
           <div class="rank-copy">
             <h2 id="rankTitle">Drop your <code>wrapped.json</code></h2>
-            <p>Parsed in your browser — only totals, tool and persona are read. Nothing is uploaded.</p>
+            <p>Parsed in your browser. Only totals, tool and persona are read. Nothing is uploaded.</p>
             <div class="drop-zone" id="dropZone" tabindex="0" role="button">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 16v2.5A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5V16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <div><strong>Drop <code>data/wrapped.json</code></strong><span>or click to browse</span></div>
@@ -412,10 +417,31 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
     podium.innerHTML = podiumHtml(list);
     boardList.innerHTML = list.slice(3).map(function(e, i){ return rowHtml(e, i + 4); }).join('');
     boardEmpty.hidden = list.length > 0;
-    boardTitle.textContent = FILTERS[activeFilter] || 'The board.';
-    filters.forEach(function(b){ var on = b.getAttribute('data-filter') === activeFilter; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    boardTitle.textContent = (FILTERS[activeFilter] || 'The board.') + ' ' + list.length + (list.length === 1 ? ' player.' : ' players.');
+    filters.forEach(function(b){
+      var on = b.getAttribute('data-filter') === activeFilter;
+      b.classList.toggle('sel', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
   }
-  filters.forEach(function(b){ b.addEventListener('click', function(){ activeFilter = b.getAttribute('data-filter'); renderBoard(); }); });
+  filters.forEach(function(b, i){
+    b.tabIndex = b.classList.contains('sel') ? 0 : -1;
+    b.addEventListener('click', function(){ activeFilter = b.getAttribute('data-filter'); renderBoard(); });
+    b.addEventListener('keydown', function(e){
+      var n = filters.length, next = -1;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % n;
+      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + n) % n;
+      else if(e.key === 'Home') next = 0;
+      else if(e.key === 'End') next = n - 1;
+      if(next < 0) return;
+      e.preventDefault();
+      var nb = filters[next];
+      nb.focus();
+      activeFilter = nb.getAttribute('data-filter');
+      renderBoard();
+    });
+  });
 
   // rank checker — parse data/wrapped.json locally, never upload
   var dropZone = document.getElementById('dropZone'), fileInput = document.getElementById('wrappedFile');
@@ -448,7 +474,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
   function showYou(entry, rank){
     youEntry = entry;
     youRank.textContent = '#' + rank;
-    youSub.textContent = 'of ' + BOARD.length + (DEMO ? ' on the demo roster' : '') + ' — bragging rights only';
+    youSub.textContent = 'of ' + BOARD.length + (BOARD.length === 1 ? ' player' : ' players') + (DEMO ? ' on the demo roster' : '');
     if(playerName) playerName.value = (entry.name && entry.name !== 'You') ? entry.name : '';
     youStats.innerHTML =
       '<div class="you-stat"><span>Tokens</span><b title="' + esc(fmtInt(entry.tokens)) + '">' + esc(fmtTok(entry.tokens)) + '</b></div>' +
@@ -466,7 +492,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
       var d;
       try{ d = JSON.parse(String(reader.result)); }catch(e){ setError("That file isn't valid JSON. Drop data/wrapped.json from this project."); return; }
       var entry;
-      try{ entry = extractEntry(d); }catch(e){ setError("That doesn't look like data/wrapped.json — it needs totals.tokens. Run the prompt first."); return; }
+      try{ entry = extractEntry(d); }catch(e){ setError("That doesn't look like data/wrapped.json. It needs totals.tokens. Run the prompt first."); return; }
       setError('');
       BOARD = BOARD.filter(function(e){ return !e.is_you; });
       var rank = BOARD.filter(function(e){ return e.tokens > entry.tokens; }).length + 1;
@@ -514,7 +540,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
     Promise.resolve(copyText(JSON.stringify(card))).then(function(ok){
       var okk = ok !== false;
       cardBtn.textContent = okk ? 'Copied ✓' : 'Press ⌘/Ctrl+C';
-      if(live) live.textContent = okk ? 'Score card copied to clipboard.' : 'Copy was blocked — copy the card manually.';
+      if(live) live.textContent = okk ? 'Score card copied to clipboard.' : 'Copy was blocked by the browser.';
       clearTimeout(cardTimer); cardTimer = setTimeout(function(){ cardBtn.textContent = 'Copy score card'; }, 2200);
     });
   });
@@ -524,6 +550,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
     if(playerName) playerName.value = '';
     rankYou.hidden = true; rankEmpty.hidden = false; setError('');
     if(live) live.textContent = 'Removed you from the board preview.';
+    if(dropZone) dropZone.focus({preventScroll:true});
   });
 
   // Hosted board: if served over http(s) and /api/board responds live, merge live scores over the demo roster.

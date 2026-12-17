@@ -22,7 +22,7 @@
 <style>
 {{ font_css|safe }}
 :root{
-  --bg:#ffffff; --ink:#15171c; --muted:#666b76; --dim:#8a8f9a;
+  --bg:#ffffff; --ink:#15171c; --muted:#666b76; --dim:#6b7080;
   --line:#e9eaef; --line-2:#d6d9e0;
   --lime:#d8ff3e; --pink:#ff4f9a;
   --serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
@@ -31,8 +31,8 @@
   --ease:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;color-scheme:light;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
 ::selection{background:var(--lime);color:var(--ink)}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -55,13 +55,13 @@ button{font:inherit;color:inherit}
 @media (max-width:720px){
   .nav-in{gap:10px}
   .nav-links{display:none}
-  .nav .copy-btn{margin-left:auto}
+  .nav .copy-btn{margin-left:auto;height:40px;padding:0 15px;font-size:13px}
 }
 @media (max-width:380px){
   .wrap,.narrow{width:calc(100% - 28px)}
   .brand{font-size:14px;gap:7px}
   .brand svg{width:20px;height:20px}
-  .nav .copy-btn{height:36px;padding:0 12px;font-size:12px;gap:5px}
+  .nav .copy-btn{height:38px;padding:0 12px;font-size:12px;gap:5px}
   .nav .copy-btn svg{width:13px;height:13px}
 }
 
@@ -108,11 +108,14 @@ h1 .dot{font-style:normal;color:var(--pink)}
 .prompt-card,.viewport{min-width:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(20,25,40,.03),0 14px 36px rgba(20,25,40,.05)}
 .prompt-top{height:44px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:560;color:var(--ink)}
 .prompt-file{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--dim)}
-.prompt-pre{margin:0;padding:18px 20px;max-height:372px;overflow:auto;background:#fff;color:#262a33;font-family:var(--mono);font-size:12.5px;line-height:1.68;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#cbd0dc transparent;scrollbar-width:thin;tab-size:2}
+.prompt-scroll{position:relative}
+.prompt-scroll::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);pointer-events:none;opacity:1;transition:opacity .18s ease}
+.prompt-scroll.at-end::after{opacity:0}
+.prompt-pre{margin:0;padding:18px 20px 28px;max-height:372px;overflow:auto;background:#fff;color:#262a33;font-family:var(--mono);font-size:12.5px;line-height:1.68;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#cbd0dc transparent;scrollbar-width:thin;tab-size:2}
 .prompt-pre:focus-visible{outline-offset:-3px;border-radius:0}
 .prompt-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 16px;border-top:1px solid var(--line);background:#fff}
 .prompt-hint{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted);min-width:0}
-.prompt-foot .copy-btn{flex:none;min-width:132px;height:40px;font-size:13px}
+.prompt-foot .copy-btn{flex:none;min-width:146px;height:40px;font-size:13px}
 .vp-bar{height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:560;color:var(--ink);background:#fff}
 .vp-bar a{display:inline-flex;align-items:center;height:44px;margin:-10px 0;padding-left:14px;font-weight:500;font-size:12.5px;color:var(--muted);text-decoration:none;transition:color .15s ease}
 @media (hover:hover) and (pointer:fine){.vp-bar a:hover{color:var(--ink)}}
@@ -150,7 +153,7 @@ h1 .dot{font-style:normal;color:var(--pink)}
 .install-head .copy-btn{height:34px;padding:0 13px;font-size:12.5px;flex:none;min-width:108px;box-shadow:none}
 .install-body{padding:16px 18px 18px}
 .install-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:#f2f3f6;max-width:100%}
-.install-tab{height:30px;padding:0 6px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:540;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .12s var(--ease)}
+.install-tab{height:32px;padding:0 6px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:540;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .12s var(--ease)}
 .install-tab:active{transform:scale(.97)}
 .install-tab[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,25,40,.12),0 0 0 1px rgba(20,25,40,.04)}
 @media (hover:hover) and (pointer:fine){.install-tab:not([aria-pressed="true"]):hover{color:var(--ink)}}
@@ -161,9 +164,10 @@ h1 .dot{font-style:normal;color:var(--pink)}
 .install-note{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--dim)}
 .install-note code,.faq-a code,.sec-lead code{font-family:var(--mono);font-size:.88em;color:#3a3f4b;background:#f2f3f6;padding:1px 5px;border-radius:5px}
 @media (max-width:640px){
+  .install-head .copy-btn{height:40px}
   .install-body{padding:14px}
   .install-tabs{grid-template-columns:1fr 1fr;width:100%;border-radius:12px}
-  .install-tab{width:100%}
+  .install-tab{width:100%;height:38px}
 }
 
 /* faq */
@@ -206,7 +210,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   .marquee-group[aria-hidden="true"]{display:none}
   .marquee-group{flex-wrap:wrap;justify-content:center;padding-right:0;gap:10px}
   .marquee{-webkit-mask-image:none;mask-image:none}
-  .copy-btn,.link-quiet,.install-tab,.faq summary .plus::after{transition:none}
+  .copy-btn,.link-quiet,.install-tab,.faq summary .plus::after,.prompt-scroll::after{transition:none}
   .copy-btn:active,.link-quiet:active,.install-tab:active{transform:none}
 }
 </style>
@@ -283,7 +287,9 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
             <span>Prompt</span>
             <span class="prompt-file">prompt.txt</span>
           </div>
-          <pre class="prompt-pre" id="promptText" tabindex="0" aria-label="The prompt to copy">{{ prompt }}</pre>
+          <div class="prompt-scroll" id="promptScroll">
+            <pre class="prompt-pre" id="promptText" tabindex="0" aria-label="The prompt to copy">{{ prompt }}</pre>
+          </div>
           <div class="prompt-foot">
             <p class="prompt-hint" id="agentHint">Paste into any coding agent in this folder.</p>
             <button class="copy-btn js-copy" type="button">
@@ -339,16 +345,16 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
         </div>
         <div class="install-body">
           <div class="install-tabs" role="group" aria-label="Choose your MCP client">
-            <button type="button" class="install-tab" data-client="claude-code" aria-pressed="true">Claude Code</button>
-            <button type="button" class="install-tab" data-client="codex" aria-pressed="false">Codex</button>
-            <button type="button" class="install-tab" data-client="opencode" aria-pressed="false">OpenCode</button>
-            <button type="button" class="install-tab" data-client="cursor" aria-pressed="false">Cursor</button>
-            <button type="button" class="install-tab" data-client="claude-desktop" aria-pressed="false">Claude Desktop</button>
-            <button type="button" class="install-tab" data-client="windsurf" aria-pressed="false">Windsurf</button>
-            <button type="button" class="install-tab" data-client="cline" aria-pressed="false">Cline</button>
-            <button type="button" class="install-tab" data-client="gemini-cli" aria-pressed="false">Gemini CLI</button>
-            <button type="button" class="install-tab" data-client="vscode" aria-pressed="false">VS Code</button>
-            <button type="button" class="install-tab" data-client="zed" aria-pressed="false">Zed</button>
+            <button type="button" class="install-tab" data-client="claude-code" aria-pressed="true" tabindex="0">Claude Code</button>
+            <button type="button" class="install-tab" data-client="codex" aria-pressed="false" tabindex="-1">Codex</button>
+            <button type="button" class="install-tab" data-client="opencode" aria-pressed="false" tabindex="-1">OpenCode</button>
+            <button type="button" class="install-tab" data-client="cursor" aria-pressed="false" tabindex="-1">Cursor</button>
+            <button type="button" class="install-tab" data-client="claude-desktop" aria-pressed="false" tabindex="-1">Claude Desktop</button>
+            <button type="button" class="install-tab" data-client="windsurf" aria-pressed="false" tabindex="-1">Windsurf</button>
+            <button type="button" class="install-tab" data-client="cline" aria-pressed="false" tabindex="-1">Cline</button>
+            <button type="button" class="install-tab" data-client="gemini-cli" aria-pressed="false" tabindex="-1">Gemini CLI</button>
+            <button type="button" class="install-tab" data-client="vscode" aria-pressed="false" tabindex="-1">VS Code</button>
+            <button type="button" class="install-tab" data-client="zed" aria-pressed="false" tabindex="-1">Zed</button>
           </div>
           <div class="install-meta"><span class="install-file" id="installFile">Terminal · run once</span></div>
           <pre class="install-code" id="clientConfig" tabindex="0" aria-label="MCP client configuration">claude mcp add wrapped -- python3 /path/to/ai-agent-wrapped/mcp_server.py</pre>
@@ -401,11 +407,10 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
 (function(){
   'use strict';
 
-  // copy prompt — all copy buttons share prompt.txt from the DOM
+  // copy prompt — buttons share prompt.txt from the DOM
   var promptEl = document.getElementById('promptText');
   var live = document.getElementById('copyLive');
   var copyBtns = Array.prototype.slice.call(document.querySelectorAll('.js-copy'));
-  var copyTimer = 0;
   function copyText(txt){
     if(navigator.clipboard && window.isSecureContext !== false){
       return navigator.clipboard.writeText(txt).catch(function(){ return legacyCopy(txt); });
@@ -419,24 +424,67 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
     var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
     ta.remove(); return ok;
   }
-  function flashCopied(ok){
-    copyBtns.forEach(function(b){
-      b.classList.toggle('copied', ok);
-      var l = b.querySelector('.copy-label'); if(l) l.textContent = ok ? 'Copied' : 'Press ⌘/Ctrl+C';
-    });
-    if(live) live.textContent = ok ? 'Prompt copied to clipboard.' : 'Copy was blocked by the browser. Select the prompt text and copy it manually.';
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(function(){
-      copyBtns.forEach(function(b){ b.classList.remove('copied'); var l = b.querySelector('.copy-label'); if(l) l.textContent = b.getAttribute('data-label') || 'Copy prompt'; });
-    }, 2000);
+  function lockWidth(btn){
+    if(!btn || btn.style.minWidth) return;
+    var w = btn.getBoundingClientRect().width;
+    if(w > 0) btn.style.minWidth = Math.ceil(w) + 'px';
+  }
+  function selectNode(el){
+    if(!el) return;
+    try{
+      el.focus({preventScroll:true});
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }catch(e){}
+  }
+  function resetCopyBtn(btn){
+    if(!btn) return;
+    btn.classList.remove('copied');
+    var l = btn.querySelector('.copy-label');
+    if(l) l.textContent = btn.getAttribute('data-label') || l.textContent;
+  }
+  function flashCopied(btn, ok){
+    copyBtns.forEach(function(b){ if(b !== btn) resetCopyBtn(b); });
+    clearTimeout(btn._copyTimer);
+    var label = btn.querySelector('.copy-label');
+    if(!ok){
+      btn.classList.remove('copied');
+      if(label) label.textContent = 'Press ⌘/Ctrl+C';
+      selectNode(promptEl);
+      if(live) live.textContent = 'Copy was blocked by the browser. The prompt text is selected — press copy.';
+      btn._copyTimer = setTimeout(function(){ resetCopyBtn(btn); }, 2400);
+      return;
+    }
+    btn.classList.add('copied');
+    if(label) label.textContent = 'Copied';
+    if(live) live.textContent = 'Prompt copied to clipboard.';
+    btn._copyTimer = setTimeout(function(){ resetCopyBtn(btn); }, 2000);
   }
   copyBtns.forEach(function(b){
     var lab = b.querySelector('.copy-label'); if(lab) b.setAttribute('data-label', lab.textContent);
+    if(!b.closest('.prompt-foot')) lockWidth(b);
     b.addEventListener('click', function(){
       var txt = (promptEl.textContent || '').replace(/^\n+|\n+$/g, '');
-      Promise.resolve(copyText(txt)).then(function(res){ flashCopied(res !== false); }, function(){ flashCopied(false); });
+      Promise.resolve(copyText(txt)).then(function(res){ flashCopied(b, res !== false); }, function(){ flashCopied(b, false); });
     });
   });
+
+  // prompt scroll fade
+  (function(){
+    var wrap = document.getElementById('promptScroll');
+    if(!wrap || !promptEl) return;
+    function fade(){
+      var atEnd = promptEl.scrollTop + promptEl.clientHeight >= promptEl.scrollHeight - 2;
+      wrap.classList.toggle('at-end', atEnd);
+    }
+    promptEl.addEventListener('scroll', fade, {passive:true});
+    window.addEventListener('resize', fade, {passive:true});
+    fade();
+    setTimeout(fade, 80);
+  })();
 
   // MCP install tabs + copy config
   var MCP = '{\n  "mcpServers": {\n    "wrapped": {\n      "command": "python3",\n      "args": ["/path/to/ai-agent-wrapped/mcp_server.py"]\n    }\n  }\n}';
@@ -455,26 +503,65 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   var clientPre = document.getElementById('clientConfig');
   var clientFile = document.getElementById('installFile');
   var installTabs = Array.prototype.slice.call(document.querySelectorAll('.install-tab'));
-  function selectClient(key){
+  var cfgBtn = document.querySelector('.js-copy-config');
+  var cfgLab = cfgBtn ? cfgBtn.querySelector('.copy-label') : null;
+  var cfgTimer = 0;
+  if(cfgBtn && cfgLab) cfgBtn.setAttribute('data-label', cfgLab.textContent);
+  function resetCfgBtn(){
+    if(!cfgBtn) return;
+    cfgBtn.classList.remove('copied');
+    if(cfgLab) cfgLab.textContent = cfgBtn.getAttribute('data-label') || 'Copy config';
+  }
+  function selectClient(key, announce){
     var c = CFG[key] || CFG['claude-code'];
-    installTabs.forEach(function(t){ t.setAttribute('aria-pressed', t.getAttribute('data-client') === key ? 'true' : 'false'); });
+    var activeLabel = '';
+    installTabs.forEach(function(t){
+      var on = t.getAttribute('data-client') === key;
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if(on) activeLabel = t.textContent;
+    });
     if(clientPre) clientPre.textContent = c.code;
     if(clientFile) clientFile.textContent = c.file;
+    clearTimeout(cfgTimer);
+    resetCfgBtn();
+    if(announce && live) live.textContent = (activeLabel || 'Client') + ' config shown.';
   }
-  installTabs.forEach(function(t){ t.addEventListener('click', function(){ selectClient(t.getAttribute('data-client')); }); });
-  var cfgBtn = document.querySelector('.js-copy-config');
+  installTabs.forEach(function(t, i){
+    t.tabIndex = t.getAttribute('aria-pressed') === 'true' ? 0 : -1;
+    t.addEventListener('click', function(){ selectClient(t.getAttribute('data-client'), true); });
+    t.addEventListener('keydown', function(e){
+      var n = installTabs.length, next = -1;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % n;
+      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + n) % n;
+      else if(e.key === 'Home') next = 0;
+      else if(e.key === 'End') next = n - 1;
+      if(next < 0) return;
+      e.preventDefault();
+      var nt = installTabs[next];
+      nt.focus();
+      selectClient(nt.getAttribute('data-client'), true);
+    });
+  });
   if(cfgBtn && clientPre){
-    var cfgLab = cfgBtn.querySelector('.copy-label'); if(cfgLab) cfgBtn.setAttribute('data-label', cfgLab.textContent);
-    var cfgTimer = 0;
+    lockWidth(cfgBtn);
     cfgBtn.addEventListener('click', function(){
       var txt = clientPre.textContent || '';
       Promise.resolve(copyText(txt)).then(function(res){
         var ok = res !== false;
-        cfgBtn.classList.toggle('copied', ok);
-        if(cfgLab) cfgLab.textContent = ok ? 'Copied' : 'Press ⌘/Ctrl+C';
-        if(live) live.textContent = ok ? 'MCP config copied to clipboard.' : 'Copy was blocked — select the config text and copy manually.';
         clearTimeout(cfgTimer);
-        cfgTimer = setTimeout(function(){ cfgBtn.classList.remove('copied'); if(cfgLab) cfgLab.textContent = cfgBtn.getAttribute('data-label') || 'Copy config'; }, 2000);
+        if(!ok){
+          resetCfgBtn();
+          if(cfgLab) cfgLab.textContent = 'Press ⌘/Ctrl+C';
+          selectNode(clientPre);
+          if(live) live.textContent = 'Copy was blocked by the browser. The config text is selected — press copy.';
+          cfgTimer = setTimeout(resetCfgBtn, 2400);
+          return;
+        }
+        cfgBtn.classList.add('copied');
+        if(cfgLab) cfgLab.textContent = 'Copied';
+        if(live) live.textContent = 'MCP config copied to clipboard.';
+        cfgTimer = setTimeout(resetCfgBtn, 2000);
       });
     });
   }
