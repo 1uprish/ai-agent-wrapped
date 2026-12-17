@@ -307,6 +307,8 @@ class MusicTests(unittest.TestCase):
         self.assertIn("Turn interaction music on", page)
         self.assertIn("enabled = false", page)  # off by default
         self.assertIn('id="bgMusic"', page)
+        self.assertIn('preload="none"', page)
+        self.assertIn('id="musicData"', page)
         self.assertIn("data:audio/mp4;base64,", page)
         self.assertIn("wrapped:recording", page)
         self.assertIn("wrapped:shared", page)
@@ -640,6 +642,16 @@ class WebsiteTests(unittest.TestCase):
         for rel in ("index.html", "builds/multitool.html", "MCP_PLAN.md"):
             self.assertIn(rel, built)
             self.assertTrue((ROOT / rel).exists(), f"broken local link: {rel}")
+
+    def test_404_is_built_self_contained_and_in_sync(self):
+        built = (ROOT / "404.html").read_text()
+        self.assertEqual(build_site.render_404(), built, "404.html is stale; run python3 build_site.py")
+        self.assertIn('href="/"', built)
+        self.assertIn('href="/leaderboard"', built)
+        self.assertIn("Wrong slide.", built)
+        self.assertIsNone(re.search(r'(?:src|href)="https?://', built), "404 must not load external assets")
+        for rel in ("site.webmanifest", "assets/apple-touch-icon.png", "assets/icon-192.png", "assets/icon-512.png"):
+            self.assertTrue((ROOT / rel).exists(), f"missing asset: {rel}")
 
 
 if __name__ == "__main__":

@@ -254,9 +254,17 @@ def render_leaderboard():
     )
 
 
+def render_404():
+    return env().get_template("site/404.html").render(brand_svg=brand_svg())
+
+
 def main():
     prompt = (ROOT / "prompt.txt").read_text().strip()
-    targets = [(ROOT / "index.html", render_site()), (ROOT / "leaderboard.html", render_leaderboard())]
+    targets = [
+        (ROOT / "index.html", render_site()),
+        (ROOT / "leaderboard.html", render_leaderboard()),
+        (ROOT / "404.html", render_404()),
+    ]
     for out, content in targets:
         out.write_text(content)
         print(f"Wrote {out} ({out.stat().st_size:,} bytes)")

@@ -12,12 +12,12 @@
 </head>
 <body>
 <canvas id="bgStars" aria-hidden="true"></canvas>
-{% if music_src %}<audio id="bgMusic" loop preload="auto" src="{{ music_src }}"></audio>{% endif %}
+{% if music_b64 %}<audio id="bgMusic" loop preload="none"></audio><script type="text/plain" id="musicData" hidden>{{ music_b64 }}</script>{% endif %}
 <main class="stage" id="stage" data-theme="dark">
   <div class="hud-top" aria-hidden="true" id="segs"></div>
   <div class="hud-tools">
     <button class="auto-btn" id="autoBtn" type="button" aria-pressed="false" aria-label="Play story — auto-advance through the slides">Play</button>
-    {% if music_src %}<button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Turn interaction music on"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-label">Music</span></button>{% endif %}
+    {% if music_b64 %}<button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Turn interaction music on"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-label">Music</span></button>{% endif %}
   </div>
   <div class="track" id="track">
 {% for slide in slides %}

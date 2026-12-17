@@ -982,16 +982,15 @@ def render(d, out_path=None, lightweight=False):
     base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js"))
     runtime_js = base + "\n" + (ASSETS / "core_cards.js").read_text() + "\n" + (ASSETS / "reel.js").read_text()
     if lightweight:
-        music_js, music_src = "", ""
+        music_js, music_b64 = "", ""
     else:
         music_js = (ASSETS / "music.js").read_text()
         music_b64 = base64.b64encode((ASSETS / "interaction-music.m4a").read_bytes()).decode("ascii")
-        music_src = Markup("data:audio/mp4;base64," + music_b64)
     page = e.get_template("page.html").render(
         page_title=d["meta"]["title"] + " — Arcade",
         slides=slides, css=Markup((ASSETS / "arcade.css").read_text()),
         wrapped_json=Markup(js_json(d)), extra_json=Markup(js_json(X)), runtime_js=Markup(runtime_js),
-        music_js=Markup(music_js), music_src=music_src,
+        music_js=Markup(music_js), music_b64=Markup(music_b64) if music_b64 else "",
     )
     if out_path:
         Path(out_path).write_text(page)

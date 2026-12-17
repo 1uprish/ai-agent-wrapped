@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>AI Agent Wrapped — your year in AI, wrapped.</title>
-<meta name="description" content="A recap of your coding-agent year, built from the logs already on your machine. One prompt. Nothing uploaded.">
+<meta name="description" content="A recap of your coding-agent year, built from the logs already on your machine. One prompt. Nothing leaves your machine unless you post your score.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Agent Wrapped">
 <meta property="og:title" content="AI Agent Wrapped — your year in AI, wrapped.">
@@ -19,6 +19,8 @@
 <meta name="twitter:description" content="A 16-card recap of your coding year, built locally from your agent logs. One prompt. Clip, picture and leaderboard included.">
 <meta name="twitter:image" content="https://ai-agent-wrapped.pages.dev/assets/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2315171c'/%3E%3Cpath d='M8 2l1.5 4.5L14 8l-4.5 1.5L8 14 6.5 9.5 2 8l4.5-1.5z' fill='%23d8ff3e'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <style>
 {{ font_css|safe }}
 :root{
@@ -85,11 +87,13 @@ button{font:inherit;color:inherit}
 h1{margin:0;font-family:var(--serif);font-size:clamp(2.8rem,6.6vw,4.7rem);line-height:1.03;letter-spacing:-.022em;font-weight:400;color:var(--ink)}
 h1 .ital{font-style:italic}
 h1 .dot{font-style:normal;color:var(--pink)}
-.hero-lead{margin:20px auto 0;max-width:480px;font-size:clamp(1rem,1.4vw,1.125rem);line-height:1.6;color:var(--muted);letter-spacing:-.005em}
+.hero-lead{margin:20px auto 0;max-width:520px;font-size:clamp(1rem,1.4vw,1.125rem);line-height:1.6;color:var(--muted);letter-spacing:-.005em}
 .hero-cta{display:flex;align-items:center;gap:10px 20px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.copy-next{margin:10px 0 0;min-height:20px;line-height:20px;text-align:center;font-size:13px;color:var(--muted);opacity:0;transform:translateY(-2px);transition:opacity .2s ease,transform .2s var(--ease)}
+.copy-next.show{opacity:1;transform:none}
 
 /* logo trail */
-.strip{padding:56px 0 0}
+.strip{padding:46px 0 0}
 .marquee{position:relative;overflow:hidden;padding:2px 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
 .marquee-track{display:flex;width:max-content;animation:marquee 58s linear infinite;will-change:transform}
 @media (hover:hover) and (pointer:fine){.marquee:hover .marquee-track{animation-play-state:paused}}
@@ -197,7 +201,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
 
 @media (max-width:720px){
   .hero{padding:64px 0 0}
-  .strip{padding-top:36px}
+  .strip{padding-top:30px}
   .prompt-section{padding-top:52px}
   .block{padding-top:72px}
   .steps{grid-template-columns:1fr;gap:24px;margin-top:30px}
@@ -210,7 +214,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   .marquee-group[aria-hidden="true"]{display:none}
   .marquee-group{flex-wrap:wrap;justify-content:center;padding-right:0;gap:10px}
   .marquee{-webkit-mask-image:none;mask-image:none}
-  .copy-btn,.link-quiet,.install-tab,.faq summary .plus::after,.prompt-scroll::after{transition:none}
+  .copy-btn,.link-quiet,.install-tab,.faq summary .plus::after,.prompt-scroll::after,.copy-next{transition:none}
   .copy-btn:active,.link-quiet:active,.install-tab:active{transform:none}
 }
 </style>
@@ -238,7 +242,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   <section class="hero" id="top">
     <div class="wrap hero-copy">
       <h1>Your year in AI,<br><span class="ital">wrapped<span class="dot">.</span></span></h1>
-      <p class="hero-lead">A recap of your coding-agent year, built from the logs already on your machine. One prompt. Nothing uploaded.</p>
+      <p class="hero-lead">A recap of your coding-agent year, built from the logs already on your machine. One prompt. Nothing leaves your machine unless you post your score.</p>
       <div class="hero-cta">
         <button class="copy-btn js-copy" type="button">
           <svg class="ico-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.6C3 2.7 3.7 2 4.6 2h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -247,6 +251,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
         </button>
         <a class="link-quiet" href="{{ deck_href }}" target="_blank" rel="noopener">See a sample <span aria-hidden="true">↗</span></a>
       </div>
+      <p class="copy-next" id="copyNext" aria-hidden="true">Paste it into your coding agent.</p>
     </div>
   </section>
 
@@ -378,7 +383,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
         </details>
         <details>
           <summary>Is my data uploaded?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-a"><p><strong>No.</strong> Everything runs locally — no account, API key or network calls. Only token counts, timestamps, models and project paths are read; shared clips and pictures leave out prompts and project names.</p></div>
+          <div class="faq-a"><p><strong>No.</strong> Everything runs locally: no account, no API key, no telemetry. Nothing is sent anywhere unless you tap Post to board. Only token counts, timestamps, models and project paths are read; shared clips and pictures leave out prompts and project names.</p></div>
         </details>
         <details>
           <summary>How does the leaderboard work?<span class="plus" aria-hidden="true"></span></summary>
@@ -391,7 +396,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
 
 <footer>
   <div class="wrap foot-in">
-    <span class="foot-note">No accounts. No uploads.</span>
+    <span class="foot-note">No accounts. No telemetry.</span>
     <nav class="foot-links" aria-label="Footer">
       <a href="leaderboard.html">Leaderboard</a>
       <a href="builds/multitool.html" target="_blank" rel="noopener">Sample deck</a>
@@ -410,6 +415,8 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   // copy prompt — buttons share prompt.txt from the DOM
   var promptEl = document.getElementById('promptText');
   var live = document.getElementById('copyLive');
+  var copyNext = document.getElementById('copyNext');
+  var copyNextTimer = 0;
   var copyBtns = Array.prototype.slice.call(document.querySelectorAll('.js-copy'));
   function copyText(txt){
     if(navigator.clipboard && window.isSecureContext !== false){
@@ -449,9 +456,11 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   function flashCopied(btn, ok){
     copyBtns.forEach(function(b){ if(b !== btn) resetCopyBtn(b); });
     clearTimeout(btn._copyTimer);
+    clearTimeout(copyNextTimer);
     var label = btn.querySelector('.copy-label');
     if(!ok){
       btn.classList.remove('copied');
+      if(copyNext) copyNext.classList.remove('show');
       if(label) label.textContent = 'Press ⌘/Ctrl+C';
       selectNode(promptEl);
       if(live) live.textContent = 'Copy was blocked by the browser. The prompt text is selected — press copy.';
@@ -460,8 +469,10 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
     }
     btn.classList.add('copied');
     if(label) label.textContent = 'Copied';
-    if(live) live.textContent = 'Prompt copied to clipboard.';
+    if(copyNext) copyNext.classList.add('show');
+    if(live) live.textContent = 'Prompt copied to clipboard. Paste it into your coding agent.';
     btn._copyTimer = setTimeout(function(){ resetCopyBtn(btn); }, 2000);
+    copyNextTimer = setTimeout(function(){ if(copyNext) copyNext.classList.remove('show'); }, 4500);
   }
   copyBtns.forEach(function(b){
     var lab = b.querySelector('.copy-label'); if(lab) b.setAttribute('data-label', lab.textContent);

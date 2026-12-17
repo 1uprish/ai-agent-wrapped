@@ -3,6 +3,18 @@
 (function(){
   var btn = document.getElementById('musicBtn'), audio = document.getElementById('bgMusic');
   if(!btn || !audio) return;
+  var dataEl = document.getElementById('musicData'), audioLoaded = false;
+  function ensureAudio(){
+    if(audioLoaded) return true;
+    if(!dataEl) return false;
+    var b64 = (dataEl.textContent || '').replace(/\s+/g, '');
+    if(!b64) return false;
+    audio.src = 'data:audio/mp4;base64,' + b64;
+    try{ audio.load(); }catch(e){}
+    audioLoaded = true;
+    try{ dataEl.parentNode.removeChild(dataEl); dataEl = null; }catch(e){}
+    return true;
+  }
   var ac = null, enabled = false, started = false, ducked = false, fadeTimer = 0, lastIdx = null, lastNoteAt = 0;
   var MUSIC_VOL = 0.28, STORE_KEY = 'ai-agent-wrapped-music-muted';
   try{ if(localStorage.getItem(STORE_KEY) === '0') enabled = true; }catch(e){}
@@ -125,6 +137,7 @@
   }
   function startMusic(){
     if(!enabled || !started || ducked || document.hidden) return;
+    if(!ensureAudio()) return;
     if(!audio.paused){ fadeTo(MUSIC_VOL, 260); return; }
     try{ audio.volume = 0; }catch(e){}
     var p = audio.play();

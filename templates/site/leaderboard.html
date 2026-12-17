@@ -19,6 +19,8 @@
 <meta name="twitter:description" content="Top token users from AI Agent Wrapped. Drop your wrapped.json for your rank, or post your score to the board.">
 <meta name="twitter:image" content="https://ai-agent-wrapped.pages.dev/assets/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2315171c'/%3E%3Cpath d='M8 2l1.5 4.5L14 8l-4.5 1.5L8 14 6.5 9.5 2 8l4.5-1.5z' fill='%23d8ff3e'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <style>
 :root{
   --page:#f5f5f7; --bg:#ffffff; --ink:#15171c; --muted:#666b76; --dim:#6b7080;
@@ -91,9 +93,17 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .podium-col.p1 .podium-step{height:100px;font-size:24px;padding-top:12px;background:#e9eaef;border-color:#dcdee5}
 .podium-col.p2 .podium-step{height:66px}
 .podium-col.p3 .podium-step{height:48px;font-size:17px}
+.ava-open{background:transparent;border:1.5px dashed #cfd2da}
+.podium-empty .podium-name{color:var(--muted);font-weight:560}
+.podium-empty .podium-tokens{color:var(--dim)}
+.podium-empty .podium-step{background:#fbfbfd;border-style:dashed;border-color:#e2e4e9;color:#9da1ad}
+.podium-note{margin:0;padding:12px 30px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--muted);border-bottom:1px solid var(--line)}
+.podium-note[hidden]{display:none}
+.podium-note a{color:var(--ink);text-underline-offset:3px}
 @media (max-width:560px){
   .board-top{padding:22px 18px 14px}
   .demo-note{padding:0 18px 10px}
+  .podium-note{padding:11px 18px}
   .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:12px}
   .filter{height:36px;padding:0 6px;font-size:12px}
   .podium{padding:22px 18px 0;gap:8px}
@@ -229,7 +239,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
           <div>
             <h1 id="boardHeading">Who ran the tokens?</h1>
             <p class="lb-lead">Tokens pushed through coding agents{% if board.year %} in {{ board.year }}{% endif %}.</p>
-            <p class="lb-meta" id="lbMeta">{{ count }} player{{ '' if count == 1 else 's' }}{% if board.updated %} · Updated {{ board.updated }}{% endif %}</p>
+            <p class="lb-meta" id="lbMeta">{{ count }} player{{ '' if count == 1 else 's' }}{% if board.updated %} · Updated&nbsp;{{ board.updated.replace('-', '‑') }}{% endif %}</p>
           </div>
           <div class="filters" id="filters" role="group" aria-label="Filter leaderboard by top tool">
             <button type="button" class="filter sel" data-filter="all" aria-pressed="true" tabindex="0">All</button>
@@ -252,6 +262,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
           </article>
           {% endif %}{% endfor %}
         </div>
+        <p class="podium-note" id="podiumNote" hidden>Spots are open. <a href="index.html#prompt">Post your score</a> to claim one.</p>
 
         <ol class="board-list" id="boardList">
           {% for e in entries %}{% if e.rank > 3 %}
@@ -311,7 +322,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
 
 <footer>
   <div class="wrap foot-in">
-    <span class="foot-note">No accounts. No uploads.</span>
+    <span class="foot-note">No accounts. No telemetry.</span>
     <nav class="foot-links" aria-label="Footer">
       <a href="index.html#prompt">Get the prompt</a>
       <a href="index.html">Home</a>
@@ -327,12 +338,15 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
   'use strict';
   var BOARD = {{ entries_json|safe }};
   var DEMO = {{ 'true' if board.demo else 'false' }};
+  var UPDATED = {{ (board.updated or '')|tojson }};
   var AV_ART = {{ avatar_art|safe }};
   var FILTERS = {all: 'The board.', 'Claude Code': 'Top of the Claude Code pile.', 'Codex': 'Top of the Codex pile.', 'OpenCode': 'Top of the OpenCode pile.', 'Other': 'Top of the rest of the pile.'};
   var activeFilter = 'all';
   var podium = document.getElementById('podium');
   var boardList = document.getElementById('boardList');
   var boardEmpty = document.getElementById('boardEmpty');
+  var boardNote = document.getElementById('podiumNote');
+  var lbMeta = document.getElementById('lbMeta');
   var boardTitle = document.getElementById('boardTitle');
   var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
   var live = document.getElementById('live');
@@ -391,8 +405,17 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
   function podiumHtml(list){
     var order = [1, 0, 2], html = '';
     order.forEach(function(idx){
-      if(idx >= list.length) return;
-      var e = list[idx], rank = idx + 1;
+      var rank = idx + 1;
+      if(idx >= list.length){
+        html += '<article class="podium-col p' + rank + ' podium-empty" aria-hidden="true">' +
+          '<span class="ava ava-lg ava-open"></span>' +
+          '<h3 class="podium-name">Open</h3>' +
+          '<p class="podium-tokens">Be first</p>' +
+          '<div class="podium-step"><span>' + rank + '</span></div>' +
+        '</article>';
+        return;
+      }
+      var e = list[idx];
       html += '<article class="podium-col p' + rank + '">' +
         avatarHtml(e, 'ava-lg') +
         '<h3 class="podium-name">' + esc(e.name) + (e.country ? '<span class="cc">' + esc(e.country) + '</span>' : '') + '</h3>' +
@@ -417,6 +440,13 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
     podium.innerHTML = podiumHtml(list);
     boardList.innerHTML = list.slice(3).map(function(e, i){ return rowHtml(e, i + 4); }).join('');
     boardEmpty.hidden = list.length > 0;
+    if(boardNote) boardNote.hidden = !(list.length > 0 && list.length < 3);
+    if(lbMeta){
+      var metaText = list.length + (list.length === 1 ? ' player' : ' players');
+      if(activeFilter !== 'all') metaText += ' · ' + activeFilter;
+      if(UPDATED) metaText += ' · Updated\u00a0' + UPDATED.replace(/-/g, '\u2011');
+      lbMeta.textContent = metaText;
+    }
     boardTitle.textContent = (FILTERS[activeFilter] || 'The board.') + ' ' + list.length + (list.length === 1 ? ' player.' : ' players.');
     filters.forEach(function(b){
       var on = b.getAttribute('data-filter') === activeFilter;
@@ -561,7 +591,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
       var mine = BOARD.filter(function(e){ return e.is_you; });
       BOARD = incoming.concat(mine);
       var dn = document.getElementById('demoNote'); if(dn) dn.hidden = true;
-      var meta = document.getElementById('lbMeta'); if(meta) meta.textContent = (BOARD.length === 1 ? '1 player' : BOARD.length + ' players') + (data.updated ? ' · Updated ' + data.updated : '');
+      if(data.updated) UPDATED = data.updated;
       renderBoard();
     }).catch(function(){});
   }
