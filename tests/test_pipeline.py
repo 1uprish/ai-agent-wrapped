@@ -437,6 +437,53 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(d["meta"]["detected"][0]["status"], "import_empty")
 
 
+    def test_write_import_templates_creates_fillable_files_without_overwriting(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            wrapped = td / "wrapped.json"
+            wrapped.write_text(json.dumps({"meta": {"year": 2025, "tools": ["claude_code"], "detected": [
+                {"id": "cursor", "label": "Cursor", "status": "detected_no_usage"},
+                {"id": "copilot", "label": "GitHub Copilot", "status": "detected_no_usage"},
+                {"id": "claude_code", "label": "Claude Code", "status": "detected_no_usage"},
+            ]}}))
+            imp = td / "imports"
+            res = collect_any.write_import_templates(out_path=wrapped, import_dir=imp)
+            self.assertEqual(res["year"], 2025)
+            self.assertEqual([Path(p).name for p in res["written"]], ["cursor.json", "copilot.json"])
+            cursor = json.loads((imp / "cursor.json").read_text())
+            self.assertEqual(cursor["tool"], "cursor")
+            self.assertEqual(cursor["label"], "Cursor")
+            self.assertEqual(cursor["sessions"], [])
+            self.assertTrue(cursor["_example_session"]["ts"].startswith("2025-"))
+            self.assertIn("_how_to_fill", cursor)
+            self.assertTrue((imp / "copilot.json").exists())
+            # editing then re-running keeps the existing template untouched
+            cursor["sessions"].append({"ts": "2025-04-02T10:00:00Z", "tokens": 1000})
+            (imp / "cursor.json").write_text(json.dumps(cursor))
+            before = (imp / "cursor.json").read_text()
+            res2 = collect_any.write_import_templates(out_path=wrapped, import_dir=imp)
+            self.assertEqual(res2["written"], [])
+            self.assertEqual(len(res2["skipped"]), 2)
+            self.assertEqual((imp / "cursor.json").read_text(), before)
+            # no detected gaps -> no directory or files created
+            wrapped2 = td / "wrapped2.json"
+            wrapped2.write_text(json.dumps({"meta": {"year": 2025, "tools": ["claude_code"], "detected": []}}))
+            res3 = collect_any.write_import_templates(out_path=wrapped2, import_dir=td / "imports2")
+            self.assertEqual(res3["written"], [])
+            self.assertFalse((td / "imports2").exists())
+
+    def test_write_import_templates_reads_missing_wrapped_by_probing(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            with mock.patch.object(collect_any, "probe_cursor", return_value={"id": "cursor", "label": "Cursor", "status": "detected_no_usage"}), \
+                 mock.patch.object(collect_any, "probe_copilot", return_value=None), \
+                 mock.patch.object(collect_any, "probe_other_tools", return_value=[]):
+                res = collect_any.write_import_templates(out_path=td / "missing.json", import_dir=td / "imports", year=2024)
+            self.assertEqual([Path(p).name for p in res["written"]], ["cursor.json"])
+            cur = json.loads((td / "imports" / "cursor.json").read_text())
+            self.assertTrue(cur["_example_session"]["ts"].startswith("2024-"))
+
+
 class AuditEdgeCaseTests(unittest.TestCase):
     def _build_import(self, raws, year=2026, settings=None):
         with tempfile.TemporaryDirectory() as td:

@@ -1280,6 +1280,98 @@ def select_data_year(requested_year, imports, settings, probe, builtins, now=Non
     return data, year
 
 
+
+# --------------------------------------------------------------------------- import templates
+def _detected_from_saved(out_path):
+    """Read detected tools from an existing wrapped.json; returns (list|None, used_ids, year)."""
+    try:
+        raw = _read_json(out_path)
+    except Exception:
+        return None, set(), None
+    if not isinstance(raw, dict):
+        return None, set(), None
+    meta = raw.get("meta") or {}
+    detected = meta.get("detected")
+    if not isinstance(detected, list):
+        return None, set(), meta.get("year")
+    return detected, {str(t).lower() for t in (meta.get("tools") or [])}, meta.get("year")
+
+
+def write_import_templates(out_path=None, import_dir=None, year=None):
+    """Write starter data/imports/<tool>.json files for detected-but-unused tools.
+
+    Never overwrites an existing template and never invents usage: each file carries an
+    empty sessions list plus a format example to fill from the app's real usage export.
+    """
+    out_path = Path(out_path) if out_path else ROOT / "data" / "wrapped.json"
+    import_dir = Path(import_dir) if import_dir else ROOT / "data" / "imports"
+    detected, used_ids, saved_year = _detected_from_saved(out_path)
+    if year is not None:
+        wrapped_year = int(year)
+    elif saved_year:
+        wrapped_year = int(saved_year)
+    else:
+        wrapped_year = dt.datetime.now(dt.timezone.utc).year
+    if detected is None:
+        detected = [p for p in (probe_cursor(), probe_copilot()) + tuple(probe_other_tools()) if p]
+
+    seen, targets = set(), []
+    for probe in detected:
+        if not isinstance(probe, dict):
+            continue
+        tid = re.sub(r"[^a-z0-9_\-]+", "", str(probe.get("id") or "").strip().lower())
+        if not tid or tid in seen or tid in used_ids:
+            continue
+        seen.add(tid)
+        meta = TOOL_META.get(tid, {})
+        targets.append({
+            "id": tid,
+            "label": str(probe.get("label") or meta.get("label") or tid.replace("_", " ").title()),
+            "color": meta.get("color") or FALLBACK_COLORS[len(targets) % len(FALLBACK_COLORS)],
+        })
+
+    written, skipped = [], []
+    if targets:
+        import_dir.mkdir(parents=True, exist_ok=True)
+    for t in targets:
+        dest = import_dir / (t["id"] + ".json")
+        if dest.exists():
+            skipped.append(str(dest))
+            continue
+        payload = {
+            "tool": t["id"],
+            "label": t["label"],
+            "color": t["color"],
+            "_how_to_fill": (
+                f"Export your {t['label']} usage for {wrapped_year} and paste sessions into the sessions array. "
+                "Only ts and tokens are required per session; see _example_session for the optional fields that "
+                "unlock more cards. Delete this note when done, then run: python3 collect_any.py --out data/wrapped.json"
+            ),
+            "_example_session": {
+                "ts": f"{wrapped_year}-04-02T10:00:00Z",
+                "tokens": 120000,
+                "model": "claude-sonnet-4",
+                "project": "my-app",
+                "cost_usd": 0.42,
+                "input": 1000,
+                "output": 300,
+                "cache_read": 118000,
+                "cache_write": 0,
+                "reasoning": 0,
+                "duration_minutes": 25,
+                "subagent": False,
+            },
+            "sessions": [],
+        }
+        dest.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        written.append(str(dest))
+    return {
+        "ok": True, "year": wrapped_year, "dir": str(import_dir),
+        "written": written, "skipped": skipped,
+        "targets": [{"id": t["id"], "label": t["label"]} for t in targets],
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--year", type=int, default=None, help="year to wrap (default: latest active year, starting from the current UTC year)")
@@ -1294,7 +1386,28 @@ def main():
     ap.add_argument("--currency-code", default=None, help="override local currency code, e.g. EUR")
     ap.add_argument("--currency-symbol", default=None, help="override local currency symbol, e.g. €")
     ap.add_argument("--currency-rate", type=float, default=None, help="override units of local currency per 1 USD")
+    ap.add_argument("--write-import-templates", action="store_true", help="write starter data/imports/<tool>.json templates for detected-but-unused tools (e.g. Cursor, GitHub Copilot) and exit")
+    ap.add_argument("--import-dir", default=None, help="directory for --write-import-templates (default: data/imports)")
     args = ap.parse_args()
+
+    if args.write_import_templates:
+        res = write_import_templates(out_path=args.out, import_dir=args.import_dir or (ROOT / "data" / "imports"), year=args.year)
+        if res["written"]:
+            print(f"Wrote {len(res['written'])} import template{'s' if len(res['written']) != 1 else ''} for {res['year']} in {res['dir']}:")
+            for path in res["written"]:
+                print("  " + path)
+            print(f"Fill sessions[] with real usage (ts + tokens required), then run: python3 collect_any.py --out {args.out}")
+        elif res["skipped"]:
+            print("Import templates already exist; left untouched:")
+            for path in res["skipped"]:
+                print("  " + path)
+        else:
+            print("No detected tools need import templates; nothing to place.")
+        if res["written"] and res["skipped"]:
+            print("Left existing template(s) untouched:")
+            for path in res["skipped"]:
+                print("  " + path)
+        return
 
     imports = list(args.imports)
     auto_dir = ROOT / "data" / "imports"

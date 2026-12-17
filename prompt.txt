@@ -44,7 +44,7 @@ DISPLAY NAME (optional, never block the deck for it)
    - player.name — optional display name (first name shown on the cover, clip and picture; also prefills the leaderboard)
    - meta.personalization + totals.pricing — detected country, timezone, currency code/symbol/rate and whether it came from timezone, locale, manual flag or none (if source/default is wrong, re-run with --country XX)
    - totals.tokens, totals.sessions (token-bearing sessions), totals.active_days (token-bearing days), totals.active_months, totals.cost, totals.breakdown_known_tools, session_span, subagents, persona.traits
-   Report these back to me briefly before/after rendering. Never hide a detected tool that was left out; tell me how to export and import it.
+   Report these back to me briefly before/after rendering. Never hide a detected tool that was left out; mention it in the report — the ASK FOR MORE step offers starter import templates.
 
 5. RENDER + HAND OFF
    python3 render_arcade.py --data data/wrapped.json --out arcade-wrapped.html
@@ -57,12 +57,21 @@ DISPLAY NAME (optional, never block the deck for it)
    If you can open a browser, load index.html (its hero now embeds YOUR_DECK) and open arcade-wrapped.html full-page. Sweep all slides at 390x700 and 320x568, confirm no horizontal/vertical overflow and no console errors, try the Clip and Picture tabs (framed WYSIWYG previews) and interactive cards including keyboard controls. Optionally run Lighthouse on the Share slide: accessibility and best practices should be 100.
    When done, open arcade-wrapped.html in my browser so I see my wrapped immediately — `open arcade-wrapped.html` on macOS, `xdg-open arcade-wrapped.html` on Linux, or your browser tool. Do not make me hunt for the file.
 
-7. REPORT BACK (short)
+7. ASK FOR MORE (Yes/No popup — only when something is missing; never block the deck)
+   - Ask only after arcade-wrapped.html is generated and opened, and only if meta.detected lists a tool with no token data (e.g. Cursor, GitHub Copilot) or an import would fill missing cost/cache cards.
+   - If your agent has a structured Yes/No question UI, show ONE question:
+     Question: "Want more cards in your wrapped? I can place starter import files in data/imports/ for <tool labels>. Paste your usage export into them and I'll rebuild your wrapped."
+     Options: "Yes, place the starter files" / "No thanks".
+   - If I answer Yes: run `python3 collect_any.py --write-import-templates`, tell me the file paths it wrote, and stop there. Do not re-render until I fill them and ask you to rebuild; when I do, re-run collect + render.
+   - If I answer No: skip the templates; don't bring it up again.
+   - If your agent has no question UI: skip the popup and put at most one short unlock line in the report.
+
+8. REPORT BACK (short)
    - Total tokens, sessions, active days/months, list price value if shown (USD + local currency when configured)
    - Detected country + currency and how it was chosen (timezone / locale / override), so I can correct it
    - Display name used on the wrapped / leaderboard (saved as player.name)
-   - Tools included, tools detected but not included (and the one-line import hint for each)
+   - Tools included and tools detected but not included (mention them, never hide them)
    - Cards rendered (and cards dropped because the data does not exist)
    - Any reader warnings (meta.reader_errors) or empty/missing ledgers
    - Path to arcade-wrapped.html (index.html hero now opens YOUR_DECK directly)
-   - Any import file I should fill to unlock more cards (Codex subagents, cache split, cost, session spans, etc. only unlock when the imported sessions carry those fields)
+   - If I answered Yes to the import-template offer: the template paths it wrote (imports only unlock more cards after the sessions carry real fields). Otherwise omit any unlock list, or keep it to one short line when no question UI was available.
