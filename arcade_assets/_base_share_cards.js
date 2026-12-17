@@ -1286,38 +1286,76 @@
       if(subEl){
         subEnd = drawRich(ctx, domSegs(subEl, '400 33px ' + MONO, 'rgba(242,241,234,.62)', { boldFont: '700 33px ' + MONO, boldColor: FG }), 540, y + 14, CW - 10, { align: 'center', lineH: 46, maxLines: 2 });
       }
-      var ctaY = Math.min(1470, subEnd + 56);
+      var rowEl = slide.querySelector('.ending-board #boardRow');
+      var linkEl = slide.querySelector('.ending-board #boardLink');
+      var showForm = !!(rowEl && !rowEl.hidden);
+      var showLink = !!(linkEl && !linkEl.hidden);
+      var hasBoardUi = showForm || showLink;
+      var ctaY = Math.min(hasBoardUi ? 1320 : 1470, subEnd + 56);
       pill(ctx, 540, ctaY, [
         { text: 'SHARE YOUR YEAR', color: 'rgba(242,241,234,.88)', font: '700 23px ' + MONO, sp: 3.0 },
         { text: '  →', color: key, font: '400 30px ' + PIX }
       ], { h: 64, pad: 34 });
-      /* leaderboard box (mirrors the slide's ending-board link) */
-      var boxY = ctaY + 64 + 34, boxH = 132;
+      /* leaderboard box (mirrors the slide's ending-board card with its current post form / link state) */
+      var boxY = Math.min(ctaY + 64 + 34, 1690 - (hasBoardUi ? 236 : 132));
+      var boxH = hasBoardUi ? 236 : 132;
       var bgr = ctx.createLinearGradient(0, boxY, 0, boxY + boxH);
       bgr.addColorStop(0, 'rgba(216,255,62,.075)'); bgr.addColorStop(1, 'rgba(10,12,21,.72)');
       pathRound(ctx, L, boxY, CW, boxH, 26); ctx.fillStyle = bgr; ctx.fill();
       ctx.strokeStyle = 'rgba(216,255,62,.24)'; ctx.lineWidth = 2; pathRound(ctx, L, boxY, CW, boxH, 26); ctx.stroke();
-      var icx = L + 28, icy = boxY + (boxH - 66) / 2;
-      pathRound(ctx, icx, icy, 66, 66, 18); ctx.fillStyle = 'rgba(216,255,62,.1)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(216,255,62,.22)'; ctx.lineWidth = 2; pathRound(ctx, icx, icy, 66, 66, 18); ctx.stroke();
+      var headTop = boxY + 30;
+      var icx = L + 28, icy = headTop, ibs = 66;
+      pathRound(ctx, icx, icy, ibs, ibs, 18); ctx.fillStyle = 'rgba(216,255,62,.1)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(216,255,62,.22)'; ctx.lineWidth = 2; pathRound(ctx, icx, icy, ibs, ibs, 18); ctx.stroke();
       /* pixel trophy */
       var tr = [[2,1,7,1],[0,2,1,2],[1,2,9,1],[10,2,1,2],[1,3,9,1],[2,4,7,1],[4,5,3,2],[4,7,3,1],[2,8,7,1],[1,9,9,1]];
-      var tsc = 32 / 11, tx0 = icx + 33 - 16, ty0 = icy + 33 - 16;
+      var tsc = 32 / 11, tx0 = icx + ibs / 2 - 16, ty0 = icy + ibs / 2 - 16;
       ctx.fillStyle = key; tr.forEach(function(r){ ctx.fillRect(tx0 + r[0] * tsc, ty0 + r[1] * tsc, r[2] * tsc, r[3] * tsc); });
-      var tbx = icx + 66 + 26;
+      var tbx = icx + ibs + 26;
       var ebK = (txt(slide, '.ending-board .eb-k') || 'The token leaderboard').toUpperCase();
-      ctx.textAlign = 'left'; ctx.fillStyle = key; ctx.font = '700 24px ' + MONO; trackedAt(ctx, ebK, tbx, boxY + 54, 2.2, 'left');
+      ctx.textAlign = 'left'; ctx.fillStyle = key; ctx.font = '700 24px ' + MONO; trackedAt(ctx, ebK, tbx, headTop + 27, 2.2, 'left');
       var subQ = txt(slide, '.ending-board .eb-sub') || ('How does ' + fmtTok(WRAPPED.totals.tokens) + ' tokens rank?');
-      var qs = fitSize(subQ, 32, CW - (tbx - L) - 156); ctx.fillStyle = 'rgba(242,241,234,.64)'; ctx.font = '400 ' + qs + 'px ' + PIX; ctx.fillText(subQ, tbx, boxY + 96);
+      var qs = fitSize(subQ, 32, CW - (tbx - L) - 166); ctx.fillStyle = 'rgba(242,241,234,.64)'; ctx.font = '400 ' + qs + 'px ' + PIX; ctx.fillText(subQ, tbx, headTop + 64);
       /* open pill */
       var goTxt = 'OPEN', goFont = '700 21px ' + MONO, goSp = 1.6;
       ctx.font = goFont; var gw = trackedWidth(ctx, goTxt, goSp) + 24, arrW = 22, pw = gw + arrW + 44, ph2 = 46;
-      var gx = R - 28 - pw, gy = boxY + (boxH - ph2) / 2;
+      var gx = R - 28 - pw, gy = headTop + (ibs - ph2) / 2;
       pathRound(ctx, gx, gy, pw, ph2, ph2 / 2); ctx.fillStyle = 'rgba(216,255,62,.12)'; ctx.fill();
       ctx.strokeStyle = 'rgba(216,255,62,.32)'; ctx.lineWidth = 2; pathRound(ctx, gx, gy, pw, ph2, ph2 / 2); ctx.stroke();
       ctx.fillStyle = key; tracked(ctx, goTxt, gx + 22, gy + 30, goSp);
       ctx.fillStyle = key; ctx.font = '400 26px ' + PIX; ctx.fillText('↗', gx + 22 + gw + 2, gy + 31);
       ctx.textAlign = 'left';
+      if(showForm){
+        var fy = headTop + ibs + 22, fh = 76, fx = L + 28, fw = CW - 56;
+        /* post button on the right */
+        var postTxt = txt(slide, '.ending-board #boardBtnLabel') || 'Post to board';
+        var pf = '400 32px ' + PIX, pIcon = 30, pGap = 12, pPad = 26;
+        ctx.font = pf; var pwb = fitSize(postTxt, 32, 300); ctx.font = '400 ' + pwb + 'px ' + PIX;
+        var bw = ctx.measureText(postTxt).width + pIcon + pGap + pPad * 2;
+        var bx = fx + fw - bw;
+        pathRound(ctx, fx, fy, fw - bw - 12, fh, 18); ctx.fillStyle = 'rgba(5,6,12,.45)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 2; pathRound(ctx, fx, fy, fw - bw - 12, fh, 18); ctx.stroke();
+        var inputEl = slide.querySelector('.ending-board #boardName');
+        var handle = inputEl ? (inputEl.value || '').trim() : '';
+        ctx.font = '400 28px ' + MONO; ctx.textAlign = 'left';
+        ctx.fillStyle = handle ? FG : 'rgba(242,241,234,.44)'; ctx.fillText(handle || (inputEl ? (inputEl.getAttribute('placeholder') || 'Your handle') : 'Your handle'), fx + 22, fy + 48);
+        /* lime post button */
+        var pgrad = ctx.createLinearGradient(0, fy, 0, fy + fh); pgrad.addColorStop(0, '#e9ff86'); pgrad.addColorStop(.58, '#d8ff3e'); pgrad.addColorStop(1, '#cbf32f');
+        pathRound(ctx, bx, fy, bw, fh, 18); ctx.fillStyle = pgrad; ctx.fill();
+        /* basket icon */
+        var br = [[1,2,1,1],[4,1,1,2],[6,1,1,2],[9,2,1,1],[1,3,2,1],[8,3,2,1],[1,4,9,1],[2,5,7,1],[2,6,7,1],[2,7,2,1],[5,7,1,1],[7,7,2,1]];
+        var bs = pIcon / 11, bix = bx + pPad, biy = fy + (fh - pIcon) / 2;
+        ctx.fillStyle = '#05060c'; br.forEach(function(r){ ctx.fillRect(bix + r[0] * bs, biy + r[1] * bs, r[2] * bs, r[3] * bs); });
+        ctx.fillStyle = '#05060c'; ctx.font = '400 ' + pwb + 'px ' + PIX; ctx.fillText(postTxt, bix + pIcon + pGap, fy + fh / 2 + 11);
+        ctx.textAlign = 'left';
+      } else if(showLink && linkEl){
+        var fy2 = headTop + ibs + 22, fh2 = 76;
+        var lgrad = ctx.createLinearGradient(0, fy2, 0, fy2 + fh2); lgrad.addColorStop(0, '#e9ff86'); lgrad.addColorStop(.58, '#d8ff3e'); lgrad.addColorStop(1, '#cbf32f');
+        pathRound(ctx, L + 28, fy2, CW - 56, fh2, 18); ctx.fillStyle = lgrad; ctx.fill();
+        var rankTxt = txt(slide, '.ending-board #boardRank') || 'Posted';
+        ctx.fillStyle = 'rgba(5,6,12,.78)'; ctx.font = '400 30px ' + PIX; ctx.fillText(rankTxt, L + 54, fy2 + 48);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#05060c'; ctx.fillText('View leaderboard ↗', R - 54, fy2 + 48); ctx.textAlign = 'left';
+      }
       footer(ctx, "THAT'S A WRAP");
     }
 

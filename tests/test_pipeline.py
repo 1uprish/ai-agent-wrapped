@@ -80,16 +80,27 @@ class RenderTests(unittest.TestCase):
         page, ids = render_html(load_fixture("full_example"))
         self.assertIn("slide-share", ids)
         for needle in ('id="shareX"', 'id="shareIG"', "twitter.com/intent/tweet", "instagram.com", '"x_text":"', '"ig_text":"', "Beat my score:", "#AIWrapped",
-                       "Share on Instagram", "share-board-link", 'id="boardLink"', "View leaderboard", "Post to board"):
+                       "Share on Instagram", 'id="boardLink"', "View leaderboard", "Post to board"):
             self.assertIn(needle, page)
         # Row 2 of the share sheet: primary action, X and Instagram share one row; mode toggle is row 1.
         act = page.index('class="share-actions"')
-        block = page[act:page.index('class="share-board"', act)]
+        block = page[act:page.index('class="share-progress"', act)]
         for needle in ('id="shareBtn"', 'id="shareX"', 'id="shareIG"', '>X</span>', '>Instagram</span>'):
             self.assertIn(needle, block)
         self.assertLess(block.index('id="shareBtn"'), block.index('id="shareX"'))
         self.assertLess(block.index('id="shareX"'), block.index('id="shareIG"'))
         self.assertNotIn("share-socials", page)
+        self.assertNotIn("share-board", page)
+        self.assertNotIn('id="shareBoard"', page)
+        # Post to board now lives on the ending slide, not the last (share) slide.
+        end_a = page.index('id="slide-ending"')
+        share_a = page.index('id="slide-share"', end_a)
+        ending = page[end_a:share_a]
+        share = page[share_a:page.index('</section>', share_a)]
+        for needle in ('id="endingBoard"', 'id="boardRow"', 'id="boardName"', 'id="boardBtn"', 'id="boardLink"', "Post to board", "View leaderboard"):
+            self.assertIn(needle, ending)
+        for needle in ('id="boardBtn"', 'id="boardName"', "Post to board"):
+            self.assertNotIn(needle, share)
 
     def test_full_example_keeps_dynamic_folios_and_aria(self):
         page, ids = render_html(load_fixture("full_example"))

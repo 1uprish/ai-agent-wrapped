@@ -751,16 +751,40 @@ def build_persona(d, X):
     return slide("slide-persona", traits[0]["name"].rstrip("."), "persona", {"first": first, "traits": trs, "persona_word": plural(len(trs), "persona")})
 
 
+def make_board(d):
+    board_api = leaderboard_api_base()
+    if not board_api:
+        return None
+    t = d["totals"]; bt = t["by_tool"]; ids = tool_order(d)
+    tms = d["leaderboards"].get("top_models") or []
+    traits = (d.get("persona") or {}).get("traits") or []
+    bt0 = bt[ids[0]] if ids else {}
+    return {
+        "url": board_api.rstrip("/") + "/leaderboard",
+        "name": str(((d.get("player") or {}).get("name") or "")).strip()[:32],
+        "tokens": int(t.get("tokens") or 0),
+        "sessions": int(t.get("sessions") or 0),
+        "active_days": int(t.get("active_days") or 0),
+        "top_tool": bt0.get("label", "Unknown"),
+        "top_model": (tms[0]["name"] if tms else "unknown"),
+        "persona": (traits[0]["short"] if traits else "Mystery"),
+    }
+
+
 def build_ending(d, X):
     t, year = d["totals"], d["meta"]["year"]
     n_tools = len(tool_order(d))
     lb_base = (leaderboard_api_base() or "https://ai-agent-wrapped.pages.dev").rstrip("/")
+    board = make_board(d)
+    if board:
+        X["board"] = {"api": leaderboard_api_base(), "payload": board, "url": board["url"]}
     return slide("slide-ending", "That’s a wrap", "ending", {
         "year": year,
         "name": display_name(d),
         "tokens_label": fmt_tok(t["tokens"]),
         "tools_label": f"{n_tools} agent" + ("" if n_tools == 1 else "s"),
         "lb_url": lb_base + "/leaderboard",
+        "board": board,
     })
 
 
@@ -950,21 +974,9 @@ def build_share(d, X):
     scene_text = ", ".join(sc["chapter"] for sc in scenes[:-1]) + ", and " + scenes[-1]["chapter"]
     chip_names = {"TOP MODEL": "Top model", "PEAK MONTH": "Peak month", "LONGEST STREAK": "Streak", "PERSONA": "Persona",
                   "BUSIEST DAY": "Busiest day", "LOGGED COST": "Cost", "THAT'S ABOUT": "Basket", "SESSIONS": "Sessions", "ACTIVE DAYS": "Active days", "MODELS USED": "Models"}
-    board_api = leaderboard_api_base()
-    board = None
-    if board_api:
-        bt0 = bt[ids[0]] if ids else {}
-        board = {
-            "url": board_api.rstrip("/") + "/leaderboard",
-            "name": str(((d.get("player") or {}).get("name") or "")).strip()[:32],
-            "tokens": int(t.get("tokens") or 0),
-            "sessions": int(t.get("sessions") or 0),
-            "active_days": int(t.get("active_days") or 0),
-            "top_tool": bt0.get("label", "Unknown"),
-            "top_model": (tms[0]["name"] if tms else "unknown"),
-            "persona": (traits[0]["short"] if traits else "Mystery"),
-        }
-        X["board"] = {"api": board_api, "payload": board, "url": board["url"]}
+    board = make_board(d)
+    if board:
+        X["board"] = {"api": leaderboard_api_base(), "payload": board, "url": board["url"]}
     return slide("slide-share", "Share your recap", "share", {
         "dur": dur_label, "dur_int": int(round(total_dur)), "meta_clip": f"0:{int(round(total_dur)):02d}",
         "chapters": chapter_labels,

@@ -957,7 +957,7 @@
     var btn = document.getElementById('boardBtn'), input = document.getElementById('boardName');
     var row = document.getElementById('boardRow'), link = document.getElementById('boardLink'), rankEl = document.getElementById('boardRank');
     var btnLabel = document.getElementById('boardBtnLabel');
-    var statusEl = document.getElementById('shareStatus');
+    var statusEl = document.getElementById('boardStatus') || document.getElementById('shareStatus');
     function say(t){ if(statusEl) statusEl.textContent = t; }
     if(input && B.payload.name && !input.value) input.value = B.payload.name;
     if(!btn) return;
