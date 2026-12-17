@@ -45,6 +45,135 @@ def env():
     return Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
 
 
+
+# Deterministic pixel avatars: an 11x11 character built from name-hashed parts.
+AVATAR_PALETTE = [
+    ("#E8F0FF", "#2F5BD3"),
+    ("#EFEAFF", "#6741D9"),
+    ("#E4F6EC", "#1A7F4B"),
+    ("#FFEEDD", "#D9621A"),
+    ("#FFE8F0", "#D6336C"),
+    ("#E3F5F7", "#0B7F8A"),
+    ("#FBF3D5", "#9C7400"),
+    ("#ECEEF3", "#3A4150"),
+]
+
+AVATAR_HEADS = [
+    [  # round
+        "...........",
+        "...........",
+        "...XXXXX...",
+        "..XXXXXXX..",
+        ".XXXXXXXXX.",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        ".XXXXXXXXX.",
+        "..XXXXXXX..",
+    ],
+    [  # square
+        "...........",
+        "...........",
+        ".XXXXXXXXX.",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        ".XXXXXXXXX.",
+    ],
+    [  # cat
+        "...........",
+        "..X.....X..",
+        ".XXX...XXX.",
+        ".XXXXXXXXX.",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        ".XXXXXXXXX.",
+    ],
+    [  # tall
+        "...........",
+        "...........",
+        "..XXXXXXX..",
+        ".XXXXXXXXX.",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "XXXXXXXXXXX",
+        "..XXXXXXX..",
+    ],
+]
+
+AVATAR_EYES = [
+    [(4, 2), (4, 3), (5, 2), (5, 3), (4, 7), (4, 8), (5, 7), (5, 8)],  # block
+    [(4, 3), (5, 3), (4, 7), (5, 7)],  # tall
+    [(5, 2), (5, 3), (5, 7), (5, 8)],  # closed
+    [(4, 2), (4, 3), (5, 2), (5, 3), (5, 7), (5, 8)],  # wink
+    [(4, c) for c in range(2, 9)] + [(5, c) for c in range(2, 9)],  # visor
+]
+
+AVATAR_MOUTHS = [
+    [],  # none
+    [(7, 4), (7, 5), (7, 6)],  # line
+    [(7, 3), (7, 7), (8, 4), (8, 5), (8, 6)],  # smile
+    [(8, 4), (8, 5), (8, 6), (9, 4), (9, 5), (9, 6)],  # open
+    [(7, 3), (7, 4), (7, 5), (7, 6), (7, 7)],  # flat
+]
+
+AVATAR_TOPS = [
+    [],  # none
+    [(0, 4), (0, 5), (0, 6), (1, 5)],  # antenna
+    [(0, 3), (0, 4), (0, 6), (0, 7), (1, 5)],  # sprout
+    [(0, 2), (0, 5), (0, 8), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8)],  # crown
+    [(0, 3), (0, 4), (0, 5), (0, 6), (0, 7)],  # halo
+]
+
+
+def avatar_hash(name):
+    h = 2166136261
+    for ch in str(name or "x"):
+        h = ((h ^ ord(ch)) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def avatar_svg(name):
+    h = avatar_hash(name)
+    head = AVATAR_HEADS[h % len(AVATAR_HEADS)]
+    eyes = AVATAR_EYES[(h >> 2) % len(AVATAR_EYES)]
+    mouth = AVATAR_MOUTHS[(h >> 5) % len(AVATAR_MOUTHS)]
+    top = AVATAR_TOPS[(h >> 8) % len(AVATAR_TOPS)]
+    bg, fg = AVATAR_PALETTE[(h >> 11) % len(AVATAR_PALETTE)]
+    grid = [[ch == "X" for ch in row] for row in head]
+    for r, c in top:
+        grid[r][c] = True
+    for r, c in eyes:
+        grid[r][c] = False
+    for r, c in mouth:
+        grid[r][c] = False
+    rects = []
+    for r, row in enumerate(grid):
+        c = 0
+        while c < len(row):
+            if not row[c]:
+                c += 1
+                continue
+            start = c
+            while c < len(row) and row[c]:
+                c += 1
+            rects.append(f'<rect x="{start}" y="{r}" width="{c - start}" height="1"/>')
+    svg = f'<svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="{fg}">' + "".join(rects) + "</g></svg>"
+    return bg, fg, svg
+
+
 def fmt_tokens(n):
     n = float(n or 0)
     if n >= 1e12:
@@ -60,9 +189,14 @@ def fmt_tokens(n):
 
 def format_entry(e, rank):
     tokens = int(e.get("tokens") or 0)
+    name = e.get("name") or "anonymous"
+    avatar_bg, avatar_fg, avatar_markup = avatar_svg(name)
     return {
         "rank": rank,
-        "name": e.get("name") or "anonymous",
+        "name": name,
+        "avatar_bg": avatar_bg,
+        "avatar_fg": avatar_fg,
+        "avatar_svg": avatar_markup,
         "tokens": tokens,
         "tokens_label": fmt_tokens(tokens),
         "tokens_exact": f"{tokens:,}",
@@ -108,10 +242,15 @@ def render_leaderboard():
         "note": raw.get("note") or "",
         "entries": entries,
     }
-    entries_json = json.dumps(entries, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    json_entries = [{k: v for k, v in e.items() if not k.startswith("avatar_")} for e in entries]
+    entries_json = json.dumps(json_entries, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    avatar_art = json.dumps({
+        "heads": AVATAR_HEADS, "eyes": AVATAR_EYES, "mouths": AVATAR_MOUTHS,
+        "tops": AVATAR_TOPS, "palette": AVATAR_PALETTE,
+    }, separators=(",", ":")).replace("</", "<\\/")
     return env().get_template("site/leaderboard.html").render(
-        board=data, entries=entries, entries_json=entries_json, count=len(entries),
-        top=entries[0] if entries else None, font_css=font_css(), brand_svg=brand_svg(),
+        board=data, entries=entries, entries_json=entries_json, avatar_art=avatar_art, count=len(entries),
+        top=entries[0] if entries else None, brand_svg=brand_svg(),
     )
 
 

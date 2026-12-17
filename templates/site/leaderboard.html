@@ -74,6 +74,12 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 /* podium */
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;padding:28px 30px 0;margin:0;border-bottom:1px solid var(--line)}
 .podium-col{flex:1 1 0;max-width:200px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ava{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--av-bg,#ECEEF3);overflow:hidden}
+.ava svg{display:block;width:26px;height:26px}
+.ava-lg{width:54px;height:54px;border-radius:16px;margin-bottom:10px}
+.ava-lg svg{width:36px;height:36px}
+.podium-col.p1 .ava-lg{width:62px;height:62px;border-radius:18px}
+.podium-col.p1 .ava-lg svg{width:40px;height:40px}
 .podium-name{margin:0;font-size:14px;font-weight:600;letter-spacing:-.014em;line-height:1.3;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
 .podium-col.p1 .podium-name{font-size:15px}
 .cc{font-size:10px;letter-spacing:.05em;color:var(--dim);font-weight:600;text-transform:uppercase}
@@ -87,6 +93,10 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
   .demo-note{padding:0 18px 10px}
   .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:12px}
   .podium{padding:22px 18px 0;gap:8px}
+  .podium-col .ava-lg{width:46px;height:46px;border-radius:14px;margin-bottom:8px}
+  .podium-col .ava-lg svg{width:30px;height:30px}
+  .podium-col.p1 .ava-lg{width:54px;height:54px;border-radius:16px}
+  .podium-col.p1 .ava-lg svg{width:36px;height:36px}
   .podium-col .cc{display:none}
   .podium-name,.podium-col.p1 .podium-name{display:block;font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .podium-tokens{font-size:11.5px;margin-bottom:10px}
@@ -108,6 +118,7 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .board-row.you{background:#f3f9e3;margin:2px -12px;padding:12px;border-radius:12px;border-top-color:transparent}
 .board-row.you + .board-row{border-top-color:transparent}
 .rank{font-size:12.5px;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums}
+.player{display:flex;align-items:center;gap:12px;min-width:0}
 .who{display:flex;flex-direction:column;gap:1px;min-width:0}
 .pname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600;font-size:14.5px;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere;line-height:1.35}
 .psub{font-size:12.5px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -118,6 +129,9 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
   .board-list{padding:4px 18px 12px}
   .board-row{grid-template-columns:22px minmax(0,1fr) auto;column-gap:10px;padding:12px 0}
   .board-row.you{margin:2px -8px;padding:11px 8px}
+  .player{gap:10px}
+  .ava{width:36px;height:36px;border-radius:11px}
+  .ava svg{width:24px;height:24px}
   .pname{font-size:13.8px}
   .psub{font-size:11.8px}
   .tok b{font-size:13.8px}
@@ -225,6 +239,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
         <div class="podium" id="podium" aria-label="Top three players">
           {% for idx in [1, 0, 2] %}{% if idx < entries|length %}{% set e = entries[idx] %}
           <article class="podium-col p{{ e.rank }}">
+            <span class="ava ava-lg" style="--av-bg:{{ e.avatar_bg }}">{{ e.avatar_svg|safe }}</span>
             <h3 class="podium-name">{{ e.name }}{% if e.country %}<span class="cc">{{ e.country }}</span>{% endif %}</h3>
             <p class="podium-tokens">{{ e.tokens_label }} tokens</p>
             <div class="podium-step"><span>{{ e.rank }}</span></div>
@@ -236,9 +251,12 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
           {% for e in entries %}{% if e.rank > 3 %}
           <li class="board-row{% if e.is_you %} you{% endif %}">
             <span class="rank">{{ "%02d"|format(e.rank) }}</span>
-            <span class="who">
-              <span class="pname">{{ e.name }}{% if e.country %}<span class="cc">{{ e.country }}</span>{% endif %}</span>
-              <span class="psub">{{ e.top_tool }} · {{ e.persona }}</span>
+            <span class="player">
+              <span class="ava" style="--av-bg:{{ e.avatar_bg }}">{{ e.avatar_svg|safe }}</span>
+              <span class="who">
+                <span class="pname">{{ e.name }}{% if e.country %}<span class="cc">{{ e.country }}</span>{% endif %}</span>
+                <span class="psub">{{ e.top_tool }} · {{ e.persona }}</span>
+              </span>
             </span>
             <span class="tok"><b title="{{ e.tokens_exact }} tokens">{{ e.tokens_label }}</b></span>
           </li>
@@ -303,6 +321,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
   'use strict';
   var BOARD = {{ entries_json|safe }};
   var DEMO = {{ 'true' if board.demo else 'false' }};
+  var AV_ART = {{ avatar_art|safe }};
   var FILTERS = {all: 'The board.', 'Claude Code': 'Top of the Claude Code pile.', 'Codex': 'Top of the Codex pile.', 'OpenCode': 'Top of the OpenCode pile.', 'Other': 'Top of the rest of the pile.'};
   var activeFilter = 'all';
   var podium = document.getElementById('podium');
@@ -322,6 +341,35 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
     return String(Math.round(n));
   }
   function fmtInt(n){ return Math.round(Number(n) || 0).toLocaleString('en-US'); }
+  function avHash(name){
+    var h = 2166136261, s = String(name || 'x');
+    for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function avatarHtml(e, cls){
+    var h = avHash(e.name);
+    var head = AV_ART.heads[h % AV_ART.heads.length];
+    var eyes = AV_ART.eyes[(h >>> 2) % AV_ART.eyes.length];
+    var mouth = AV_ART.mouths[(h >>> 5) % AV_ART.mouths.length];
+    var top = AV_ART.tops[(h >>> 8) % AV_ART.tops.length];
+    var pal = AV_ART.palette[(h >>> 11) % AV_ART.palette.length];
+    var grid = [], r, c;
+    for(r = 0; r < 11; r++){ grid.push([]); for(c = 0; c < 11; c++) grid[r].push(head[r].charAt(c) === 'X'); }
+    top.forEach(function(p){ grid[p[0]][p[1]] = true; });
+    eyes.forEach(function(p){ grid[p[0]][p[1]] = false; });
+    mouth.forEach(function(p){ grid[p[0]][p[1]] = false; });
+    var rects = '';
+    for(r = 0; r < 11; r++){
+      c = 0;
+      while(c < 11){
+        if(!grid[r][c]){ c++; continue; }
+        var st = c; while(c < 11 && grid[r][c]) c++;
+        rects += '<rect x="' + st + '" y="' + r + '" width="' + (c - st) + '" height="1"/>';
+      }
+    }
+    return '<span class="ava' + (cls ? ' ' + cls : '') + '" style="--av-bg:' + esc(pal[0]) + '">' +
+      '<svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="' + esc(pal[1]) + '">' + rects + '</g></svg></span>';
+  }
   function normalize(e){
     return {
       name: e.name || 'anonymous', tokens: Number(e.tokens) || 0, sessions: Number(e.sessions) || 0,
@@ -340,6 +388,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
       if(idx >= list.length) return;
       var e = list[idx], rank = idx + 1;
       html += '<article class="podium-col p' + rank + '">' +
+        avatarHtml(e, 'ava-lg') +
         '<h3 class="podium-name">' + esc(e.name) + (e.country ? '<span class="cc">' + esc(e.country) + '</span>' : '') + '</h3>' +
         '<p class="podium-tokens">' + fmtTok(e.tokens) + ' tokens</p>' +
         '<div class="podium-step"><span>' + rank + '</span></div>' +
@@ -350,8 +399,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
   function rowHtml(e, rank){
     return '<li class="board-row' + (e.is_you ? ' you' : '') + '">' +
       '<span class="rank">' + (rank < 10 ? '0' : '') + rank + '</span>' +
-      '<span class="who"><span class="pname">' + esc(e.name) + (e.country ? '<span class="cc">' + esc(e.country) + '</span>' : '') + '</span>' +
-      '<span class="psub">' + esc(e.top_tool) + ' · ' + esc(e.persona) + '</span></span>' +
+      '<span class="player">' + avatarHtml(e, '') +
+        '<span class="who"><span class="pname">' + esc(e.name) + (e.country ? '<span class="cc">' + esc(e.country) + '</span>' : '') + '</span>' +
+        '<span class="psub">' + esc(e.top_tool) + ' · ' + esc(e.persona) + '</span></span>' +
+      '</span>' +
       '<span class="tok"><b title="' + esc(fmtInt(e.tokens)) + ' tokens">' + fmtTok(e.tokens) + '</b></span>' +
     '</li>';
   }
