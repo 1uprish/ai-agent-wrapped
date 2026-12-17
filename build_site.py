@@ -41,16 +41,6 @@ def brand_svg():
     return pixel_svg(BRAND_ROWS, BRAND_PALETTE)
 
 
-PATTERNS = [
-    ["01110", "10101", "11111", "10101", "10101"],
-    ["01110", "10001", "11111", "10001", "01110"],
-    ["11011", "11011", "11111", "01110", "00100"],
-    ["00100", "01110", "11111", "10101", "00100"],
-    ["01010", "11111", "11111", "01110", "00100"],
-    ["10001", "01010", "00100", "01010", "10001"],
-]
-
-
 def env():
     return Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
 
@@ -68,11 +58,6 @@ def fmt_tokens(n):
     return str(int(round(n)))
 
 
-def pattern_for(name):
-    idx = sum(ord(c) for c in str(name)) % len(PATTERNS)
-    return PATTERNS[idx]
-
-
 def format_entry(e, rank):
     tokens = int(e.get("tokens") or 0)
     return {
@@ -88,8 +73,6 @@ def format_entry(e, rank):
         "top_model": e.get("top_model") or "unknown",
         "persona": e.get("persona") or "Mystery",
         "country": e.get("country") or "",
-        "color": e.get("color") or "#d8ff3e",
-        "pattern": e.get("pattern") or pattern_for(e.get("name") or "x"),
         "is_you": bool(e.get("is_you")),
     }
 
