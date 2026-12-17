@@ -793,6 +793,18 @@
     }catch(e){}
     legacyCopyText(txt);
   }
+  function copyImageToClipboard(blob, done){
+    var CI = window.ClipboardItem;
+    if(!navigator.clipboard || !navigator.clipboard.write || !CI){ done && done(false); return; }
+    try{
+      var data = {}; data['image/png'] = blob;
+      navigator.clipboard.write([new CI(data)]).then(function(){ done && done(true); }, function(){ done && done(false); });
+    }catch(e){ done && done(false); }
+  }
+  function pasteKeyLabel(){
+    try{ var p = navigator.platform || navigator.userAgent || ''; if(/Mac|iPhone|iPad|iPod/i.test(p)) return '⌘V'; }catch(e){}
+    return 'Ctrl+V';
+  }
   function makeSummaryBlob(done){
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
     var ctx = c.getContext('2d'); if(!ctx){ done(null); return; }
@@ -833,10 +845,10 @@
           clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3400);
         }, function(err){
           if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
-          try{ downloadBlob(blob, name); setShareStatus('Picture saved · caption + link copied.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
+          try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — upload it to Instagram.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
         });
       } else {
-        try{ downloadBlob(blob, name); setShareStatus('Picture saved · caption + link copied.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
+        try{ downloadBlob(blob, name); setShareStatus('Instagram opened · Picture saved + caption copied — upload the PNG to post.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
         resetShareBtn();
       }
     }
@@ -926,8 +938,19 @@
       try{ var probe = new File([new Blob(['x'], {type:'image/png'})], 'probe.png', {type:'image/png'}); nativeOk = !!(navigator.canShare && navigator.canShare({files:[probe]})); }catch(err){}
       if(!nativeOk){
         copyCaption(xShareText);
-        setShareStatus('Opening X · link ready · saving your Picture…');
-        saveSocialPicture('x', function(ok){ setShareStatus(ok ? 'X opened · link ready · Picture saved.' : 'X opened · add your stats and hit Post.'); });
+        setShareStatus('Opening X · preparing your Picture…');
+        makeSummaryBlob(function(blob){
+          if(!blob){ setShareStatus('X opened · add your stats and hit Post.'); return; }
+          copyImageToClipboard(blob, function(copied){
+            if(copied){
+              setShareStatus('X opened · Picture copied — press ' + pasteKeyLabel() + ' in X to attach it.');
+              notifyShared();
+            } else {
+              try{ downloadBlob(blob, summaryFile('x')); setShareStatus('X opened · Picture saved — attach it to your post.'); notifyShared(); }
+              catch(err){ setShareStatus('X opened · add your stats and hit Post.'); }
+            }
+          });
+        });
         return;
       }
       e.preventDefault(); e.stopPropagation();
@@ -940,9 +963,11 @@
         var file = null; try{ file = new File([blob], fname, {type:'image/png'}); }catch(err){}
         var can = false; try{ can = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(err){}
         if(!can){
-          try{ downloadBlob(blob, fname); }catch(err){}
-          try{ window.open(shareX.href, '_blank', 'noopener'); }catch(err){}
-          setShareStatus('Picture saved · caption + link copied for X.');
+          copyImageToClipboard(blob, function(copied){
+            if(!copied){ try{ downloadBlob(blob, fname); }catch(err){} }
+            try{ window.open(shareX.href, '_blank', 'noopener'); }catch(err){}
+            setShareStatus(copied ? ('X opened · Picture copied — press ' + pasteKeyLabel() + ' in X to attach it.') : 'X opened · Picture saved — attach it to your post.');
+          });
           return;
         }
         setShareStatus('Opening share sheet — pick X to post Picture + link…');
