@@ -54,17 +54,20 @@ button{font:inherit;color:inherit}
 .nav-links a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;transition:color .15s ease}
 @media (hover:hover) and (pointer:fine){.nav-links a:hover{color:var(--ink)}}
 .nav .copy-btn{height:36px;padding:0 14px;font-size:13px;box-shadow:none}
+.nav-board{display:none;margin-left:auto;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:570;font-size:13px;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease}
+.nav-board:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.nav-board:hover{background:#2b2e36}}
 @media (max-width:720px){
   .nav-in{gap:10px}
   .nav-links{display:none}
-  .nav .copy-btn{margin-left:auto;height:40px;padding:0 15px;font-size:13px}
+  .nav .copy-btn{display:none}
+  .nav-board{display:inline-flex}
 }
 @media (max-width:380px){
   .wrap,.narrow{width:calc(100% - 28px)}
   .brand{font-size:14px;gap:7px}
   .brand svg{width:20px;height:20px}
-  .nav .copy-btn{height:38px;padding:0 12px;font-size:12px;gap:5px}
-  .nav .copy-btn svg{width:13px;height:13px}
+  .nav-board{height:38px;padding:0 14px;font-size:12px}
 }
 
 /* buttons */
@@ -252,7 +255,8 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   .marquee-group{flex-wrap:wrap;justify-content:center;padding-right:0;gap:10px}
   .marquee{-webkit-mask-image:none;mask-image:none}
   .copy-btn,.link-quiet,.install-tab,.faq summary .plus::after,.prompt-scroll::after,.copy-next{transition:none}
-  .copy-btn:active,.link-quiet:active,.install-tab:active{transform:none}
+  .copy-btn:active,.link-quiet:active,.install-tab:active,.nav-board:active{transform:none}
+  .nav-board{transition:none}
 }
 </style>
 </head>
@@ -267,6 +271,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
       <a href="#mcp">MCP</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <a class="nav-board" href="leaderboard.html">Leaderboard</a>
     <button class="copy-btn js-copy" type="button">
       <svg class="ico-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.6C3 2.7 3.7 2 4.6 2h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       <svg class="ico-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
