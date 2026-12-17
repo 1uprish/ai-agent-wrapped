@@ -88,40 +88,58 @@
 
     // wide pixel-art horizon vignette (used in Time Machine's freed gap)
     function paintVignette(cv){
-      var W = 96, H = 18, c = cv.getContext('2d');
+      var W = 96, H = 24, c = cv.getContext('2d');
       if(!c) return;
       cv.width = W; cv.height = H;
-      var sky = ['#0b0722', '#150f3c', '#251450', '#3a1963', '#571f76', '#7b2883', '#a93586', '#d5497f', '#f56a6e', '#ff9364'];
-      var water = ['#2a1150', '#1d0c3a', '#130827', '#0b0518', '#05060c'];
+      var sky = ['#0b0722', '#130d36', '#1f1048', '#30145b', '#451a6c', '#60207d', '#822a86', '#aa3786', '#d24b7f', '#f4676e', '#ff8e63'];
+      var water = ['#3a1663', '#2a1050', '#1d0c3c', '#13082a', '#0b051a', '#05060c'];
       function put(x, y, col){ if(x < 0 || x >= W || y < 0 || y >= H) return; c.fillStyle = col; c.fillRect(x, y, 1, 1); }
-      var hor = 11, sunX = 67, sunR = 4, x, y;
+      var hor = 15, sunX = 66, sunR = 5, x, y;
       for(y = 0; y < hor; y++){
-        var ci = Math.min(sky.length - 1, Math.floor(Math.pow(y / (hor - 1), 1.3) * sky.length));
+        var ci = Math.min(sky.length - 1, Math.floor(Math.pow(y / (hor - 1), 1.25) * sky.length));
         for(x = 0; x < W; x++) put(x, y, sky[ci]);
       }
-      for(x = 3; x < W - 3; x += 11){ put(x, 1 + (x % 3), '#ffd0a0'); put(x + 5, 0, '#b5e4fb'); }
+      // stars + tiny birds
+      for(x = 3; x < W - 3; x += 9){ put(x, 1 + (x % 4), '#ffd0a0'); if(x % 2 === 0) put(x + 4, 2 + (x % 3), '#b5e4fb'); }
+      for(x = 0; x < 12; x += 7){ put(8 + x, 5, '#f2d7c0'); put(7 + x, 4, '#f2d7c0'); put(9 + x, 4, '#f2d7c0'); }
+      // water
       for(y = hor; y < H; y++){
         var wi = Math.min(water.length - 1, Math.floor((y - hor) / (H - hor) * water.length));
         for(x = 0; x < W; x++) put(x, y, water[wi]);
       }
-      for(y = Math.max(0, hor - sunR); y < hor; y++){
-        for(x = sunX - sunR; x <= sunX + sunR; x++){
-          var dx = x - sunX, dy = y - (hor - 1);
-          if(dx * dx + dy * dy > sunR * sunR || y === hor - 2 || y === hor - 4) continue;
-          put(x, y, ['#f4ffad', '#e2ff62', '#ffd24f', '#ff9f62'][Math.min(3, Math.floor((y - (hor - sunR)) / (sunR * 2) * 4))]);
+      // pixel sun with two gap rows
+      for(y = Math.max(0, hor - sunR - 2); y < hor; y++){
+        for(x = sunX - sunR - 2; x <= sunX + sunR + 2; x++){
+          var dx = x - sunX, dy = y - (hor - 2);
+          if(dx * dx + dy * dy <= (sunR + 2) * (sunR + 2) && dx * dx + dy * dy > sunR * sunR){
+            if((x + y) % 2 === 0) put(x, y, 'rgba(255,170,110,.16)');
+          }
         }
       }
+      for(y = Math.max(0, hor - sunR); y < hor; y++){
+        for(x = sunX - sunR; x <= sunX + sunR; x++){
+          var dx2 = x - sunX, dy2 = y - (hor - 1);
+          if(dx2 * dx2 + dy2 * dy2 > sunR * sunR || y === hor - 2 || y === hor - 4) continue;
+          put(x, y, ['#f4ffad', '#e2ff62', '#ffd24f', '#ff9f62', '#ff746f'][Math.min(4, Math.floor((y - (hor - sunR)) / (sunR * 2) * 5))]);
+        }
+      }
+      // rolling mountain ridges
       for(x = 0; x < W; x++){
-        var bh = 2 + Math.round(2.2 * Math.abs(Math.sin(x * .21 + 1.3)));
+        var bh = 3 + Math.round(2.6 * Math.abs(Math.sin(x * .21 + 1.3)) + 1.2 * Math.abs(Math.sin(x * .61 + .4)));
         for(y = hor - bh; y < hor; y++) put(x, y, y === hor - bh ? '#4b2070' : '#1c0e3e');
-        var fh = 1 + Math.round(1.2 * Math.abs(Math.sin(x * .47 + 3.1)));
-        for(y = hor - fh; y < hor; y++) put(x, y, '#120a28');
+        var fh = 1 + Math.round(1.8 * Math.abs(Math.sin(x * .47 + 3.1)));
+        for(y = hor - fh; y < hor; y++) put(x, y, y === hor - fh ? '#2e1650' : '#120a28');
       }
+      // horizon glints + shimmering reflection
+      for(x = 0; x < W; x += 6) put(x, hor, '#ffd0a0');
       for(y = hor; y < H - 1; y++){
-        var rr = y - hor, w = Math.max(1, Math.round((sunR + 2) * (1 - rr / (H - hor))));
-        for(x = sunX - w; x <= sunX + w; x++){ if((x + rr) % 3 === 0) continue; put(x, y, ['#ffd24f', '#d8ff3e', '#ff9f62', '#ff746f', '#ff5fb2'][Math.min(4, Math.floor(rr / (H - hor) * 5))]); }
+        var rr = y - hor, w = Math.max(1, Math.round((sunR + 2) * (1 - rr / (H - hor)) * (.8 + .2 * Math.sin(rr * 1.4))));
+        for(x = sunX - w; x <= sunX + w; x++){
+          if((x + rr * 2) % 4 === 0) continue;
+          put(x, y, ['#ffd24f', '#e2ff62', '#ffb068', '#ff7a72', '#ff5fb2', '#9d8cff'][Math.min(5, Math.floor(rr / (H - hor) * 6))]);
+        }
       }
-      put(10, hor, '#ffd0a0'); put(24, hor, '#ffd0a0'); put(88, hor, '#ffd0a0');
+      for(x = 6; x < 42; x += 11) put(x, hor + 3 + (x % 4), x % 2 ? '#5fe3ff' : '#ff9ad2');
     }
     Array.prototype.slice.call(document.querySelectorAll('.tm-vignette')).forEach(paintVignette);
   })();
