@@ -917,21 +917,14 @@ def build_share(d, X):
         sum_tools.append({"name": f"+{len(rest)} more", "val": fmt_tok(sum(bt[x]["tokens"] for x in rest)), "pct": fmt_pct(rest_pct), "color": "#8a8da0", "share": rest_pct / 100.0})
 
     # page 1 — summary of the entire wrapped: tokens hero, tool split, six highlights across the deck
+    # Only 4 tiles on page 1 so the pixel landscape at the bottom stays visible (Persona and Cache Reads live on their own cards).
     tiles = []
     mc = lb.get("model_count") or len(tms)
     if tms:
         tiles.append({"label": "TOP MODEL", "value": f"{tms[0]['name']} · {fmt_pct(tms[0]['share_pct'])}", "color": "#5fe3ff",
                       "sub": (f"{mc} {plural(mc, 'model')} used" if mc else "")})
-    if traits:
-        tiles.append({"label": "PERSONA", "value": f"{traits[0]['short']} · {traits[0]['pct']}", "color": "#9d8cff"})
     tiles.append({"label": "AT API LIST PRICE", "value": money_usd, "color": "#d8ff3e",
                   "sub": (f"≈ {money_local}" if money_local else "USD estimate")})
-    bk = t.get("breakdown_known_tools") or {}
-    if bk.get("cache_read_share_pct") is not None:
-        tiles.append({"label": "CACHE READS", "value": fmt_pct(bk["cache_read_share_pct"]), "color": "#ff9ad2",
-                      "sub": "your context, read back"})
-    elif ids:
-        tiles.append({"label": "AGENTS USED", "value": f"{len(ids)} {plural(len(ids), 'agent')}", "color": "#ffd24f"})
     if basket_flex:
         tiles.append({"label": "THAT'S ABOUT", "value": basket_flex, "color": basket_color})
     if t.get("logged_cost_usd") is not None:
@@ -947,10 +940,10 @@ def build_share(d, X):
         sum_fallbacks.append({"label": "LONGEST STREAK", "value": f"{st['days']} days", "color": "#ff8a5c"})
     sum_fallbacks.append({"label": "SESSIONS", "value": fmt_int(t["sessions"]), "color": "#f2f1ea"})
     for fbt in sum_fallbacks:
-        if len(tiles) >= 6:
+        if len(tiles) >= 4:
             break
         tiles.append(fbt)
-    tiles = tiles[:6]
+    tiles = tiles[:4]
 
     # page 2 — the days recap: active-days hero + day-specific highlights (no overlap with page 1 tiles)
     day_tiles = []

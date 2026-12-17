@@ -409,7 +409,7 @@
       ctx.fillStyle = t.color; ctx.fillText(t.pct, R, rowY); ctx.textAlign = 'left';
       rowY += 56;
     });
-    var tiles = (P.tiles || []).slice(0, 6), gapX = 18, gapY = 16, colW = (CW - gapX) / 2, tileH = 150, startY = 1086;
+    var tiles = (P.tiles || []).slice(0, 4), gapX = 18, gapY = 16, colW = (CW - gapX) / 2, tileH = 150, startY = 1086;
     tiles.forEach(function(t, i){
       var col = i % 2, row = Math.floor(i / 2), tx = L + col * (colW + gapX), ty = startY + row * (tileH + gapY);
       ctx.fillStyle = 'rgba(8,11,20,.76)'; rounded(ctx, tx, ty, colW, tileH, 24); ctx.fill();

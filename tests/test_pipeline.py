@@ -191,15 +191,17 @@ class ShareTests(unittest.TestCase):
         self.assertTrue(all(abs(a["start"] - b["start"]) > 0 for a, b in zip(X["reel"]["scenes"], X["reel"]["scenes"][1:])))
         self.assertEqual(X["reel"]["total"], 12.0)
         sm = X["reel"]["summary"]
-        self.assertEqual(len(sm["tiles"]), 6)
+        self.assertEqual(len(sm["tiles"]), 4)
         self.assertEqual(len(sm["pages"]), 2)
         self.assertEqual([p["id"] for p in sm["pages"]], ["year-summary", "your-year-in-days"])
         self.assertEqual(sm["pages"][0]["eyebrow"], "YEAR SUMMARY")
         self.assertTrue(sm["pages"][0]["tokens"])
         self.assertTrue(sm["pages"][0]["tools"])
         p1_labels = [t["label"] for t in sm["pages"][0]["tiles"]]
-        for need in ("TOP MODEL", "PERSONA", "AT API LIST PRICE", "CACHE READS", "THAT'S ABOUT", "LOGGED COST"):
+        for need in ("TOP MODEL", "AT API LIST PRICE", "THAT'S ABOUT", "LOGGED COST"):
             self.assertIn(need, p1_labels)
+        self.assertNotIn("PERSONA", p1_labels)
+        self.assertNotIn("CACHE READS", p1_labels)
         p1_by = {t["label"]: t for t in sm["pages"][0]["tiles"]}
         self.assertIn("₹4.28 crore", p1_by["AT API LIST PRICE"]["sub"])
         self.assertIn("models used", p1_by["TOP MODEL"]["sub"])
@@ -214,7 +216,7 @@ class ShareTests(unittest.TestCase):
         self.assertNotIn("TOP MODEL", p2_labels)
         self.assertNotIn("PERSONA", p2_labels)
         self.assertNotIn("active days", sm["pages"][1]["sub"])
-        self.assertEqual(len(v["card_chips"]), 6)
+        self.assertEqual(len(v["card_chips"]), 4)
         # brag-first picture: list-price flex hero, basket flex and logged cost
         self.assertTrue(sm["money"].startswith("$"))
         self.assertEqual(sm["local"], "₹4.28 crore")
@@ -277,7 +279,7 @@ class DataContractTests(unittest.TestCase):
         self.assertEqual([b is not None for b in built], [True] * 16)
         self.assertEqual(len(built), 16)
         sm = X["reel"]["summary"]
-        self.assertEqual(len(sm["tiles"]), 6)
+        self.assertEqual(len(sm["tiles"]), 4)
         self.assertGreaterEqual(len(sm["tools"]), 1)
         self.assertTrue(sm["money"].startswith("$"))
         self.assertEqual(len(X["reel"]["scenes"]), 6)
