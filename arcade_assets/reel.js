@@ -416,9 +416,10 @@
       ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2; rounded(ctx, tx, ty, colW, tileH, 24); ctx.stroke();
       ctx.fillStyle = t.color || key; rounded(ctx, tx + 24, ty + 24, 7, 22, 4); ctx.fill();
       ctx.fillStyle = hexA(FG, .64); ctx.font = '700 24px ' + MONO; tracked(ctx, t.label, tx + 42, ty + 43, 2.1);
-      var val = String(t.value || ''), vs = 48; ctx.font = '400 ' + vs + 'px ' + PIX;
+      var val = String(t.value || ''), vs = t.sub ? 46 : 48; ctx.font = '400 ' + vs + 'px ' + PIX;
       while(vs > 22 && ctx.measureText(val).width > colW - 48){ vs -= 2; ctx.font = '400 ' + vs + 'px ' + PIX; }
-      ctx.fillStyle = t.color || FG; ctx.fillText(val, tx + 24, ty + tileH - 26);
+      ctx.fillStyle = t.color || FG; ctx.fillText(val, tx + 24, ty + tileH - (t.sub ? 46 : 26));
+      if(t.sub){ ctx.fillStyle = hexA(FG, .58); ctx.font = '400 22px ' + MONO; ctx.fillText(String(t.sub), tx + 26, ty + tileH - 18); }
     });
     drawSummaryFooter(ctx, 1);
   }
@@ -469,9 +470,14 @@
   function notifyShared(){ try{ document.dispatchEvent(new CustomEvent('wrapped:shared')); }catch(e){} }
 
   function setTabsDisabled(dis){
-    if(!tabsEl) return;
-    var bs = tabsEl.querySelectorAll('.share-tab');
-    for(var i=0;i<bs.length;i++) bs[i].disabled = !!dis;
+    if(tabsEl){
+      var bs = tabsEl.querySelectorAll('.share-tab');
+      for(var i=0;i<bs.length;i++) bs[i].disabled = !!dis;
+    }
+    if(arrowsEl){
+      var as = arrowsEl.querySelectorAll('.sp-arrow');
+      for(var j=0;j<as.length;j++) as[j].disabled = !!dis;
+    }
   }
   function sizePreview(){
     if(!previewCanvas) return;
@@ -546,7 +552,7 @@
       if(on) bs[i].setAttribute('aria-current', 'true'); else bs[i].removeAttribute('aria-current');
     }
   }
-  function defaultStatus(){ return shareMode === 'picture' ? PICTURE_STATUS_DEFAULT : CLIP_STATUS_DEFAULT; }
+  function defaultStatus(){ return shareMode === 'picture' ? ('Page ' + (sharePage + 1) + ' of 2 · PNG 1080×1920 · no prompts') : CLIP_STATUS_DEFAULT; }
   function summaryPageLabel(){ var p = summaryPageObj(sharePage); return p ? (p.pager_label || p.eyebrow || 'Year summary') : 'Year summary'; }
   function syncPagerUi(){
     var other = summaryPageObj((sharePage + 1) % 2);
@@ -560,12 +566,16 @@
   }
   function setSharePage(i){
     i = ((i % 2) + 2) % 2;
+    var changed = i !== sharePage;
     sharePage = i; syncPagerUi(); clearTimeout(statusTimer);
     if(shareMode === 'picture'){
       updatePictureAria();
       if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
-      setShareStatus(PICTURE_STATUS_DEFAULT);
+      setShareStatus(defaultStatus());
       drawPreviewAt(0);
+      if(changed && !reduce && previewCanvas && previewCanvas.animate){
+        try{ previewCanvas.animate([{opacity:.55, filter:'blur(2px)'},{opacity:1, filter:'blur(0px)'}], {duration:170, easing:'cubic-bezier(0.23, 1, 0.32, 1)'}); }catch(e){}
+      }
     }
   }
   function applyShareMode(mode){
@@ -590,7 +600,7 @@
       syncPagerUi();
       updatePictureAria();
       if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
-      setShareStatus(PICTURE_STATUS_DEFAULT);
+      setShareStatus(defaultStatus());
       reelPending = null;
       drawPreviewAt(0);
     } else {
@@ -602,6 +612,9 @@
     if(shareBtnLabel && !shareBusy) shareBtnLabel.textContent = mode === 'picture' ? 'Share picture' : 'Share clip';
     if(changed){
       try{ document.dispatchEvent(new CustomEvent('wrapped:mode', {detail:{mode:mode}})); }catch(err){}
+      if(!reduce && previewCanvas && previewCanvas.animate){
+        try{ previewCanvas.animate([{opacity:.6, filter:'blur(2px)'},{opacity:1, filter:'blur(0px)'}], {duration:180, easing:'cubic-bezier(0.23, 1, 0.32, 1)'}); }catch(e){}
+      }
       if(!reduce && shareSlide){
         var foot = shareSlide.querySelector('.reel-foot');
         if(foot && foot.animate) foot.animate([{opacity:.25, transform:'translateY(5px)'},{opacity:1, transform:'none'}], {duration:220, easing:'cubic-bezier(0.23, 1, 0.32, 1)'});

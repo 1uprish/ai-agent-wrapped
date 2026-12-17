@@ -918,18 +918,27 @@ def build_share(d, X):
 
     # page 1 — summary of the entire wrapped: tokens hero, tool split, six highlights across the deck
     tiles = []
+    mc = lb.get("model_count") or len(tms)
     if tms:
-        tiles.append({"label": "TOP MODEL", "value": f"{tms[0]['name']} · {fmt_pct(tms[0]['share_pct'])}", "color": "#5fe3ff"})
+        tiles.append({"label": "TOP MODEL", "value": f"{tms[0]['name']} · {fmt_pct(tms[0]['share_pct'])}", "color": "#5fe3ff",
+                      "sub": (f"{mc} {plural(mc, 'model')} used" if mc else "")})
     if traits:
         tiles.append({"label": "PERSONA", "value": f"{traits[0]['short']} · {traits[0]['pct']}", "color": "#9d8cff"})
-    tiles.append({"label": "AT API LIST PRICE", "value": money_usd, "color": "#d8ff3e"})
-    if ids:
-        tiles.append({"label": "AGENTS USED", "value": f"{len(ids)} {plural(len(ids), 'agent')}", "color": "#5fe3ff"})
+    tiles.append({"label": "AT API LIST PRICE", "value": money_usd, "color": "#d8ff3e",
+                  "sub": (f"≈ {money_local}" if money_local else "USD estimate")})
+    bk = t.get("breakdown_known_tools") or {}
+    if bk.get("cache_read_share_pct") is not None:
+        tiles.append({"label": "CACHE READS", "value": fmt_pct(bk["cache_read_share_pct"]), "color": "#ff9ad2",
+                      "sub": "your context, read back"})
+    elif ids:
+        tiles.append({"label": "AGENTS USED", "value": f"{len(ids)} {plural(len(ids), 'agent')}", "color": "#ffd24f"})
     if basket_flex:
         tiles.append({"label": "THAT'S ABOUT", "value": basket_flex, "color": basket_color})
     if t.get("logged_cost_usd") is not None:
         tiles.append({"label": "LOGGED COST", "value": fmt_usd(t["logged_cost_usd"]), "color": "#ff8a5c"})
     sum_fallbacks = []
+    if ids:
+        sum_fallbacks.append({"label": "AGENTS USED", "value": f"{len(ids)} {plural(len(ids), 'agent')}", "color": "#ffd24f"})
     if (lb.get("model_count") or 0) > 0:
         sum_fallbacks.append({"label": "MODELS USED", "value": str(lb["model_count"]), "color": "#ff5fb2"})
     if pm:
@@ -954,7 +963,7 @@ def build_share(d, X):
     day_tiles.append({"label": "SESSIONS", "value": fmt_int(t["sessions"]), "color": "#5fe3ff"})
     day_tiles.append({"label": "ACTIVE MONTHS", "value": str(t["active_months"]), "color": "#f2f1ea"})
     if span_hours:
-        day_tiles.append({"label": "ON THE CLOCK", "value": f"{fmt_int(round(float(span_hours)))} hrs", "color": "#9d8cff"})
+        day_tiles.append({"label": "ON THE CLOCK", "value": f"{fmt_int(round(float(span_hours)))} hrs", "color": "#9d8cff", "sub": "with a session open"})
     day_fallbacks = []
     if t.get("active_days"):
         day_fallbacks.append({"label": "PER ACTIVE DAY", "value": fmt_tok(float(t["tokens"]) / float(t["active_days"])), "color": "#d8ff3e"})
@@ -969,11 +978,13 @@ def build_share(d, X):
     day_tiles = day_tiles[:6]
 
     sub_line = f"{fmt_tok(t['tokens'])} tokens · {sessions_label(t['sessions'])} · {fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')}"
+    summary_sub = f"{len(ids)} {plural(len(ids), 'agent')} · {sessions_label(t['sessions'])} · {fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')} · {t['active_months']} active {plural(t['active_months'], 'month')}"
+    days_sub = f"{fmt_tok(t['tokens'])} tokens · {sessions_label(t['sessions'])} · {t['active_months']} active {plural(t['active_months'], 'month')}"
     summary_pages = [
         {
             "id": "year-summary", "page": 1, "theme": "lime", "key": "#d8ff3e",
             "eyebrow": "YEAR SUMMARY", "pager_label": "Year summary", "kicker": "YOUR YEAR, WRAPPED",
-            "tokens": fmt_tok(t["tokens"]), "tokens_unit": "tokens", "sub": sub_line,
+            "tokens": fmt_tok(t["tokens"]), "tokens_unit": "tokens", "sub": summary_sub,
             "label": "WHERE YOUR TOKENS WENT", "tools": sum_tools,
             "tiles": tiles,
             # keep legacy fields for older clip/picture consumers
@@ -985,7 +996,7 @@ def build_share(d, X):
             "eyebrow": "YOUR YEAR IN DAYS", "pager_label": "Your year in days", "kicker": "YOU SHOWED UP",
             "hero_value": (fmt_int(t["active_days"]) if t.get("active_days") else fmt_tok(t["tokens"])),
             "hero_unit": ((("day active" if int(t.get("active_days") or 0) == 1 else "days active") if t.get("active_days") else "tokens")),
-            "sub": sub_line, "label": "YOUR YEAR IN DAYS", "tiles": day_tiles,
+            "sub": days_sub, "label": "YOUR YEAR IN DAYS", "tiles": day_tiles,
         },
     ]
     X["reel"]["summary"] = {

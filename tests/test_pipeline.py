@@ -198,8 +198,14 @@ class ShareTests(unittest.TestCase):
         self.assertTrue(sm["pages"][0]["tokens"])
         self.assertTrue(sm["pages"][0]["tools"])
         p1_labels = [t["label"] for t in sm["pages"][0]["tiles"]]
-        for need in ("TOP MODEL", "PERSONA", "AT API LIST PRICE", "AGENTS USED", "THAT'S ABOUT", "LOGGED COST"):
+        for need in ("TOP MODEL", "PERSONA", "AT API LIST PRICE", "CACHE READS", "THAT'S ABOUT", "LOGGED COST"):
             self.assertIn(need, p1_labels)
+        p1_by = {t["label"]: t for t in sm["pages"][0]["tiles"]}
+        self.assertIn("₹4.28 crore", p1_by["AT API LIST PRICE"]["sub"])
+        self.assertIn("models used", p1_by["TOP MODEL"]["sub"])
+        self.assertNotIn("tokens", sm["pages"][0]["sub"])
+        self.assertIn("active days", sm["pages"][0]["sub"])
+        self.assertIn("agents", sm["pages"][0]["sub"])
         self.assertEqual(sm["pages"][1]["hero_unit"], "days active")
         self.assertTrue(sm["pages"][1]["hero_value"])
         p2_labels = [t["label"] for t in sm["pages"][1]["tiles"]]
@@ -207,6 +213,7 @@ class ShareTests(unittest.TestCase):
             self.assertIn(need, p2_labels)
         self.assertNotIn("TOP MODEL", p2_labels)
         self.assertNotIn("PERSONA", p2_labels)
+        self.assertNotIn("active days", sm["pages"][1]["sub"])
         self.assertEqual(len(v["card_chips"]), 6)
         # brag-first picture: list-price flex hero, basket flex and logged cost
         self.assertTrue(sm["money"].startswith("$"))
