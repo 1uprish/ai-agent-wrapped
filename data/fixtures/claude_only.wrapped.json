@@ -1,0 +1,750 @@
+{
+  "meta": {
+    "title": "AI Agent Wrapped 2026",
+    "year": 2026,
+    "generated_at": "2026-12-17T04:10:04Z",
+    "snapshot_date": "2026-05-01",
+    "timezone": "UTC",
+    "tools": [
+      "claude_code"
+    ],
+    "tool_labels": {
+      "claude_code": "Claude Code"
+    },
+    "tool_colors": {
+      "claude_code": "#ff8a5c"
+    },
+    "tool_commands": {
+      "claude_code": "claude"
+    },
+    "detected": []
+  },
+  "totals": {
+    "tokens": 604521923,
+    "sessions": 11,
+    "active_months": 4,
+    "active_days": 31,
+    "date_range": [
+      "2026-02-24",
+      "2026-05-01"
+    ],
+    "span_days": 67,
+    "by_tool": {
+      "claude_code": {
+        "label": "Claude Code",
+        "color": "#ff8a5c",
+        "command": "claude",
+        "noun": "sessions",
+        "avatar": "claude",
+        "tokens": 604521923,
+        "share_pct": 100.0,
+        "sessions": 11,
+        "active_sessions": 7061,
+        "cost_usd": null,
+        "breakdown": {
+          "input": 178293,
+          "output": 3743243,
+          "reasoning": 0,
+          "cache_read": 576436675,
+          "cache_write": 24163712
+        },
+        "subagents": null,
+        "first_date": "2026-02-24",
+        "last_date": "2026-05-01",
+        "months": [
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05"
+        ],
+        "caps": {
+          "tokens": true,
+          "timestamps": true,
+          "sessions": true,
+          "models": true,
+          "projects": true,
+          "daily": true,
+          "breakdown": true,
+          "cost": false,
+          "subagents": false,
+          "span": true
+        }
+      }
+    },
+    "breakdown_known_tools": {
+      "total": 604521923,
+      "input": 178293,
+      "output": 3743243,
+      "reasoning": 0,
+      "cache_read": 576436675,
+      "cache_write": 24163712,
+      "cache_read_share_pct": 95.4,
+      "fresh_share_pct": 0.6,
+      "share_of_year_pct": 100.0,
+      "reporting_tools": [
+        "claude_code"
+      ],
+      "non_reporting_tools": []
+    },
+    "logged_cost_usd": null,
+    "cost": null,
+    "pricing": {
+      "price_per_million_usd": 3.0,
+      "currency_code": null,
+      "currency_symbol": "",
+      "currency_rate": null
+    }
+  },
+  "months": [
+    {
+      "month": "2026-01",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-02",
+      "active": true,
+      "tokens": 3226497,
+      "sessions": 1,
+      "share_of_year_pct": 0.5,
+      "active_days": 1,
+      "by_tool": {
+        "claude_code": {
+          "tokens": 3226497,
+          "sessions": 1
+        }
+      },
+      "projects": [
+        {
+          "name": "myvault-backend-main",
+          "tokens": 3226497,
+          "share_pct": 100.0
+        }
+      ],
+      "models": [
+        {
+          "name": "claude-haiku-4-5-20251001",
+          "tokens": 3226497,
+          "share_pct": 100.0
+        }
+      ],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-03",
+      "active": true,
+      "tokens": 198800536,
+      "sessions": 5,
+      "share_of_year_pct": 32.9,
+      "active_days": 14,
+      "by_tool": {
+        "claude_code": {
+          "tokens": 198800536,
+          "sessions": 5
+        }
+      },
+      "projects": [
+        {
+          "name": "Thirdwheel codeflow",
+          "tokens": 106021896,
+          "share_pct": 53.3
+        },
+        {
+          "name": "AgentBase",
+          "tokens": 64581706,
+          "share_pct": 32.5
+        },
+        {
+          "name": "myvault-backend-main",
+          "tokens": 10644198,
+          "share_pct": 5.4
+        },
+        {
+          "name": "frontend",
+          "tokens": 9881823,
+          "share_pct": 5.0
+        },
+        {
+          "name": "cli",
+          "tokens": 2810065,
+          "share_pct": 1.4
+        }
+      ],
+      "models": [
+        {
+          "name": "claude-sonnet-4-6",
+          "tokens": 185573529,
+          "share_pct": 93.3
+        },
+        {
+          "name": "claude-haiku-4-5-20251001",
+          "tokens": 13227007,
+          "share_pct": 6.7
+        }
+      ],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-04",
+      "active": true,
+      "tokens": 375647181,
+      "sessions": 5,
+      "share_of_year_pct": 62.1,
+      "active_days": 15,
+      "by_tool": {
+        "claude_code": {
+          "tokens": 375647181,
+          "sessions": 5
+        }
+      },
+      "projects": [
+        {
+          "name": "demostation",
+          "tokens": 247472941,
+          "share_pct": 65.9
+        },
+        {
+          "name": "clipboard",
+          "tokens": 44478602,
+          "share_pct": 11.8
+        },
+        {
+          "name": "AgentBase",
+          "tokens": 30543594,
+          "share_pct": 8.1
+        },
+        {
+          "name": "clipso",
+          "tokens": 20232229,
+          "share_pct": 5.4
+        },
+        {
+          "name": "agentbase-landing",
+          "tokens": 14039961,
+          "share_pct": 3.7
+        }
+      ],
+      "models": [
+        {
+          "name": "claude-sonnet-4-6",
+          "tokens": 358728746,
+          "share_pct": 95.5
+        },
+        {
+          "name": "claude-haiku-4-5-20251001",
+          "tokens": 16918435,
+          "share_pct": 4.5
+        }
+      ],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-05",
+      "active": true,
+      "tokens": 26847709,
+      "sessions": 0,
+      "share_of_year_pct": 4.4,
+      "active_days": 1,
+      "by_tool": {
+        "claude_code": {
+          "tokens": 26847709,
+          "sessions": 0
+        }
+      },
+      "projects": [
+        {
+          "name": "clipboard",
+          "tokens": 26847709,
+          "share_pct": 100.0
+        }
+      ],
+      "models": [
+        {
+          "name": "claude-sonnet-4-6",
+          "tokens": 26847709,
+          "share_pct": 100.0
+        }
+      ],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-06",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-07",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-08",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-09",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-10",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-11",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-12",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    }
+  ],
+  "leaderboards": {
+    "top_projects": [
+      {
+        "name": "demostation",
+        "tokens": 247472941,
+        "share_pct": 40.9
+      },
+      {
+        "name": "Thirdwheel codeflow",
+        "tokens": 109506884,
+        "share_pct": 18.1
+      },
+      {
+        "name": "AgentBase",
+        "tokens": 95125300,
+        "share_pct": 15.7
+      },
+      {
+        "name": "clipboard",
+        "tokens": 71326311,
+        "share_pct": 11.8
+      },
+      {
+        "name": "clipso",
+        "tokens": 20232229,
+        "share_pct": 3.3
+      },
+      {
+        "name": "agentbase-landing",
+        "tokens": 16626146,
+        "share_pct": 2.8
+      },
+      {
+        "name": "myvault-backend-main",
+        "tokens": 13870695,
+        "share_pct": 2.3
+      },
+      {
+        "name": "frontend",
+        "tokens": 9881823,
+        "share_pct": 1.6
+      },
+      {
+        "name": "TAL",
+        "tokens": 5877051,
+        "share_pct": 1.0
+      },
+      {
+        "name": "server",
+        "tokens": 4846116,
+        "share_pct": 0.8
+      }
+    ],
+    "top_models": [
+      {
+        "name": "claude-sonnet-4-6",
+        "tokens": 571149984,
+        "share_pct": 94.5
+      },
+      {
+        "name": "claude-haiku-4-5-20251001",
+        "tokens": 33371939,
+        "share_pct": 5.5
+      }
+    ],
+    "peak_month": {
+      "month": "2026-04",
+      "tokens": 375647181,
+      "share_of_year_pct": 62.1
+    },
+    "second_month": {
+      "month": "2026-03",
+      "tokens": 198800536,
+      "share_of_year_pct": 32.9
+    },
+    "busiest_day": {
+      "date": "2026-04-06",
+      "tokens": 83133700
+    },
+    "active_days": 31,
+    "longest_streak": {
+      "days": 6,
+      "start": "2026-03-28",
+      "end": "2026-04-02"
+    },
+    "biggest_session": {
+      "tool": "claude_code",
+      "project": "demostation",
+      "tokens": 202403102,
+      "model": "claude-sonnet-4-6",
+      "month": "2026-04"
+    },
+    "month_wins_by_tool": {
+      "claude_code": 4
+    },
+    "model_count": 2,
+    "project_count": 17
+  },
+  "days": {
+    "2026-02-24": 3226497,
+    "2026-03-01": 5627225,
+    "2026-03-02": 2453590,
+    "2026-03-03": 2563383,
+    "2026-03-09": 56884016,
+    "2026-03-10": 6748112,
+    "2026-03-14": 165783,
+    "2026-03-22": 34580218,
+    "2026-03-23": 73415,
+    "2026-03-24": 2233944,
+    "2026-03-25": 1020714,
+    "2026-03-28": 10011883,
+    "2026-03-29": 25917064,
+    "2026-03-30": 39581095,
+    "2026-03-31": 10940094,
+    "2026-04-01": 5325264,
+    "2026-04-02": 2460796,
+    "2026-04-05": 30670659,
+    "2026-04-06": 83133700,
+    "2026-04-07": 33376795,
+    "2026-04-09": 2258895,
+    "2026-04-12": 18551731,
+    "2026-04-13": 38370326,
+    "2026-04-14": 29550465,
+    "2026-04-15": 6420832,
+    "2026-04-23": 24291472,
+    "2026-04-24": 14336662,
+    "2026-04-25": 29429803,
+    "2026-04-26": 12991179,
+    "2026-04-30": 44478602,
+    "2026-05-01": 26847709
+  },
+  "days_by_tool": {
+    "2026-03-22": {
+      "claude_code": 34580218
+    },
+    "2026-03-23": {
+      "claude_code": 73415
+    },
+    "2026-03-24": {
+      "claude_code": 2233944
+    },
+    "2026-03-25": {
+      "claude_code": 1020714
+    },
+    "2026-03-28": {
+      "claude_code": 10011883
+    },
+    "2026-03-29": {
+      "claude_code": 25917064
+    },
+    "2026-03-30": {
+      "claude_code": 39581095
+    },
+    "2026-03-31": {
+      "claude_code": 10940094
+    },
+    "2026-04-01": {
+      "claude_code": 5325264
+    },
+    "2026-04-02": {
+      "claude_code": 2460796
+    },
+    "2026-04-05": {
+      "claude_code": 30670659
+    },
+    "2026-04-06": {
+      "claude_code": 83133700
+    },
+    "2026-03-09": {
+      "claude_code": 56884016
+    },
+    "2026-03-10": {
+      "claude_code": 6748112
+    },
+    "2026-03-14": {
+      "claude_code": 165783
+    },
+    "2026-04-30": {
+      "claude_code": 44478602
+    },
+    "2026-05-01": {
+      "claude_code": 26847709
+    },
+    "2026-02-24": {
+      "claude_code": 3226497
+    },
+    "2026-03-01": {
+      "claude_code": 5627225
+    },
+    "2026-03-02": {
+      "claude_code": 2453590
+    },
+    "2026-03-03": {
+      "claude_code": 2563383
+    },
+    "2026-04-24": {
+      "claude_code": 14336662
+    },
+    "2026-04-25": {
+      "claude_code": 29429803
+    },
+    "2026-04-26": {
+      "claude_code": 12991179
+    },
+    "2026-04-23": {
+      "claude_code": 24291472
+    },
+    "2026-04-07": {
+      "claude_code": 33376795
+    },
+    "2026-04-09": {
+      "claude_code": 2258895
+    },
+    "2026-04-12": {
+      "claude_code": 18551731
+    },
+    "2026-04-13": {
+      "claude_code": 38370326
+    },
+    "2026-04-14": {
+      "claude_code": 29550465
+    },
+    "2026-04-15": {
+      "claude_code": 6420832
+    }
+  },
+  "days_meta": {
+    "year": 2026,
+    "days_recorded": 31,
+    "total_tokens": 604521923,
+    "first_day": "2026-02-24",
+    "last_day": "2026-05-01",
+    "by_tool": {
+      "claude_code": 604521923
+    },
+    "attribution": {
+      "claude_code": true
+    }
+  },
+  "first_activity": {
+    "date": "2026-02-24",
+    "ts": "2026-02-24T05:56:42.777000+00:00",
+    "tool": "claude_code",
+    "label": "Claude Code",
+    "command": "claude"
+  },
+  "last_activity": {
+    "date": "2026-05-01",
+    "tool": "claude_code",
+    "label": "Claude Code"
+  },
+  "session_span": {
+    "hours_union": 1245.8,
+    "days_union": 51.9,
+    "by_tool_hours_union": {
+      "claude_code": 1245.8
+    },
+    "sessions_counted": {
+      "claude_code": 12
+    },
+    "first_activity": "2026-02-24T05:56:40.127000+00:00",
+    "last_activity": "2026-05-01T17:27:21.812000+00:00",
+    "covered_tools": [
+      "claude_code"
+    ],
+    "definition": "Union of [first activity, last activity] per session, summed across ledgers that expose duration. Wall-clock time with a session open — not focused work time."
+  },
+  "subagents": null,
+  "coverage": {
+    "tools_with_usage": [
+      "claude_code"
+    ],
+    "detected_no_usage": [],
+    "field_coverage": {
+      "claude_code": {
+        "tokens": true,
+        "sessions": true,
+        "timestamps": true,
+        "models": true,
+        "projects": true,
+        "daily": true,
+        "cache": true,
+        "cost": false,
+        "subagents": false,
+        "span": true
+      }
+    },
+    "notes": [
+      "Claude Code: Per-message usage, deduped by message.id + requestId. Cache split reported; no dollar cost logged."
+    ]
+  },
+  "data_quality": {
+    "notes": [
+      "Claude Code: Per-message usage, deduped by message.id + requestId. Cache split reported; no dollar cost logged."
+    ]
+  },
+  "persona": {
+    "traits": [
+      {
+        "id": "marathoner",
+        "name": "The Marathoner.",
+        "short": "Marathoner",
+        "score": 46.3,
+        "pct": "46.3%",
+        "color": "#ff8a5c",
+        "sprite": "flame",
+        "copy": "You showed up <b>31 of the 67 days</b> since your first session — 46.3% of the calendar.",
+        "evidence": "31 of 67 days active"
+      },
+      {
+        "id": "finisher",
+        "name": "The Finisher.",
+        "short": "Finisher",
+        "score": 19.4,
+        "pct": "19.4%",
+        "color": "#d8ff3e",
+        "sprite": "star",
+        "copy": "You locked in a <b>6-day streak</b> (Mar 28 → Apr 2) — 19.4% of your 31 active days in one unbroken run.",
+        "evidence": "6-day streak · Mar 28 → Apr 2"
+      },
+      {
+        "id": "cache",
+        "name": "The Cache Whisperer.",
+        "short": "Cache Whisperer",
+        "score": 95.4,
+        "pct": "95.4%",
+        "color": "#5fe3ff",
+        "sprite": "spark",
+        "copy": "Claude Code is the only tool reporting a split: <b>95.4% cache reads</b> of its 604.5M tokens.",
+        "evidence": "95.4% cache reads across 604.5M typed tokens"
+      },
+      {
+        "id": "hopper",
+        "name": "The Model-Hopper.",
+        "short": "Model-Hopper",
+        "score": 33.3,
+        "pct": "33.3%",
+        "color": "#ff5fb2",
+        "sprite": "rocket",
+        "copy": "The monthly crown changed hands <b>1 times in 3 switches</b>. You ran <b>2 different models</b> — claude-sonnet-4-6 held the throne longest, Mar to May.",
+        "evidence": "1 leader changes in 3 switches · 2 models"
+      },
+      {
+        "id": "weekend",
+        "name": "The Weekend Warrior.",
+        "short": "Weekend Warrior",
+        "score": 27.8,
+        "pct": "27.8%",
+        "color": "#ffd24f",
+        "sprite": "sun",
+        "copy": "<b>27.8%</b> of your tokens were burned on Saturdays and Sundays — 167.9M across 9 weekend days.",
+        "evidence": "167.9M tokens across 9 weekend days"
+      },
+      {
+        "id": "night",
+        "name": "The Night Owl.",
+        "short": "Night Owl",
+        "score": 19.2,
+        "pct": "19.2%",
+        "color": "#9d8cff",
+        "sprite": "moon",
+        "copy": "<b>19.2%</b> of your tokens belong to sessions started between 9pm and 5am. The midnight hour alone: 16.0M tokens.",
+        "evidence": "116.2M tokens started 9pm–5am"
+      },
+      {
+        "id": "homebody",
+        "name": "The Homebody.",
+        "short": "Homebody",
+        "score": 74.7,
+        "pct": "74.7%",
+        "color": "#5fe3ff",
+        "sprite": "house",
+        "copy": "<b>74.7%</b> of your tokens stayed in three projects. demostation alone took 40.9% — your year had one main character.",
+        "evidence": "top 3 projects = 74.7% of tokens"
+      }
+    ],
+    "top": "marathoner",
+    "order": [
+      "delegator",
+      "marathoner",
+      "finisher",
+      "cache",
+      "hopper",
+      "weekend",
+      "night",
+      "homebody"
+    ]
+  }
+}

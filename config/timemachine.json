@@ -1,0 +1,66 @@
+{
+  "default_year": "2020",
+  "facts": [
+    {
+      "year": "2012",
+      "era": "Google's cat neuron",
+      "big": "16,000 CPUs",
+      "body": "In 2012, the AI everyone was talking about was <b>16,000 CPU cores</b> watching 10 million random YouTube frames until it learned to spot cats. You ran <b>{total} tokens</b> this year.",
+      "src": "Google Brain — Le et al., 2012 · 10M YouTube images."
+    },
+    {
+      "year": "2013",
+      "era": "word2vec · what words mean",
+      "big": "~100B words",
+      "body": "In 2013, Google's <b>word2vec</b> read about 100 billion words of news and learned that king is to man as queen is to woman. Your year is about <b>{words} words</b> — {w_cmp}.",
+      "src": "word2vec — Mikolov et al., 2013 · 100B words."
+    },
+    {
+      "year": "2015",
+      "era": "AlphaGo · the Go shock",
+      "big": "{go_big}",
+      "body": "In 2015, AlphaGo learned Go from <b>29 million board positions</b>, then beat a European champion <b>5–0</b>. Your year of {total} tokens is <b>{go_big}</b> that many tokens.",
+      "src": "AlphaGo — Silver et al., 2016 · 29.4M positions."
+    },
+    {
+      "year": "2017",
+      "era": "The Transformer · the T in GPT",
+      "big": "3.5 days",
+      "body": "In 2017, Google trained the very first <b>transformer</b> in 3.5 days on 8 graphics cards — every AI model you used this year runs on that one idea.",
+      "src": "\"Attention Is All You Need\" — Vaswani et al., 2017."
+    },
+    {
+      "year": "2020",
+      "era": "GPT-3 · where ChatGPT came from",
+      "big": "{cost20_short}",
+      "body": "In 2020, OpenAI trained GPT-3 on <b>300 billion tokens</b>. Your year is <b>{g3_cmp}</b>, and at 2020's list price ($60 per 1M tokens) it would've cost you <b>{cost20}</b>.",
+      "src": "GPT-3 (175B) — Brown et al., 2020 · $60 per 1M tokens."
+    },
+    {
+      "year": "2023",
+      "era": "GPT-4 · the smarter ChatGPT",
+      "big": "{cost23_short}",
+      "body": "Even at GPT-4's 2023 price — half of GPT-3's — your year would have cost <b>{cost23}</b>: about <b>{daily23} every single day</b>.",
+      "src": "GPT-4 (8K) list price — March 2023 · $30 per 1M tokens."
+    }
+  ],
+  "comparisons": {
+    "w_cmp_ge": "about {w_ratio:.1f}× what word2vec read",
+    "w_cmp_lt": "about {w_pct:.0f}% of what word2vec read",
+    "g3_cmp_ge": "about {g3_ratio:.1f}× the size of that training run",
+    "g3_cmp_half": "more than half the size of that training run",
+    "g3_cmp_pct": "about {g3_pct:.0f}% of that training run",
+    "g3_cmp_tiny": "a sliver ({g3_pct:.2f}%) of that training run"
+  },
+  "truth": "truth",
+  "truth_key": "The part most people never think about",
+  "truth_body_ge1": "<b>A token isn't a word</b> — it's about ¾ of one. Your {total} tokens is roughly <b>{words} words</b>: about <span class=\"hl\">{years} years</span> of nonstop reading for one person. Your agents did it in one year.",
+  "truth_body_lt1": "<b>A token isn't a word</b> — it's about ¾ of one. Your {total} tokens is roughly <b>{words} words</b>: about <span class=\"hl\">{years} years</span> of nonstop reading for one person — a good start.",
+  "tokens_per_word_factor": 0.75,
+  "word2vec_words": 100000000000,
+  "alphago_positions_tokens": 29400000,
+  "gpt3_training_tokens": 300000000000,
+  "gpt3_price_per_m": 60,
+  "gpt4_price_per_m": 30,
+  "reading_words_per_minute": 250
+}

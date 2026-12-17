@@ -1,0 +1,50 @@
+{
+  "delegator": {
+    "name": "The Delegator.", "short": "Delegator", "color": "#9d8cff", "sprite": "crown",
+    "copy": "You didn't just use AI this year. You <b>managed</b> it: {threads} of {sessions} {label} {noun} {was} {mission} — {pct}% of {label} output.",
+    "evidence": "{threads} subagent {noun} · {tokens} tokens"
+  },
+  "marathoner": {
+    "name": "The Marathoner.", "short": "Marathoner", "color": "#ff8a5c", "sprite": "flame",
+    "copy_high": "You showed up <b>{active} of the {span} days</b> since your first session. Almost every day, all year.",
+    "copy_low": "You showed up <b>{active} of the {span} days</b> since your first session — {pct} of the calendar.",
+    "evidence": "{active} of {span} days active"
+  },
+  "finisher": {
+    "name": "The Finisher.", "short": "Finisher", "color": "#d8ff3e", "sprite": "star",
+    "copy": "You locked in a <b>{days}-day streak</b> ({span}) — {pct} of your {active} active days in one unbroken run.",
+    "evidence": "{days}-day streak · {span}"
+  },
+  "cache": {
+    "name": "The Cache Whisperer.", "short": "Cache Whisperer", "color": "#5fe3ff", "sprite": "spark",
+    "copy_single": "{label} is the only tool reporting a split: <b>{pct} cache reads</b> of its {tokens} tokens.",
+    "copy_multi": "{parts} — {pct} of {known_total} combined.",
+    "copy_parts_join": "{lead} and {last}",
+    "copy_unknown_one": " {who} reports one total: {tokens} unknown.",
+    "copy_unknown_many": " {who} report one total each: {tokens} unknown.",
+    "evidence": "{pct} cache reads across {total} typed tokens"
+  },
+  "hopper": {
+    "name": "The Model-Hopper.", "short": "Model-Hopper", "color": "#ff5fb2", "sprite": "rocket",
+    "copy": "The monthly crown changed hands <b>{changes} times in {switches} switches</b>. You ran <b>{models} different models</b> — {reign_model} held the throne longest, {reign_when}.",
+    "copy_many_models": "You ran <b>{models} different models</b> across the year — never loyal to just one.",
+    "evidence": "{changes} leader changes in {switches} switches · {models} models"
+  },
+  "weekend": {
+    "name": "The Weekend Warrior.", "short": "Weekend Warrior", "color": "#ffd24f", "sprite": "sun",
+    "copy": "<b>{pct}</b> of your tokens were burned on Saturdays and Sundays — {tokens} across {days} weekend days.",
+    "evidence": "{tokens} tokens across {days} weekend days"
+  },
+  "night": {
+    "name": "The Night Owl.", "short": "Night Owl", "color": "#9d8cff", "sprite": "moon",
+    "copy": "<b>{pct}</b> of your tokens belong to sessions started between 9pm and 5am. The midnight hour alone: {midnight} tokens.",
+    "evidence": "{night_tokens} tokens started 9pm–5am"
+  },
+  "homebody": {
+    "name": "The Homebody.", "short": "Homebody", "color": "#5fe3ff", "sprite": "house",
+    "copy_one": "<b>{pct}</b> of your tokens stayed in one project: {project}. A true one-project household.",
+    "copy_few": "<b>{pct}</b> of your tokens stayed in {count} projects — {project} alone took {project_pct}.",
+    "copy_three": "<b>{pct}</b> of your tokens stayed in three projects. {project} alone took {project_pct} — your year had one main character.",
+    "evidence": "top {count} projects = {pct} of tokens"
+  }
+}

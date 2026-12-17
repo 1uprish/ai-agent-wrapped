@@ -1,0 +1,20 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>If your agents had a group chat</span></p>
+      <div class="dc-mid gc">
+        <div class="gc-win" role="group" aria-label="{{ v.aria_label }}">
+          <div class="gc-bar"><span class="gc-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="gc-title">agents · group chat</span><span class="gc-count">{{ v.total_members }} members</span></div>
+          <div class="gc-members" style="grid-template-columns:repeat({{ v.members|length }},minmax(0,1fr))">
+            {% for m in v.members %}<div class="gc-member" style="--c:{{ m.color }}"><span class="gc-ava" aria-hidden="true">{{ m.avatar_html|safe }}</span><b class="gc-mname">{{ m.label }}</b><span class="gc-mtok">{{ m.tokens_label }}<span> tokens</span></span><span class="gc-mstat">{{ m.stat }}</span></div>
+            {% endfor %}
+          </div>
+          <div class="gc-log">
+            {% for e in v.entries %}
+            {% if e.kind == 'row' %}<div class="gc-row {{ e.side }} {{ e.rc }}" style="--c:{{ e.color }}">{% if e.side == 'left' %}<span class="gc-ava" aria-hidden="true">{{ e.avatar_html|safe }}</span><div class="gc-bub"><span class="gc-who">{{ e.label }}{% if e.when %} <em>{{ e.when }}</em>{% endif %}</span><p>{{ e.text }}</p></div>{% else %}<div class="gc-bub"><span class="gc-who">{{ e.label }}{% if e.when %} <em>{{ e.when }}</em>{% endif %}</span><p>{{ e.text }}</p></div><span class="gc-ava" aria-hidden="true">{{ e.avatar_html|safe }}</span>{% endif %}</div>
+            {% elif e.kind == 'sys' %}<div class="gc-sys {{ e.rc }}"><i></i>{{ e.text }}</div>
+            {% elif e.kind == 'typing' %}<div class="gc-typing {{ e.rc }}" style="--c:{{ e.color }}"><b>{{ e.text }}</b><span class="gc-dots3"><i></i><i></i><i></i></span></div>
+            {% elif e.kind == 'note' %}<div class="gc-note {{ e.rc }}">{{ e.html|safe }}</div>
+            {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <span class="hint-pill">{{ v.hint }}</span>

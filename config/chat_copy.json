@@ -1,0 +1,31 @@
+{
+  "members": {
+    "all_year": "all year",
+    "left": "left {month}",
+    "joined": "joined {month}",
+    "only": "{month} only",
+    "range": "{first} → {last}"
+  },
+  "messages": {
+    "joiner_open": "hi! what did I miss?",
+    "runner_tokens": "{tokens} tokens.",
+    "joiner_follow": "me: {tokens} tokens. yours?",
+    "opener_other": "{tokens} tokens here.",
+    "opener_runner": "{tokens} tokens.",
+    "opener_return": "cool. same time next year?",
+    "omitted": "+{count} more {noun} stayed in the split",
+    "typing": "{label} is typing"
+  },
+  "notes": {
+    "mixed_one_logger": "<b>{cost}</b> logs a bill — <span class=\"lime\">{total}</span> for the year. {non} {verb} a bill at all.",
+    "mixed_many_loggers": "<b>{cost}</b> log a bill — <span class=\"lime\">{total}</span> for the year. {non} {verb} a bill at all.",
+    "all_log": "Everyone here logs a bill — <span class=\"lime\">{total}</span> across {n} tools.",
+    "none_log": "Nobody here logs a bill. That’s a next-year problem."
+  },
+  "hints": {
+    "mixed_one": "{n} agents · one year · one missing bill",
+    "mixed_many": "{n} agents · one year · some missing bills",
+    "all_log": "{n} agents · one year · every bill logged",
+    "none_log": "{n} agents · one year · no bills logged"
+  }
+}

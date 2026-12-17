@@ -1,0 +1,70 @@
+# AI Agent Wrapped
+
+**Your year in AI, wrapped.** A 16-card pixel-arcade year-in-review built from the coding-agent logs already on your machine — then a 12-second clip and a brag card for the group chat.
+
+Local-first: no accounts, no API keys, no uploads. The optional leaderboard posts only the public score card you choose to submit.
+
+## The flow (two steps)
+
+1. Open the site (`index.html`, or your hosted copy) and click **Copy prompt**.
+2. Paste it into any coding agent on your machine. That agent fetches this project to `~/.ai-agent-wrapped` if it isn't already there, reads local ledgers, renders the deck and **opens `arcade-wrapped.html` in your browser** — your wrapped, right away.
+
+Then tap through the 16 cards and share from the final slide: **Clip** (12s vertical), **Picture** (1080×1920 PNG), or **Post to board** (when the hosted leaderboard is configured).
+
+If someone runs a local copy of this site, `index.html` automatically swaps its sample-deck hero for **YOUR_DECK** after `python3 build_site.py` finds a generated `arcade-wrapped.html`.
+
+## Run it manually
+
+```bash
+python3 -m pip install -r requirements.txt   # Jinja2 only
+python3 collect_any.py --out data/wrapped.json
+python3 render_arcade.py --data data/wrapped.json --out arcade-wrapped.html
+python3 build_site.py                        # rebuilds index.html + leaderboard.html
+python3 -m unittest discover -s tests -v     # 46 guard-rail tests
+```
+
+Open `arcade-wrapped.html` (deck) or `index.html` (landing + live sample/your deck).
+
+- **Local ledgers read automatically:** Claude Code (`~/.claude/projects`), Codex (`~/.codex/state_5.sqlite`), OpenCode (`~/.local/share/opencode/opencode.db`). Other tools (Cursor, Copilot, Windsurf, Cline, Aider, Amp, Gemini CLI, …) can be added by dropping export JSON in `data/imports/` — format in `PROMPT.md`.
+- **Metadata only:** token counts, timestamps, models and project paths. Never prompt text, message bodies, code or secrets. Shared assets omit project/session names and prompts.
+- **Any year / currency:** current year by default (`--year`); local currency auto-detected offline from timezone/locale (`--country`, `--currency-code`, `--currency-rate` to override).
+
+## What's in the box
+
+| Path | What it is |
+| --- | --- |
+| `prompt.txt` / `PROMPT.md` | The canonical copy-paste prompt (website embeds `prompt.txt` verbatim). |
+| `collect_any.py` | Reads local agent ledgers + `data/imports/*.json` → `data/wrapped.json`. WAL-safe read-only SQLite, reader warnings, optional `--player-name`. |
+| `render_arcade.py` + `arcade_assets/` + `templates/arcade/` | Renders the self-contained 16-card deck (`arcade-wrapped.html`) with inlined CSS/JS/music; Share slide in `templates/arcade/slides/share.html` + `arcade_assets/reel.js`. |
+| `build_site.py` + `templates/site/` | Rebuilds `index.html` and `leaderboard.html`; injects the exact prompt, embedded pixel font, sample deck, and YOUR_DECK handoff when a real deck exists. |
+| `index.html`, `leaderboard.html` | Generated pages: landing (sample live deck hero, prompt panel, how-it-works, what-you-get, MCP, FAQ) and the token leaderboard (podium, filters, local `wrapped.json` rank checker, copyable score card, live board fetch). |
+| `builds/*.html` | Synthetic sample decks (`multitool` is the hero sample); `data/fixtures/` holds the matching synthetic datasets. |
+| `functions/api/` | Free Cloudflare Pages Functions for the live leaderboard (`GET /api/board`, `POST /api/score`), KV binding `BOARD`. |
+| `config/leaderboard.json` | `api_base` for "Post to board" inside generated decks + `max_entries`. |
+| `mcp_server.py` | Optional local stdio MCP server (`wrapped-mcp`): modern `2026-07-28` + legacy clients, tools `get_wrapped_prompt`, `collect_wrapped_usage`, `render_wrapped_deck`, `generate_wrapped`; `--print-config <client>` for ten clients or `all`. |
+| `data/leaderboard.json` | Bundled demo roster (clearly labelled) used when no live board is reachable. |
+| `tests/` | 38 pipeline/website tests + 8 MCP protocol tests. |
+| `DEPLOY.md` | Free hosting + live leaderboard setup (Cloudflare Pages + KV), step by step. |
+
+## Leaderboard
+
+- **Hall of Tokens**: top-three podium with deterministic pixel avatars, tool filters, persona labels; “you” row computed locally from a dropped `data/wrapped.json` (parsed in-browser, never uploaded).
+- **Live board**: when the site is served with `functions/api/` and KV bound, `leaderboard.html` reads `/api/board`; the deck's Share slide can post the score card to `/api/score` when `config/leaderboard.json` has `api_base`.
+- **Rules**: self-reported, handle-only (2–32 chars), no accounts, scores public, bragging rights only. Only well-formed score fields are accepted and stored.
+
+## MCP (optional upgrade)
+
+```bash
+python3 mcp_server.py                      # stdio server
+python3 mcp_server.py --print-config all   # Claude Code, Codex, OpenCode, Cursor, Claude Desktop, Windsurf, Cline, Gemini CLI, VS Code, Zed
+```
+
+The site's MCP card has copyable config tabs for all ten clients; connect once, restart the app, then ask **“Generate my wrapped.”**
+
+## Privacy
+
+Everything runs on your machine. Network calls exist only for: fetching this project when the prompt bootstraps it, and — if you explicitly tap **Post to board** or load the hosted leaderboard — the public score card. `data/wrapped.json`, generated decks, project names and session titles never leave your computer.
+
+## Hosting
+
+See **[DEPLOY.md](DEPLOY.md)**. All free tiers: static site on GitHub Pages/Cloudflare Pages/Vercel/Netlify, live leaderboard via Cloudflare Pages Functions + Workers KV.

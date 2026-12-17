@@ -1,0 +1,15 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>Your {{ year }} persona · from your habits</span></p>
+      <div class="dc-mid persona">
+        <div class="pr-top"><span class="pr-ico" id="prIco" style="--c:{{ v.first.color }}" aria-hidden="true">{{ v.first.sprite_html|safe }}</span><span class="pr-count" id="prCount">01 / {{ "%02d"|format(v.traits|length) }}</span></div>
+        <div class="pr-body" id="prSwap">
+          <div class="verdict grad" id="prVerdict">{{ v.first.name }}</div>
+          <p class="psub" id="prSub">{{ v.first.copy|safe }}</p>
+          <div class="pr-score"><div class="pr-score-top"><span id="prLabel">{{ v.first.label }}</span><b id="prPct">{{ v.first.pct }}</b></div><div class="trait-bar"><i id="prBar" style="transform:scaleX({{ v.first.scale }})"></i></div></div>
+        </div>
+        <div class="pr-head"><span>All your sides · {{ v.traits|length }} {{ v.persona_word }}</span><span>Tap to swap</span></div>
+        <div class="pr-grid" id="prGrid" role="group" aria-label="Your {{ v.traits|length }} personas. Pick one to see the evidence.">
+          {% for tr in v.traits %}<button type="button" class="pr-badge{% if loop.first %} sel{% endif %}" data-trait="{{ tr.id }}" style="--c:{{ tr.color }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="pr-badge-top"><i class="pr-dot" aria-hidden="true"></i><span class="pr-badge-name">{{ tr.short }}</span><b class="pr-badge-pct">{{ tr.pct }}</b></span><span class="pr-mini" aria-hidden="true"><i style="--s:{{ tr.scale }}"></i></span></button>
+          {% endfor %}
+        </div>
+        <span class="stamp">BASED ON YOUR USAGE LOGS</span>
+      </div>

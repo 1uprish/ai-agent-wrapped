@@ -1,0 +1,15 @@
+{
+  "palette": ["#5fe3ff", "#9d8cff", "#ff8a5c", "#ff5fb2", "#ffd24f", "#d8ff3e", "#86b0d8", "#f2f1ea"],
+  "tools": {
+    "claude_code": {"label": "Claude Code", "color": "#ff8a5c", "command": "claude", "noun": "sessions", "avatar": "claude"},
+    "codex": {"label": "Codex", "color": "#5fe3ff", "command": "codex", "noun": "threads", "avatar": "codex"},
+    "opencode": {"label": "OpenCode", "color": "#9d8cff", "command": "opencode", "noun": "sessions", "avatar": "opencode"},
+    "cursor": {"label": "Cursor", "color": "#f2f1ea", "command": "cursor-agent", "noun": "sessions", "avatar": "codex"},
+    "copilot": {"label": "GitHub Copilot", "color": "#b8c4d6", "command": "copilot", "noun": "sessions", "avatar": "codex"},
+    "windsurf": {"label": "Windsurf", "color": "#5fe3ff", "command": "windsurf", "noun": "sessions", "avatar": "codex"},
+    "cline": {"label": "Cline", "color": "#ffd24f", "command": "cline", "noun": "tasks", "avatar": "opencode"},
+    "aider": {"label": "Aider", "color": "#ff5fb2", "command": "aider", "noun": "sessions", "avatar": "claude"},
+    "gemini": {"label": "Gemini CLI", "color": "#9d8cff", "command": "gemini", "noun": "sessions", "avatar": "claude"},
+    "amp": {"label": "Amp", "color": "#d8ff3e", "command": "amp", "noun": "threads", "avatar": "codex"}
+  }
+}

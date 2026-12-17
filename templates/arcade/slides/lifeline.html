@@ -1,0 +1,28 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>You showed up {{ v.active_days }} {{ v.day_word }}</span></p>
+      <div class="dc-mid yip">
+        <div class="yip-panel">
+          <div class="yip-head">
+            <span class="yip-title">Your year in pixels</span>
+            <span class="yip-count"><b>{{ v.active_days }}</b> of {{ v.span_days }} days active</span>
+          </div>
+          <div class="yip-sub">
+            <span>One bar = 1 week · {{ v.weeks }} weeks</span>
+            <span><i class="yip-mskey"></i>milestone</span>
+          </div>
+          <div class="yip-bandrow" aria-hidden="true"><span class="yip-band-tag" id="yipBandTag">{{ v.band_tag }}</span></div>
+          <div class="yip-chart" id="yipChart" tabindex="0" role="group" aria-label="Weekly tokens for {{ year }}, one bar per week from {{ v.first }} to {{ v.last }}. Use left and right arrow keys to move by week.">
+            <div class="yip-plot" id="yipPlot">
+              <span class="yip-band" id="yipBand" aria-hidden="true"></span>
+              <div class="yip-bars" id="yipBars" aria-hidden="true"></div>
+              <i class="yip-cursor" id="yipCursor" aria-hidden="true"></i>
+            </div>
+            <div class="yip-months" id="yipMonths" aria-hidden="true"></div>
+          </div>
+          <div class="yip-read" aria-live="polite">
+            <div class="yip-read-top"><b class="yip-date" id="yipDate">{{ v.first }} – {{ v.last }}</b><span class="yip-val" id="yipVal"><b>{{ v.total_label }}</b> tokens</span></div>
+            <p class="life-meta" id="lifeMeta"><b>{{ v.active_days }} active days</b></p>
+            <p class="life-event" id="lifeEvent"></p>
+          </div>
+        </div>
+      </div>
+      <span class="hint-pill">Drag across the weeks · tap a bar</span>

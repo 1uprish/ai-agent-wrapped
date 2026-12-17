@@ -1,0 +1,8 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>Where your tokens went</span></p>
+      <div class="dc-mid">
+        <h2 class="proj-head">{{ v.head_html|safe }}</h2>
+        <ol class="proj-list" id="projList">
+          {% for r in v.rows %}<li class="proj-row{% if r.top %} is-top{% endif %}" style="--i:{{ r.i }};--s:{{ r.s }}"><span class="proj-rank">{{ r.rank }}</span><span class="proj-name">{{ r.name }}</span><span class="proj-val">{{ r.val }}<em>{{ r.pct }}</em></span><span class="proj-track"><i></i></span></li>
+          {% endfor %}
+        </ol>
+      </div>

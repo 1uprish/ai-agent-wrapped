@@ -1,0 +1,20 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>A very fun fact</span></p>
+      <div class="dc-mid tm-page">
+        <div class="tm-panel">
+          <p class="tm-intro"><b>Your {{ v.total }} tokens</b>, in another year.</p>
+          <div class="tm-tabs" id="tmTabs" role="group" aria-label="Pick a year to see what {{ v.total }} tokens would have meant">
+            {% for tab in v.tabs %}<button type="button" class="tm-tab" data-year="{{ tab.year }}" aria-pressed="false" tabindex="{{ '0' if tab.default else '-1' }}"{% if tab.default %} data-default{% endif %}>{{ tab.year }}</button>{% endfor %}
+          </div>
+          <div class="tm-fact" id="tmFact" aria-live="polite">
+            <div class="tm-row"><b class="tm-year" id="tmYear">{{ v.default_fact.year }}</b><span class="tm-era" id="tmEra">{{ v.default_fact.era }}</span></div>
+            <div class="tm-big" id="tmBig">{{ v.default_fact.big }}</div>
+            <p class="tm-body" id="tmBody">{{ v.default_fact.body|safe }}</p>
+            <p class="tm-src" id="tmSrc">{{ v.default_fact.src }}</p>
+          </div>
+        </div>
+        <div class="tm-truth">
+          <span class="tm-truth-k">{{ v.truth_kicker }}</span>
+          <p>{{ v.truth_body|safe }}</p>
+        </div>
+      </div>
+      <span class="hint-pill">Pick a year · {{ v.tabs|length }} stops in AI history</span>

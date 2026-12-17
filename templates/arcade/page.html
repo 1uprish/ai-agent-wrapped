@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#05060c">
+<meta name="description" content="AI Agent Wrapped — your personal year in AI: tokens, models, streaks, persona and a brag-worthy recap card, built locally from your coding-agent logs.">
+<title>{{ page_title }}</title>
+<style>
+{{ css|safe }}
+</style>
+</head>
+<body>
+<canvas id="bgStars" aria-hidden="true"></canvas>
+<audio id="bgMusic" loop preload="auto" src="{{ music_src }}"></audio>
+<main class="stage" id="stage" data-theme="dark">
+  <div class="hud-top" aria-hidden="true" id="segs"></div>
+  <button class="music-btn on" id="musicBtn" type="button" aria-pressed="true" aria-label="Turn interaction music off"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-label">Music</span></button>
+  <div class="track" id="track">
+{% for slide in slides %}
+{% set v = slide.view %}
+{% set folio = "%02d"|format(loop.index0) %}
+    <section class="slide" id="{{ slide.id }}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ slides|length }}: {{ slide.title }}">
+{% if slide.cover %}{% include slide.template %}{% else %}<div class="slide-inner">{% include slide.template %}</div>{% endif %}
+    </section>
+{% endfor %}
+  </div>
+  <div class="hud-bottom">
+    <button class="nav-btn ghost" id="prevBtn" type="button" aria-label="Back — previous slide">
+      <svg class="nav-ico" viewBox="0 0 7 7" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="2" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="2" height="1"/><rect x="2" y="5" width="1" height="1"/></svg><span>Back</span>
+    </button>
+    <div class="hud-mid">
+      <span class="hud-count" id="hudCount">01<span> / {{ "%02d"|format(slides|length) }}</span></span>
+      <span class="hint" id="hint">Tap · swipe · ← →</span>
+    </div>
+    <button class="nav-btn primary" id="nextBtn" type="button" data-mode="start" aria-label="Next slide">
+      <span id="nextLabel">Start</span>
+      <svg class="nav-ico ico-fwd" viewBox="0 0 7 7" aria-hidden="true"><rect x="4" y="1" width="1" height="1"/><rect x="4" y="2" width="2" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="4" y="4" width="2" height="1"/><rect x="4" y="5" width="1" height="1"/></svg>
+      <svg class="nav-ico ico-replay" viewBox="0 0 8 7" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="2" height="1"/><rect x="1" y="2" width="3" height="1"/><rect x="0" y="3" width="4" height="1"/><rect x="1" y="4" width="3" height="1"/><rect x="2" y="5" width="2" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="5" y="2" width="3" height="1"/><rect x="4" y="3" width="4" height="1"/><rect x="5" y="4" width="3" height="1"/><rect x="6" y="5" width="2" height="1"/><rect x="7" y="6" width="1" height="1"/></svg>
+    </button>
+  </div>
+</main>
+<p class="sr-only" id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+<script>
+(function(){
+'use strict';
+var WRAPPED = {{ wrapped_json|safe }};
+var EXTRA = {{ extra_json|safe }};
+{{ runtime_js|safe }}
+</script>
+<script>
+{{ music_js|safe }}
+</script>
+</body>
+</html>

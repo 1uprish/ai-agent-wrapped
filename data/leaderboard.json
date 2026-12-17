@@ -1,0 +1,141 @@
+{
+  "title": "The Token Leaderboard",
+  "year": 2026,
+  "updated": "2026-12-17",
+  "demo": true,
+  "note": "Sample players \u2014 replace with real entries in data/leaderboard.json.",
+  "entries": [
+    {
+      "name": "cache_goblin",
+      "tokens": 1284000000000,
+      "sessions": 9412,
+      "active_days": 318,
+      "top_tool": "Claude Code",
+      "top_model": "claude-sonnet-4-6",
+      "persona": "Cache Whisperer",
+      "country": "US",
+      "color": "#5fe3ff"
+    },
+    {
+      "name": "codex_cowboy",
+      "tokens": 1041500000000,
+      "sessions": 7218,
+      "active_days": 301,
+      "top_tool": "Codex",
+      "top_model": "gpt-5.5",
+      "persona": "Delegator",
+      "country": "US",
+      "color": "#ff8a5c"
+    },
+    {
+      "name": "midnight_merger",
+      "tokens": 842300000000,
+      "sessions": 5106,
+      "active_days": 288,
+      "top_tool": "Codex",
+      "top_model": "gpt-5.2-codex",
+      "persona": "Night Owl",
+      "country": "DE",
+      "color": "#9d8cff"
+    },
+    {
+      "name": "sonnet_swan",
+      "tokens": 612800000000,
+      "sessions": 4480,
+      "active_days": 344,
+      "top_tool": "Claude Code",
+      "top_model": "claude-sonnet-4-6",
+      "persona": "Marathoner",
+      "country": "GB",
+      "color": "#ff5fb2"
+    },
+    {
+      "name": "token_gremlin",
+      "tokens": 488200000000,
+      "sessions": 6023,
+      "active_days": 271,
+      "top_tool": "OpenCode",
+      "top_model": "gpt-5.5",
+      "persona": "Model-Hopper",
+      "country": "SG",
+      "color": "#d8ff3e"
+    },
+    {
+      "name": "opus_of_the_day",
+      "tokens": 371900000000,
+      "sessions": 3190,
+      "active_days": 234,
+      "top_tool": "Claude Code",
+      "top_model": "claude-opus-4-6",
+      "persona": "Finisher",
+      "country": "JP",
+      "color": "#5fe3ff"
+    },
+    {
+      "name": "prompt_wrangler",
+      "tokens": 294600000000,
+      "sessions": 2874,
+      "active_days": 265,
+      "top_tool": "Cursor",
+      "top_model": "claude-sonnet-4-6",
+      "persona": "Homebody",
+      "country": "CA",
+      "color": "#9d8cff"
+    },
+    {
+      "name": "context_window",
+      "tokens": 233400000000,
+      "sessions": 2601,
+      "active_days": 196,
+      "top_tool": "OpenCode",
+      "top_model": "gpt-5.2-codex",
+      "persona": "Weekend Warrior",
+      "country": "IN",
+      "color": "#d8ff3e"
+    },
+    {
+      "name": "aider_abider",
+      "tokens": 188700000000,
+      "sessions": 1988,
+      "active_days": 221,
+      "top_tool": "Aider",
+      "top_model": "gpt-5.5",
+      "persona": "Finisher",
+      "country": "AU",
+      "color": "#ff8a5c"
+    },
+    {
+      "name": "gemini_gremlin",
+      "tokens": 142300000000,
+      "sessions": 1510,
+      "active_days": 174,
+      "top_tool": "Gemini CLI",
+      "top_model": "gemini-3-pro",
+      "persona": "Model-Hopper",
+      "country": "BR",
+      "color": "#ff5fb2"
+    },
+    {
+      "name": "pixel_pilot",
+      "tokens": 96500000000,
+      "sessions": 1204,
+      "active_days": 202,
+      "top_tool": "Codex",
+      "top_model": "gpt-5.5",
+      "persona": "Delegator",
+      "country": "NL",
+      "color": "#5fe3ff"
+    },
+    {
+      "name": "cache_me_if_you_can",
+      "tokens": 58900000000,
+      "sessions": 806,
+      "active_days": 158,
+      "top_tool": "Claude Code",
+      "top_model": "claude-haiku-4-5",
+      "persona": "Cache Whisperer",
+      "country": "FR",
+      "color": "#d8ff3e"
+    }
+  ]
+}

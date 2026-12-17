@@ -1,0 +1,5 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>A few numbers we didn't want to leave out</span></p>
+      <div class="dc-mid receipts">
+        {% for t in v.tiles %}<div class="rc" style="--i:{{ loop.index0 }}"><b>{{ t.value }}</b><span>{{ t.label }}</span></div>
+        {% endfor %}
+      </div>

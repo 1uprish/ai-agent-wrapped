@@ -1,0 +1,17 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>This year you spent</span></p>
+      <div class="card-btn dc-mid odo-wrap" id="odoCard" role="button" tabindex="0" aria-label="{{ v.aria_label }}">
+        <div class="odo settled" id="odoNum" aria-hidden="true">{{ v.tokens_int }}</div>
+        <p class="odo-sub" id="odoSub">tokens with {{ v.tools_text }}. <b>{{ v.sessions_int }} {{ v.session_word }}</b>, one year.</p>
+        <div class="od-panel">
+          <div class="od-head"><span class="od-title">Where they came from</span><span>Tokens · Share</span></div>
+          <div class="od-bar" aria-hidden="true">
+            <div class="od-fill" id="odoFill">{% for r in v.rows %}<b style="flex-grow:{{ r.grow }};background:{{ r.color }};min-width:4px"></b>{% endfor %}</div>
+            <i class="od-shine" id="odoShine"></i>
+          </div>
+          <div class="od-tools">
+            {% for r in v.rows %}<div class="od-tool" style="--c:{{ r.color }}"><i></i><span class="od-name">{{ r.label }}{% if r.meta %}<em>{{ r.meta }}</em>{% endif %}</span><b class="od-tok" data-total="{{ r.tokens }}" data-dec="{{ r.dec }}" data-div="{{ r.div }}" data-unit="{{ r.unit }}">{{ r.val }}</b><span class="od-pct">{{ r.pct }}</span></div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <span class="hint-pill" id="odoHint">Tap to count again from zero</span>

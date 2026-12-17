@@ -1,0 +1,3798 @@
+{
+  "meta": {
+    "title": "AI Agent Wrapped 2026",
+    "year": 2026,
+    "generated_at": "2026-12-17T04:10:05Z",
+    "snapshot_date": "2026-12-16",
+    "timezone": "UTC",
+    "tools": [
+      "claude_code",
+      "codex",
+      "opencode"
+    ],
+    "tool_labels": {
+      "claude_code": "Claude Code",
+      "codex": "Codex",
+      "opencode": "OpenCode"
+    },
+    "tool_colors": {
+      "claude_code": "#ff8a5c",
+      "codex": "#5fe3ff",
+      "opencode": "#9d8cff"
+    },
+    "tool_commands": {
+      "claude_code": "claude",
+      "codex": "codex",
+      "opencode": "opencode"
+    },
+    "detected": [
+      {
+        "id": "cursor",
+        "label": "Cursor",
+        "status": "detected_no_usage",
+        "has_tokens": false,
+        "path": "/Users/demo/.cursor/ai-tracking/ai-code-tracking.db",
+        "note": "Cursor files found (2 agent transcript file(s), 3 scored commits), but Cursor does not write token counters to these local files. Export usage from Cursor and import it to include it."
+      },
+      {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "status": "detected_no_usage",
+        "has_tokens": false,
+        "path": "/Users/demo/.copilot",
+        "note": "~/.copilot exists (10 local files: config, logs, skills), but no local session token ledger. Use an imported usage export to include Copilot."
+      }
+    ]
+  },
+  "totals": {
+    "tokens": 154854075276,
+    "sessions": 2737,
+    "active_months": 11,
+    "active_days": 276,
+    "date_range": [
+      "2026-02-06",
+      "2026-12-16"
+    ],
+    "span_days": 314,
+    "by_tool": {
+      "claude_code": {
+        "label": "Claude Code",
+        "color": "#ff8a5c",
+        "command": "claude",
+        "noun": "sessions",
+        "avatar": "claude",
+        "tokens": 604521923,
+        "share_pct": 0.4,
+        "sessions": 11,
+        "active_sessions": 7061,
+        "cost_usd": null,
+        "breakdown": {
+          "input": 178293,
+          "output": 3743243,
+          "reasoning": 0,
+          "cache_read": 576436675,
+          "cache_write": 24163712
+        },
+        "subagents": null,
+        "first_date": "2026-02-24",
+        "last_date": "2026-05-01",
+        "months": [
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05"
+        ],
+        "caps": {
+          "tokens": true,
+          "timestamps": true,
+          "sessions": true,
+          "models": true,
+          "projects": true,
+          "daily": true,
+          "breakdown": true,
+          "cost": false,
+          "subagents": false,
+          "span": true
+        }
+      },
+      "codex": {
+        "label": "Codex",
+        "color": "#5fe3ff",
+        "command": "codex",
+        "noun": "threads",
+        "avatar": "codex",
+        "tokens": 138089302824,
+        "share_pct": 89.2,
+        "sessions": 2448,
+        "active_sessions": 2327,
+        "cost_usd": null,
+        "breakdown": null,
+        "subagents": {
+          "threads": 1672,
+          "tokens": 68096721921,
+          "direct_threads": 776,
+          "direct_tokens": 69992580903,
+          "first_date": "2026-04-26",
+          "last_date": "2026-11-25",
+          "active_days": 152,
+          "daily": {
+            "2026-04-26": {
+              "count": 16,
+              "tokens": 235894874
+            },
+            "2026-04-27": {
+              "count": 10,
+              "tokens": 125245727
+            },
+            "2026-04-28": {
+              "count": 43,
+              "tokens": 528864173
+            },
+            "2026-04-29": {
+              "count": 25,
+              "tokens": 566461527
+            },
+            "2026-04-30": {
+              "count": 13,
+              "tokens": 57835982
+            },
+            "2026-05-01": {
+              "count": 21,
+              "tokens": 720927503
+            },
+            "2026-05-02": {
+              "count": 9,
+              "tokens": 298402521
+            },
+            "2026-05-03": {
+              "count": 26,
+              "tokens": 45102703
+            },
+            "2026-05-04": {
+              "count": 13,
+              "tokens": 598944879
+            },
+            "2026-05-05": {
+              "count": 1,
+              "tokens": 222242475
+            },
+            "2026-05-06": {
+              "count": 17,
+              "tokens": 99718126
+            },
+            "2026-05-07": {
+              "count": 36,
+              "tokens": 38727951
+            },
+            "2026-05-08": {
+              "count": 43,
+              "tokens": 377178004
+            },
+            "2026-05-09": {
+              "count": 45,
+              "tokens": 52306843
+            },
+            "2026-05-10": {
+              "count": 68,
+              "tokens": 1364808995
+            },
+            "2026-05-11": {
+              "count": 48,
+              "tokens": 80647167
+            },
+            "2026-05-12": {
+              "count": 100,
+              "tokens": 2394509670
+            },
+            "2026-05-13": {
+              "count": 87,
+              "tokens": 115373038
+            },
+            "2026-05-14": {
+              "count": 26,
+              "tokens": 265509256
+            },
+            "2026-05-15": {
+              "count": 30,
+              "tokens": 7073619
+            },
+            "2026-05-16": {
+              "count": 29,
+              "tokens": 422702230
+            },
+            "2026-05-17": {
+              "count": 45,
+              "tokens": 6216698888
+            },
+            "2026-05-18": {
+              "count": 33,
+              "tokens": 41479318
+            },
+            "2026-05-19": {
+              "count": 32,
+              "tokens": 2085845705
+            },
+            "2026-05-20": {
+              "count": 18,
+              "tokens": 1709323016
+            },
+            "2026-05-21": {
+              "count": 34,
+              "tokens": 8900263789
+            },
+            "2026-05-22": {
+              "count": 10,
+              "tokens": 3040242936
+            },
+            "2026-05-23": {
+              "count": 2,
+              "tokens": 1585932667
+            },
+            "2026-05-24": {
+              "count": 8,
+              "tokens": 230458309
+            },
+            "2026-05-25": {
+              "count": 13,
+              "tokens": 1964435687
+            },
+            "2026-05-26": {
+              "count": 11,
+              "tokens": 318425250
+            },
+            "2026-05-27": {
+              "count": 8,
+              "tokens": 252040237
+            },
+            "2026-05-28": {
+              "count": 8,
+              "tokens": 73309305
+            },
+            "2026-05-29": {
+              "count": 8,
+              "tokens": 781871312
+            },
+            "2026-05-30": {
+              "count": 7,
+              "tokens": 13562712
+            },
+            "2026-05-31": {
+              "count": 7,
+              "tokens": 1696996723
+            },
+            "2026-06-01": {
+              "count": 17,
+              "tokens": 2049321433
+            },
+            "2026-06-02": {
+              "count": 12,
+              "tokens": 11704263
+            },
+            "2026-06-03": {
+              "count": 10,
+              "tokens": 23177163
+            },
+            "2026-06-04": {
+              "count": 15,
+              "tokens": 86470281
+            },
+            "2026-06-06": {
+              "count": 15,
+              "tokens": 4231985
+            },
+            "2026-06-07": {
+              "count": 4,
+              "tokens": 2328898
+            },
+            "2026-06-08": {
+              "count": 4,
+              "tokens": 937790163
+            },
+            "2026-06-09": {
+              "count": 1,
+              "tokens": 491841
+            },
+            "2026-06-11": {
+              "count": 5,
+              "tokens": 178853278
+            },
+            "2026-06-12": {
+              "count": 9,
+              "tokens": 24209442
+            },
+            "2026-06-13": {
+              "count": 5,
+              "tokens": 486532705
+            },
+            "2026-06-14": {
+              "count": 4,
+              "tokens": 1256350142
+            },
+            "2026-06-15": {
+              "count": 10,
+              "tokens": 9455099
+            },
+            "2026-06-16": {
+              "count": 3,
+              "tokens": 2441145
+            },
+            "2026-06-17": {
+              "count": 7,
+              "tokens": 5157826
+            },
+            "2026-06-18": {
+              "count": 24,
+              "tokens": 13400656
+            },
+            "2026-06-19": {
+              "count": 5,
+              "tokens": 26448768
+            },
+            "2026-06-20": {
+              "count": 20,
+              "tokens": 418628764
+            },
+            "2026-06-21": {
+              "count": 6,
+              "tokens": 147727071
+            },
+            "2026-06-22": {
+              "count": 5,
+              "tokens": 212074199
+            },
+            "2026-06-23": {
+              "count": 7,
+              "tokens": 102298660
+            },
+            "2026-06-24": {
+              "count": 28,
+              "tokens": 209955396
+            },
+            "2026-06-25": {
+              "count": 5,
+              "tokens": 7323633
+            },
+            "2026-06-26": {
+              "count": 7,
+              "tokens": 284291558
+            },
+            "2026-06-27": {
+              "count": 7,
+              "tokens": 360489158
+            },
+            "2026-06-28": {
+              "count": 5,
+              "tokens": 17842104
+            },
+            "2026-06-29": {
+              "count": 10,
+              "tokens": 97937064
+            },
+            "2026-06-30": {
+              "count": 5,
+              "tokens": 5685663
+            },
+            "2026-07-01": {
+              "count": 10,
+              "tokens": 7168019
+            },
+            "2026-07-02": {
+              "count": 1,
+              "tokens": 430456
+            },
+            "2026-07-03": {
+              "count": 9,
+              "tokens": 7973991
+            },
+            "2026-07-04": {
+              "count": 6,
+              "tokens": 19603300
+            },
+            "2026-07-05": {
+              "count": 1,
+              "tokens": 0
+            },
+            "2026-07-06": {
+              "count": 7,
+              "tokens": 1269558
+            },
+            "2026-07-07": {
+              "count": 3,
+              "tokens": 4296348
+            },
+            "2026-07-08": {
+              "count": 6,
+              "tokens": 4468088
+            },
+            "2026-07-09": {
+              "count": 1,
+              "tokens": 3248518
+            },
+            "2026-07-10": {
+              "count": 6,
+              "tokens": 11275241
+            },
+            "2026-07-11": {
+              "count": 10,
+              "tokens": 522502798
+            },
+            "2026-07-12": {
+              "count": 10,
+              "tokens": 378504556
+            },
+            "2026-07-13": {
+              "count": 8,
+              "tokens": 64557041
+            },
+            "2026-07-14": {
+              "count": 3,
+              "tokens": 606725181
+            },
+            "2026-07-15": {
+              "count": 2,
+              "tokens": 992038
+            },
+            "2026-07-16": {
+              "count": 3,
+              "tokens": 205635128
+            },
+            "2026-07-17": {
+              "count": 7,
+              "tokens": 5660916
+            },
+            "2026-07-18": {
+              "count": 2,
+              "tokens": 758921
+            },
+            "2026-07-19": {
+              "count": 4,
+              "tokens": 3257296
+            },
+            "2026-07-20": {
+              "count": 1,
+              "tokens": 379659
+            },
+            "2026-07-21": {
+              "count": 2,
+              "tokens": 957276
+            },
+            "2026-07-22": {
+              "count": 7,
+              "tokens": 706182186
+            },
+            "2026-07-23": {
+              "count": 2,
+              "tokens": 15778415
+            },
+            "2026-07-24": {
+              "count": 9,
+              "tokens": 946711266
+            },
+            "2026-07-25": {
+              "count": 6,
+              "tokens": 1028715549
+            },
+            "2026-07-26": {
+              "count": 19,
+              "tokens": 3855825670
+            },
+            "2026-07-27": {
+              "count": 4,
+              "tokens": 481834000
+            },
+            "2026-07-28": {
+              "count": 8,
+              "tokens": 2765344493
+            },
+            "2026-07-29": {
+              "count": 7,
+              "tokens": 1249403204
+            },
+            "2026-07-30": {
+              "count": 7,
+              "tokens": 3138423
+            },
+            "2026-07-31": {
+              "count": 17,
+              "tokens": 246236251
+            },
+            "2026-08-01": {
+              "count": 12,
+              "tokens": 984915526
+            },
+            "2026-08-02": {
+              "count": 15,
+              "tokens": 23573058
+            },
+            "2026-08-03": {
+              "count": 5,
+              "tokens": 538122888
+            },
+            "2026-08-08": {
+              "count": 4,
+              "tokens": 6446653
+            },
+            "2026-08-09": {
+              "count": 2,
+              "tokens": 354380
+            },
+            "2026-08-10": {
+              "count": 1,
+              "tokens": 197192
+            },
+            "2026-08-11": {
+              "count": 15,
+              "tokens": 900909352
+            },
+            "2026-08-12": {
+              "count": 12,
+              "tokens": 1164999292
+            },
+            "2026-08-13": {
+              "count": 15,
+              "tokens": 4175758067
+            },
+            "2026-08-14": {
+              "count": 16,
+              "tokens": 1370270564
+            },
+            "2026-08-15": {
+              "count": 6,
+              "tokens": 252440183
+            },
+            "2026-08-16": {
+              "count": 1,
+              "tokens": 235721087
+            },
+            "2026-08-17": {
+              "count": 1,
+              "tokens": 307897991
+            },
+            "2026-08-24": {
+              "count": 3,
+              "tokens": 5122119
+            },
+            "2026-08-25": {
+              "count": 1,
+              "tokens": 2004538
+            },
+            "2026-08-26": {
+              "count": 2,
+              "tokens": 7307300
+            },
+            "2026-08-27": {
+              "count": 2,
+              "tokens": 1759012
+            },
+            "2026-08-29": {
+              "count": 3,
+              "tokens": 4553823
+            },
+            "2026-09-06": {
+              "count": 4,
+              "tokens": 3472145
+            },
+            "2026-09-07": {
+              "count": 3,
+              "tokens": 8721284
+            },
+            "2026-09-11": {
+              "count": 4,
+              "tokens": 8244548
+            },
+            "2026-09-12": {
+              "count": 1,
+              "tokens": 6022415
+            },
+            "2026-09-13": {
+              "count": 1,
+              "tokens": 0
+            },
+            "2026-09-14": {
+              "count": 6,
+              "tokens": 11904506
+            },
+            "2026-09-15": {
+              "count": 1,
+              "tokens": 130584
+            },
+            "2026-09-25": {
+              "count": 3,
+              "tokens": 500753
+            },
+            "2026-10-02": {
+              "count": 18,
+              "tokens": 29158759
+            },
+            "2026-10-03": {
+              "count": 4,
+              "tokens": 1796938
+            },
+            "2026-10-06": {
+              "count": 1,
+              "tokens": 252549
+            },
+            "2026-10-07": {
+              "count": 6,
+              "tokens": 40533101
+            },
+            "2026-10-08": {
+              "count": 11,
+              "tokens": 52192618
+            },
+            "2026-10-09": {
+              "count": 3,
+              "tokens": 57761399
+            },
+            "2026-10-11": {
+              "count": 4,
+              "tokens": 6280500
+            },
+            "2026-10-12": {
+              "count": 1,
+              "tokens": 1359747
+            },
+            "2026-10-13": {
+              "count": 2,
+              "tokens": 347311
+            },
+            "2026-10-14": {
+              "count": 1,
+              "tokens": 0
+            },
+            "2026-10-15": {
+              "count": 5,
+              "tokens": 14223065
+            },
+            "2026-10-16": {
+              "count": 6,
+              "tokens": 14878340
+            },
+            "2026-10-18": {
+              "count": 8,
+              "tokens": 15394677
+            },
+            "2026-10-19": {
+              "count": 3,
+              "tokens": 1982196
+            },
+            "2026-10-21": {
+              "count": 3,
+              "tokens": 8531552
+            },
+            "2026-10-22": {
+              "count": 1,
+              "tokens": 3290070
+            },
+            "2026-10-23": {
+              "count": 5,
+              "tokens": 39059026
+            },
+            "2026-10-24": {
+              "count": 2,
+              "tokens": 5582998
+            },
+            "2026-10-25": {
+              "count": 4,
+              "tokens": 10360893
+            },
+            "2026-10-26": {
+              "count": 11,
+              "tokens": 19917439
+            },
+            "2026-10-27": {
+              "count": 2,
+              "tokens": 5897632
+            },
+            "2026-10-29": {
+              "count": 4,
+              "tokens": 3347955
+            },
+            "2026-10-30": {
+              "count": 8,
+              "tokens": 32207698
+            },
+            "2026-10-31": {
+              "count": 2,
+              "tokens": 538592
+            },
+            "2026-11-05": {
+              "count": 1,
+              "tokens": 110512
+            },
+            "2026-11-14": {
+              "count": 2,
+              "tokens": 8356267
+            },
+            "2026-11-15": {
+              "count": 2,
+              "tokens": 601117
+            },
+            "2026-11-17": {
+              "count": 3,
+              "tokens": 2581345
+            },
+            "2026-11-18": {
+              "count": 2,
+              "tokens": 15045659
+            },
+            "2026-11-19": {
+              "count": 8,
+              "tokens": 17931732
+            },
+            "2026-11-25": {
+              "count": 7,
+              "tokens": 5035713
+            }
+          },
+          "peak_month": {
+            "month": "2026-05",
+            "count": 843,
+            "tokens": 36015060834
+          },
+          "peak_day": {
+            "date": "2026-05-12",
+            "count": 100,
+            "tokens": 2394509670
+          }
+        },
+        "first_date": "2026-02-06",
+        "last_date": "2026-12-09",
+        "months": [
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ],
+        "caps": {
+          "tokens": true,
+          "timestamps": true,
+          "sessions": true,
+          "models": true,
+          "projects": true,
+          "daily": true,
+          "breakdown": false,
+          "cost": false,
+          "subagents": true,
+          "span": true
+        }
+      },
+      "opencode": {
+        "label": "OpenCode",
+        "color": "#9d8cff",
+        "command": "opencode",
+        "noun": "sessions",
+        "avatar": "opencode",
+        "tokens": 16160250529,
+        "share_pct": 10.4,
+        "sessions": 278,
+        "active_sessions": 276,
+        "cost_usd": 43.05,
+        "breakdown": {
+          "input": 369213419,
+          "output": 15087385,
+          "reasoning": 19664123,
+          "cache_read": 15756285602,
+          "cache_write": 0
+        },
+        "subagents": null,
+        "first_date": "2026-09-19",
+        "last_date": "2026-12-16",
+        "months": [
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ],
+        "caps": {
+          "tokens": true,
+          "timestamps": true,
+          "sessions": true,
+          "models": true,
+          "projects": true,
+          "daily": true,
+          "breakdown": true,
+          "cost": true,
+          "subagents": false,
+          "span": true
+        }
+      }
+    },
+    "breakdown_known_tools": {
+      "total": 16764772452,
+      "input": 369391712,
+      "output": 18830628,
+      "reasoning": 19664123,
+      "cache_read": 16332722277,
+      "cache_write": 24163712,
+      "cache_read_share_pct": 97.4,
+      "fresh_share_pct": 2.4,
+      "share_of_year_pct": 10.8,
+      "reporting_tools": [
+        "claude_code",
+        "opencode"
+      ],
+      "non_reporting_tools": [
+        "codex"
+      ]
+    },
+    "logged_cost_usd": 43.05,
+    "cost": {
+      "total_usd": 43.05,
+      "tools": [
+        "opencode"
+      ],
+      "non_logging_tools": [
+        "claude_code",
+        "codex"
+      ],
+      "by_tool": {
+        "opencode": 43.05
+      },
+      "last_month": "2026-12",
+      "last_month_usd": 19.74
+    },
+    "pricing": {
+      "price_per_million_usd": 3.0,
+      "currency_code": "INR",
+      "currency_symbol": "₹",
+      "currency_rate": 92.18
+    }
+  },
+  "months": [
+    {
+      "month": "2026-01",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": 0.0
+    },
+    {
+      "month": "2026-02",
+      "active": true,
+      "tokens": 572398374,
+      "sessions": 45,
+      "share_of_year_pct": 0.4,
+      "active_days": 18,
+      "by_tool": {
+        "claude_code": {
+          "tokens": 3226497,
+          "sessions": 1
+        },
+        "codex": {
+          "tokens": 569171877,
+          "sessions": 44
+        }
+      },
+      "projects": [
+        {
+          "name": "myvault-backend-main",
+          "tokens": 484035956,
+          "share_pct": 84.6
+        },
+        {
+          "name": "Thirdwheel codeflow",
+          "tokens": 46310055,
+          "share_pct": 8.1
+        },
+        {
+          "name": "desktop",
+          "tokens": 42052363,
+          "share_pct": 7.3
+        }
+      ],
+      "models": [
+        {
+          "name": "gpt-5.3-codex",
+          "tokens": 418406996,
+          "share_pct": 73.1
+        },
+        {
+          "name": "gpt-5.2-codex",
+          "tokens": 150764881,
+          "share_pct": 26.3
+        },
+        {
+          "name": "claude-haiku-4-5-20251001",
+          "tokens": 3226497,
+          "share_pct": 0.6
+        }
+      ],
+      "cost_usd": 0.0
+    },
+    {
+      "month": "2026-03",
+      "active": true,
+      "tokens": 5653157213,
+      "sessions": 33,
+      "share_of_year_pct": 3.7,
+      "active_days": 20,
+      "by_tool": {
+        "claude_code": {
+          "tokens": 198800536,
+          "sessions": 5
+        },
+        "codex": {
+          "tokens": 5454356677,
+          "sessions": 28
+        }
+      },
+      "projects": [
+        {
+          "name": "myvault-backend-main",
+          "tokens": 5371648845,
+          "share_pct": 95.0
+        },
+        {
+          "name": "Thirdwheel codeflow",
+          "tokens": 136757350,
+          "share_pct": 2.4
+        },
+        {
+          "name": "AgentBase",
+          "tokens": 72600587,
+          "share_pct": 1.3
+        },
+        {
+          "name": "foundry-",
+          "tokens": 69564246,
+          "share_pct": 1.2
+        },
+        {
+          "name": "agentbase-landing",
+          "tokens": 2586185,
+          "share_pct": 0.0
+        }
+      ],
+      "models": [
+        {
+          "name": "gpt-5.2",
+          "tokens": 2067222714,
+          "share_pct": 36.6
+        },
+        {
+          "name": "gpt-5.4",
+          "tokens": 1683298220,
+          "share_pct": 29.8
+        },
+        {
+          "name": "gpt-5.3-codex",
+          "tokens": 907670192,
+          "share_pct": 16.1
+        },
+        {
+          "name": "gpt-5.1-codex-mini",
+          "tokens": 795770282,
+          "share_pct": 14.1
+        },
+        {
+          "name": "claude-sonnet-4-6",
+          "tokens": 185573529,
+          "share_pct": 3.3
+        },
+        {
+          "name": "claude-haiku-4-5-20251001",
+          "tokens": 13227007,
+          "share_pct": 0.2
+        }
+      ],
+      "cost_usd": 0.0
+    },
+    {
+      "month": "2026-04",
+      "active": true,
+      "tokens": 12828803974,
+      "sessions": 152,
+      "share_of_year_pct": 8.3,
+      "active_days": 24,
+      "by_tool": {
+        "claude_code": {
+          "tokens": 375647181,
+          "sessions": 5
+        },
+        "codex": {
+          "tokens": 12453156793,
+          "sessions": 147
+        }
+      },
+      "projects": [
+        {
+          "name": "myvault-backend-main",
+          "tokens": 7316831029,
+          "share_pct": 57.0
+        },
+        {
+          "name": "demostation",
+          "tokens": 1966967130,
+          "share_pct": 15.3
+        },
+        {
+          "name": "demoboy-main",
+          "tokens": 1752725710,
+          "share_pct": 13.7
+        },
+        {
+          "name": "demo-boy",
+          "tokens": 961385129,
+          "share_pct": 7.5
+        },
+        {
+          "name": "new demo work",
+          "tokens": 275174340,
+          "share_pct": 2.1
+        }
+      ],
+      "models": [
+        {
+          "name": "gpt-5.4",
+          "tokens": 7319184514,
+          "share_pct": 57.1
+        },
+        {
+          "name": "gpt-5.5",
+          "tokens": 3602269457,
+          "share_pct": 28.1
+        },
+        {
+          "name": "gpt-5.3-codex",
+          "tokens": 1475602815,
+          "share_pct": 11.5
+        },
+        {
+          "name": "claude-sonnet-4-6",
+          "tokens": 358728746,
+          "share_pct": 2.8
+        },
+        {
+          "name": "gpt-5.2",
+          "tokens": 56100007,
+          "share_pct": 0.4
+        },
+        {
+          "name": "claude-haiku-4-5-20251001",
+          "tokens": 16918435,
+          "share_pct": 0.1
+        }
+      ],
+      "cost_usd": 0.0
+    },
+    {
+      "month": "2026-05",
+      "active": true,
+      "tokens": 42881589694,
+      "sessions": 888,
+      "share_of_year_pct": 27.7,
+      "active_days": 31,
+      "by_tool": {
+        "claude_code": {
+          "tokens": 26847709,
+          "sessions": 0
+        },
+        "codex": {
+          "tokens": 42854741985,
+          "sessions": 888
+        }
+      },
+      "projects": [
+        {
+          "name": "demoboy-main",
+          "tokens": 39396495394,
+          "share_pct": 91.9
+        },
+        {
+          "name": "clipboard",
+          "tokens": 1838708397,
+          "share_pct": 4.3
+        },
+        {
+          "name": "demostation",
+          "tokens": 1266312824,
+          "share_pct": 3.0
+        },
+        {
+          "name": "nomout-navigator-6bb46016-main",
+          "tokens": 98114934,
+          "share_pct": 0.2
+        },
+        {
+          "name": "shohny ai",
+          "tokens": 66303170,
+          "share_pct": 0.2
+        }
+      ],
+      "models": [
+        {
+          "name": "gpt-5.5",
+          "tokens": 36041268284,
+          "share_pct": 84.0
+        },
+        {
+          "name": "gpt-5.4",
+          "tokens": 4594640787,
+          "share_pct": 10.7
+        },
+        {
+          "name": "gpt-5.3-codex",
+          "tokens": 1826185901,
+          "share_pct": 4.3
+        },
+        {
+          "name": "gpt-5.4-mini",
+          "tokens": 323407976,
+          "share_pct": 0.8
+        },
+        {
+          "name": "gpt-5.2",
+          "tokens": 69239037,
+          "share_pct": 0.2
+        },
+        {
+          "name": "claude-sonnet-4-6",
+          "tokens": 26847709,
+          "share_pct": 0.1
+        }
+      ],
+      "cost_usd": 0.0
+    },
+    {
+      "month": "2026-06",
+      "active": true,
+      "tokens": 11322586473,
+      "sessions": 319,
+      "share_of_year_pct": 7.3,
+      "active_days": 30,
+      "by_tool": {
+        "codex": {
+          "tokens": 11322586473,
+          "sessions": 319
+        }
+      },
+      "projects": [
+        {
+          "name": "demoboy-main",
+          "tokens": 10539216492,
+          "share_pct": 93.1
+        },
+        {
+          "name": "Documents",
+          "tokens": 494162712,
+          "share_pct": 4.4
+        },
+        {
+          "name": "cmd",
+          "tokens": 118400698,
+          "share_pct": 1.0
+        },
+        {
+          "name": "demoboy",
+          "tokens": 81099406,
+          "share_pct": 0.7
+        },
+        {
+          "name": "layout",
+          "tokens": 39576257,
+          "share_pct": 0.3
+        }
+      ],
+      "models": [
+        {
+          "name": "gpt-5.5",
+          "tokens": 10684053359,
+          "share_pct": 94.4
+        },
+        {
+          "name": "gpt-5.4",
+          "tokens": 612275989,
+          "share_pct": 5.4
+        },
+        {
+          "name": "gpt-5.6-terra",
+          "tokens": 26257125,
+          "share_pct": 0.2
+        }
+      ],
+      "cost_usd": 0.0
+    },
+    {
+      "month": "2026-07",
+      "active": true,
+      "tokens": 20183290835,
+      "sessions": 258,
+      "share_of_year_pct": 13.0,
+      "active_days": 31,
+      "by_tool": {
+        "codex": {
+          "tokens": 20183290835,
+          "sessions": 258
+        }
+      },
+      "projects": [
+        {
+          "name": "Documents",
+          "tokens": 15981123546,
+          "share_pct": 79.2
+        },
+        {
+          "name": "demoboy-main",
+          "tokens": 4194654858,
+          "share_pct": 20.8
+        },
+        {
+          "name": "cmd",
+          "tokens": 6197687,
+          "share_pct": 0.0
+        },
+        {
+          "name": ".codex",
+          "tokens": 1266131,
+          "share_pct": 0.0
+        },
+        {
+          "name": "layout",
+          "tokens": 48613,
+          "share_pct": 0.0
+        }
+      ],
+      "models": [
+        {
+          "name": "gpt-5.5",
+          "tokens": 10151844978,
+          "share_pct": 50.3
+        },
+        {
+          "name": "gpt-5.6-sol",
+          "tokens": 8843993659,
+          "share_pct": 43.8
+        },
+        {
+          "name": "gpt-5.4",
+          "tokens": 1187423013,
+          "share_pct": 5.9
+        },
+        {
+          "name": "codex-auto-review",
+          "tokens": 29185,
+          "share_pct": 0.0
+        }
+      ],
+      "cost_usd": 0.0
+    },
+    {
+      "month": "2026-08",
+      "active": true,
+      "tokens": 13381737720,
+      "sessions": 332,
+      "share_of_year_pct": 8.6,
+      "active_days": 25,
+      "by_tool": {
+        "codex": {
+          "tokens": 13381737720,
+          "sessions": 332
+        }
+      },
+      "projects": [
+        {
+          "name": "Documents",
+          "tokens": 13270780686,
+          "share_pct": 99.2
+        },
+        {
+          "name": "project kalnick",
+          "tokens": 46995017,
+          "share_pct": 0.4
+        },
+        {
+          "name": ".opensnitch",
+          "tokens": 37320861,
+          "share_pct": 0.3
+        },
+        {
+          "name": "cmd",
+          "tokens": 14934167,
+          "share_pct": 0.1
+        },
+        {
+          "name": "demoboy-main",
+          "tokens": 10364982,
+          "share_pct": 0.1
+        }
+      ],
+      "models": [
+        {
+          "name": "gpt-5.6-terra",
+          "tokens": 5452021514,
+          "share_pct": 40.7
+        },
+        {
+          "name": "gpt-5.6-sol",
+          "tokens": 5265124430,
+          "share_pct": 39.3
+        },
+        {
+          "name": "gpt-5.5",
+          "tokens": 1795883539,
+          "share_pct": 13.4
+        },
+        {
+          "name": "gpt-5.4",
+          "tokens": 458169881,
+          "share_pct": 3.4
+        },
+        {
+          "name": "gpt-5.3-codex-spark",
+          "tokens": 40661497,
+          "share_pct": 0.3
+        },
+        {
+          "name": "codex-auto-review",
+          "tokens": 4309801,
+          "share_pct": 0.0
+        }
+      ],
+      "cost_usd": 0.0
+    },
+    {
+      "month": "2026-09",
+      "active": true,
+      "tokens": 10462685493,
+      "sessions": 173,
+      "share_of_year_pct": 6.8,
+      "active_days": 25,
+      "by_tool": {
+        "codex": {
+          "tokens": 6207856893,
+          "sessions": 92
+        },
+        "opencode": {
+          "tokens": 4254828600,
+          "sessions": 81
+        }
+      },
+      "projects": [
+        {
+          "name": "ashley",
+          "tokens": 7107619610,
+          "share_pct": 67.9
+        },
+        {
+          "name": "Documents",
+          "tokens": 2892331033,
+          "share_pct": 27.6
+        },
+        {
+          "name": "aftr",
+          "tokens": 407013348,
+          "share_pct": 3.9
+        },
+        {
+          "name": "changelog",
+          "tokens": 34473252,
+          "share_pct": 0.3
+        },
+        {
+          "name": "hindsight",
+          "tokens": 20553099,
+          "share_pct": 0.2
+        }
+      ],
+      "models": [
+        {
+          "name": "deepseek-v4.1-flash",
+          "tokens": 3225367708,
+          "share_pct": 30.8
+        },
+        {
+          "name": "gpt-5.6-sol",
+          "tokens": 2472233690,
+          "share_pct": 23.6
+        },
+        {
+          "name": "gpt-5.5",
+          "tokens": 2057824151,
+          "share_pct": 19.7
+        },
+        {
+          "name": "gpt-6-astra",
+          "tokens": 844444524,
+          "share_pct": 8.1
+        },
+        {
+          "name": "muse-spark-1.3-contributor-free",
+          "tokens": 821941084,
+          "share_pct": 7.9
+        },
+        {
+          "name": "gpt-5.6-luna",
+          "tokens": 480718186,
+          "share_pct": 4.6
+        }
+      ],
+      "cost_usd": 11.33
+    },
+    {
+      "month": "2026-10",
+      "active": true,
+      "tokens": 14913620058,
+      "sessions": 346,
+      "share_of_year_pct": 9.6,
+      "active_days": 31,
+      "by_tool": {
+        "codex": {
+          "tokens": 11775223402,
+          "sessions": 222
+        },
+        "opencode": {
+          "tokens": 3138396656,
+          "sessions": 124
+        }
+      },
+      "projects": [
+        {
+          "name": "eve-github",
+          "tokens": 7067837389,
+          "share_pct": 47.4
+        },
+        {
+          "name": "Documents",
+          "tokens": 3895106725,
+          "share_pct": 26.1
+        },
+        {
+          "name": "aftr",
+          "tokens": 2431531897,
+          "share_pct": 16.3
+        },
+        {
+          "name": "ashley",
+          "tokens": 859177522,
+          "share_pct": 5.8
+        },
+        {
+          "name": "cmd",
+          "tokens": 352267481,
+          "share_pct": 2.4
+        }
+      ],
+      "models": [
+        {
+          "name": "gpt-5.6-sol",
+          "tokens": 10907155019,
+          "share_pct": 73.1
+        },
+        {
+          "name": "deepseek-v4.1-flash",
+          "tokens": 1541750651,
+          "share_pct": 10.3
+        },
+        {
+          "name": "muse-spark-1.3-contributor-free",
+          "tokens": 1193961543,
+          "share_pct": 8.0
+        },
+        {
+          "name": "gpt-5.6-terra",
+          "tokens": 682706183,
+          "share_pct": 4.6
+        },
+        {
+          "name": "space-bunny-free",
+          "tokens": 349332842,
+          "share_pct": 2.3
+        },
+        {
+          "name": "gpt-5.5",
+          "tokens": 153116658,
+          "share_pct": 1.0
+        }
+      ],
+      "cost_usd": 8.36
+    },
+    {
+      "month": "2026-11",
+      "active": true,
+      "tokens": 15245870625,
+      "sessions": 117,
+      "share_of_year_pct": 9.8,
+      "active_days": 27,
+      "by_tool": {
+        "codex": {
+          "tokens": 13887180169,
+          "sessions": 101
+        },
+        "opencode": {
+          "tokens": 1358690456,
+          "sessions": 16
+        }
+      },
+      "projects": [
+        {
+          "name": "eve-github",
+          "tokens": 12898306244,
+          "share_pct": 84.6
+        },
+        {
+          "name": "Documents",
+          "tokens": 2268096142,
+          "share_pct": 14.9
+        },
+        {
+          "name": "kalnick",
+          "tokens": 68174133,
+          "share_pct": 0.4
+        },
+        {
+          "name": "cmd",
+          "tokens": 6839506,
+          "share_pct": 0.0
+        },
+        {
+          "name": "ashley",
+          "tokens": 4454600,
+          "share_pct": 0.0
+        }
+      ],
+      "models": [
+        {
+          "name": "gpt-5.6-sol",
+          "tokens": 13153970470,
+          "share_pct": 86.3
+        },
+        {
+          "name": "deepseek-v4.1-flash",
+          "tokens": 1358690456,
+          "share_pct": 8.9
+        },
+        {
+          "name": "gpt-5.6-terra",
+          "tokens": 733209699,
+          "share_pct": 4.8
+        },
+        {
+          "name": "gpt-5.4",
+          "tokens": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "cost_usd": 3.62
+    },
+    {
+      "month": "2026-12",
+      "active": true,
+      "tokens": 7408334817,
+      "sessions": 74,
+      "share_of_year_pct": 4.8,
+      "active_days": 14,
+      "by_tool": {
+        "codex": {
+          "tokens": 0,
+          "sessions": 17
+        },
+        "opencode": {
+          "tokens": 7408334817,
+          "sessions": 57
+        }
+      },
+      "projects": [
+        {
+          "name": "eve-github",
+          "tokens": 6540538828,
+          "share_pct": 88.3
+        },
+        {
+          "name": "project kalnick",
+          "tokens": 590462112,
+          "share_pct": 8.0
+        },
+        {
+          "name": "iota",
+          "tokens": 277333877,
+          "share_pct": 3.7
+        }
+      ],
+      "models": [
+        {
+          "name": "deepseek-v4.1-flash",
+          "tokens": 7408220855,
+          "share_pct": 100.0
+        },
+        {
+          "name": "glm-5.3",
+          "tokens": 22417,
+          "share_pct": 0.0
+        },
+        {
+          "name": "gpt-5.6-sol",
+          "tokens": 0,
+          "share_pct": 0.0
+        },
+        {
+          "name": "gpt-5-codex",
+          "tokens": 0,
+          "share_pct": 0.0
+        },
+        {
+          "name": "gpt-5.1-codex",
+          "tokens": 0,
+          "share_pct": 0.0
+        },
+        {
+          "name": "gpt-5.2-codex",
+          "tokens": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "cost_usd": 19.74
+    }
+  ],
+  "leaderboards": {
+    "top_projects": [
+      {
+        "name": "demoboy-main",
+        "tokens": 55893457436,
+        "share_pct": 36.1
+      },
+      {
+        "name": "Documents",
+        "tokens": 38857255954,
+        "share_pct": 25.1
+      },
+      {
+        "name": "eve-github",
+        "tokens": 26506682461,
+        "share_pct": 17.1
+      },
+      {
+        "name": "myvault-backend-main",
+        "tokens": 13172515830,
+        "share_pct": 8.5
+      },
+      {
+        "name": "ashley",
+        "tokens": 7971251732,
+        "share_pct": 5.1
+      },
+      {
+        "name": "demostation",
+        "tokens": 3233279954,
+        "share_pct": 2.1
+      },
+      {
+        "name": "aftr",
+        "tokens": 2838545245,
+        "share_pct": 1.8
+      },
+      {
+        "name": "clipboard",
+        "tokens": 1883186999,
+        "share_pct": 1.2
+      },
+      {
+        "name": "demo-boy",
+        "tokens": 961385129,
+        "share_pct": 0.6
+      },
+      {
+        "name": "project kalnick",
+        "tokens": 637457129,
+        "share_pct": 0.4
+      }
+    ],
+    "top_models": [
+      {
+        "name": "gpt-5.5",
+        "tokens": 64486260426,
+        "share_pct": 41.6
+      },
+      {
+        "name": "gpt-5.6-sol",
+        "tokens": 40642477268,
+        "share_pct": 26.2
+      },
+      {
+        "name": "gpt-5.4",
+        "tokens": 15854992404,
+        "share_pct": 10.2
+      },
+      {
+        "name": "deepseek-v4.1-flash",
+        "tokens": 13534029670,
+        "share_pct": 8.7
+      },
+      {
+        "name": "gpt-5.6-terra",
+        "tokens": 6894841829,
+        "share_pct": 4.5
+      },
+      {
+        "name": "gpt-5.3-codex",
+        "tokens": 4627865904,
+        "share_pct": 3.0
+      },
+      {
+        "name": "gpt-5.2",
+        "tokens": 2192561758,
+        "share_pct": 1.4
+      },
+      {
+        "name": "muse-spark-1.3-contributor-free",
+        "tokens": 2015902627,
+        "share_pct": 1.3
+      },
+      {
+        "name": "gpt-6-astra",
+        "tokens": 855085941,
+        "share_pct": 0.6
+      },
+      {
+        "name": "gpt-5.1-codex-mini",
+        "tokens": 795770282,
+        "share_pct": 0.5
+      },
+      {
+        "name": "claude-sonnet-4-6",
+        "tokens": 571149984,
+        "share_pct": 0.4
+      },
+      {
+        "name": "gpt-5.6-luna",
+        "tokens": 480718186,
+        "share_pct": 0.3
+      }
+    ],
+    "peak_month": {
+      "month": "2026-05",
+      "tokens": 42881589694,
+      "share_of_year_pct": 27.7
+    },
+    "second_month": {
+      "month": "2026-07",
+      "tokens": 20183290835,
+      "share_of_year_pct": 13.0
+    },
+    "busiest_day": {
+      "date": "2026-05-21",
+      "tokens": 8913514249
+    },
+    "active_days": 276,
+    "longest_streak": {
+      "days": 105,
+      "start": "2026-04-22",
+      "end": "2026-08-04"
+    },
+    "biggest_session": {
+      "tool": "codex",
+      "project": "myvault-backend-main",
+      "tokens": 2062013898,
+      "model": "gpt-5.2",
+      "month": "2026-03"
+    },
+    "month_wins_by_tool": {
+      "claude_code": 0,
+      "codex": 10,
+      "opencode": 1
+    },
+    "model_count": 26,
+    "project_count": 49
+  },
+  "days": {
+    "2026-02-06": 60460302,
+    "2026-02-07": 71073151,
+    "2026-02-08": 40307511,
+    "2026-02-09": 6393640,
+    "2026-02-10": 14632937,
+    "2026-02-13": 258400,
+    "2026-02-14": 46842855,
+    "2026-02-15": 23132179,
+    "2026-02-16": 20165954,
+    "2026-02-20": 27118752,
+    "2026-02-21": 35263061,
+    "2026-02-22": 6964699,
+    "2026-02-23": 258400,
+    "2026-02-24": 28003013,
+    "2026-02-25": 5637132,
+    "2026-02-26": 77020123,
+    "2026-02-27": 108607865,
+    "2026-02-28": 258400,
+    "2026-03-01": 10714011,
+    "2026-03-02": 150996563,
+    "2026-03-03": 564080122,
+    "2026-03-04": 8606972,
+    "2026-03-05": 7142763,
+    "2026-03-07": 18544609,
+    "2026-03-09": 864187872,
+    "2026-03-10": 76312358,
+    "2026-03-14": 165783,
+    "2026-03-16": 357830,
+    "2026-03-21": 3663856468,
+    "2026-03-22": 34580218,
+    "2026-03-23": 139468036,
+    "2026-03-24": 2233944,
+    "2026-03-25": 1020714,
+    "2026-03-26": 651030,
+    "2026-03-28": 15220699,
+    "2026-03-29": 25917064,
+    "2026-03-30": 58160063,
+    "2026-03-31": 10940094,
+    "2026-04-01": 7322156293,
+    "2026-04-02": 4261722,
+    "2026-04-05": 30670659,
+    "2026-04-06": 83133700,
+    "2026-04-07": 67010788,
+    "2026-04-08": 1233502907,
+    "2026-04-09": 100511910,
+    "2026-04-10": 110931629,
+    "2026-04-11": 16162510,
+    "2026-04-12": 18551731,
+    "2026-04-13": 60836340,
+    "2026-04-14": 29550465,
+    "2026-04-15": 6420832,
+    "2026-04-17": 39325598,
+    "2026-04-20": 148697610,
+    "2026-04-22": 133826248,
+    "2026-04-23": 524642112,
+    "2026-04-24": 14336662,
+    "2026-04-25": 29429803,
+    "2026-04-26": 370466790,
+    "2026-04-27": 368005401,
+    "2026-04-28": 934601900,
+    "2026-04-29": 818159054,
+    "2026-04-30": 363611310,
+    "2026-05-01": 1072990947,
+    "2026-05-02": 298402521,
+    "2026-05-03": 202054545,
+    "2026-05-04": 598944879,
+    "2026-05-05": 222242475,
+    "2026-05-06": 320385362,
+    "2026-05-07": 229406042,
+    "2026-05-08": 377178004,
+    "2026-05-09": 1924232152,
+    "2026-05-10": 1564452472,
+    "2026-05-11": 246605283,
+    "2026-05-12": 2418271781,
+    "2026-05-13": 307357511,
+    "2026-05-14": 572914851,
+    "2026-05-15": 45331277,
+    "2026-05-16": 422702230,
+    "2026-05-17": 6216698888,
+    "2026-05-18": 123929885,
+    "2026-05-19": 2465356253,
+    "2026-05-20": 1716460076,
+    "2026-05-21": 8913514249,
+    "2026-05-22": 3075343478,
+    "2026-05-23": 1585932667,
+    "2026-05-24": 299697346,
+    "2026-05-25": 1964435687,
+    "2026-05-26": 1463924294,
+    "2026-05-27": 297566736,
+    "2026-05-28": 702423046,
+    "2026-05-29": 781871312,
+    "2026-05-30": 668712113,
+    "2026-05-31": 1782251332,
+    "2026-06-01": 2171864582,
+    "2026-06-02": 212744404,
+    "2026-06-03": 661111746,
+    "2026-06-04": 219774339,
+    "2026-06-05": 1456168,
+    "2026-06-06": 4231985,
+    "2026-06-07": 2328898,
+    "2026-06-08": 1471077397,
+    "2026-06-09": 741852,
+    "2026-06-10": 956613239,
+    "2026-06-11": 254463323,
+    "2026-06-12": 48418916,
+    "2026-06-13": 505213490,
+    "2026-06-14": 1414768991,
+    "2026-06-15": 9455099,
+    "2026-06-16": 2678281,
+    "2026-06-17": 5407310,
+    "2026-06-18": 358162033,
+    "2026-06-19": 26448768,
+    "2026-06-20": 894715197,
+    "2026-06-21": 147727071,
+    "2026-06-22": 247675756,
+    "2026-06-23": 117104742,
+    "2026-06-24": 277820963,
+    "2026-06-25": 60991242,
+    "2026-06-26": 307236819,
+    "2026-06-27": 393695072,
+    "2026-06-28": 365316715,
+    "2026-06-29": 143344415,
+    "2026-06-30": 39997660,
+    "2026-07-01": 80425602,
+    "2026-07-02": 248183466,
+    "2026-07-03": 521768019,
+    "2026-07-04": 354340151,
+    "2026-07-05": 41412919,
+    "2026-07-06": 1527958,
+    "2026-07-07": 508380506,
+    "2026-07-08": 237186507,
+    "2026-07-09": 100739341,
+    "2026-07-10": 49652448,
+    "2026-07-11": 1398673537,
+    "2026-07-12": 444339222,
+    "2026-07-13": 754302267,
+    "2026-07-14": 606725181,
+    "2026-07-15": 3496825,
+    "2026-07-16": 205635128,
+    "2026-07-17": 1135726144,
+    "2026-07-18": 1511858,
+    "2026-07-19": 6475545,
+    "2026-07-20": 58265928,
+    "2026-07-21": 957276,
+    "2026-07-22": 1183549490,
+    "2026-07-23": 54785938,
+    "2026-07-24": 1057154416,
+    "2026-07-25": 1790158298,
+    "2026-07-26": 3939698454,
+    "2026-07-27": 489903581,
+    "2026-07-28": 2771542180,
+    "2026-07-29": 1434326756,
+    "2026-07-30": 75689212,
+    "2026-07-31": 626756682,
+    "2026-08-01": 984915526,
+    "2026-08-02": 645710707,
+    "2026-08-03": 583002189,
+    "2026-08-04": 698853,
+    "2026-08-06": 0,
+    "2026-08-08": 948022056,
+    "2026-08-09": 43632451,
+    "2026-08-10": 271146,
+    "2026-08-11": 1187211047,
+    "2026-08-12": 1164999292,
+    "2026-08-13": 4176319926,
+    "2026-08-14": 2071286144,
+    "2026-08-15": 252440183,
+    "2026-08-16": 235721087,
+    "2026-08-17": 309481722,
+    "2026-08-20": 57382,
+    "2026-08-22": 9551885,
+    "2026-08-23": 155209179,
+    "2026-08-24": 291709791,
+    "2026-08-25": 3048606,
+    "2026-08-26": 11255671,
+    "2026-08-27": 25123471,
+    "2026-08-28": 80858964,
+    "2026-08-29": 103784671,
+    "2026-08-30": 97425771,
+    "2026-09-01": 253230798,
+    "2026-09-04": 55817073,
+    "2026-09-05": 13460609,
+    "2026-09-06": 9895156,
+    "2026-09-07": 8721284,
+    "2026-09-08": 145024,
+    "2026-09-09": 93014203,
+    "2026-09-10": 4754505,
+    "2026-09-11": 96492640,
+    "2026-09-12": 53951335,
+    "2026-09-13": 1766990510,
+    "2026-09-14": 42065489,
+    "2026-09-15": 26821285,
+    "2026-09-18": 0,
+    "2026-09-19": 1280168991,
+    "2026-09-20": 85165315,
+    "2026-09-21": 181585764,
+    "2026-09-22": 702165827,
+    "2026-09-23": 2329621515,
+    "2026-09-24": 127464701,
+    "2026-09-25": 1332123846,
+    "2026-09-26": 18928347,
+    "2026-09-27": 266415490,
+    "2026-09-28": 525799518,
+    "2026-09-29": 1187886268,
+    "2026-10-01": 185452954,
+    "2026-10-02": 1146666720,
+    "2026-10-03": 833628329,
+    "2026-10-04": 1081084393,
+    "2026-10-05": 111932650,
+    "2026-10-06": 202858632,
+    "2026-10-07": 1037080075,
+    "2026-10-08": 239623718,
+    "2026-10-09": 452941660,
+    "2026-10-10": 315984652,
+    "2026-10-11": 585583863,
+    "2026-10-12": 129646001,
+    "2026-10-13": 726476285,
+    "2026-10-14": 405224746,
+    "2026-10-15": 361770597,
+    "2026-10-16": 318420429,
+    "2026-10-17": 198400381,
+    "2026-10-18": 946260350,
+    "2026-10-19": 550111018,
+    "2026-10-20": 608671639,
+    "2026-10-21": 353684069,
+    "2026-10-22": 602932335,
+    "2026-10-23": 486779977,
+    "2026-10-24": 294222040,
+    "2026-10-25": 685140190,
+    "2026-10-26": 738326439,
+    "2026-10-27": 288703582,
+    "2026-10-28": 409777792,
+    "2026-10-29": 526781394,
+    "2026-10-30": 78389923,
+    "2026-10-31": 11063225,
+    "2026-11-01": 137952305,
+    "2026-11-02": 819691497,
+    "2026-11-03": 1034556440,
+    "2026-11-04": 7479350,
+    "2026-11-05": 462819791,
+    "2026-11-06": 28386645,
+    "2026-11-07": 331513623,
+    "2026-11-08": 514782526,
+    "2026-11-09": 873755585,
+    "2026-11-10": 103081567,
+    "2026-11-11": 357879639,
+    "2026-11-12": 792687696,
+    "2026-11-13": 897705131,
+    "2026-11-14": 761161664,
+    "2026-11-15": 951915346,
+    "2026-11-17": 440757989,
+    "2026-11-18": 890428409,
+    "2026-11-19": 225081740,
+    "2026-11-20": 1198521030,
+    "2026-11-23": 946918315,
+    "2026-11-24": 118213914,
+    "2026-11-25": 1328352675,
+    "2026-11-26": 8048115,
+    "2026-11-27": 497507677,
+    "2026-11-28": 1138979267,
+    "2026-11-29": 162613434,
+    "2026-11-30": 215079255,
+    "2026-12-01": 1034158480,
+    "2026-12-02": 83581,
+    "2026-12-03": 298878047,
+    "2026-12-04": 9550063,
+    "2026-12-05": 253547336,
+    "2026-12-06": 24976149,
+    "2026-12-07": 1366247925,
+    "2026-12-08": 170054152,
+    "2026-12-09": 1336329079,
+    "2026-12-10": 207480485,
+    "2026-12-12": 796776042,
+    "2026-12-13": 35305358,
+    "2026-12-14": 1609151067,
+    "2026-12-16": 265797053
+  },
+  "days_by_tool": {
+    "2026-03-22": {
+      "claude_code": 34580218
+    },
+    "2026-03-23": {
+      "claude_code": 73415,
+      "codex": 139394621
+    },
+    "2026-03-24": {
+      "claude_code": 2233944
+    },
+    "2026-03-25": {
+      "claude_code": 1020714
+    },
+    "2026-03-28": {
+      "claude_code": 10011883,
+      "codex": 5208816
+    },
+    "2026-03-29": {
+      "claude_code": 25917064
+    },
+    "2026-03-30": {
+      "claude_code": 39581095,
+      "codex": 18578968
+    },
+    "2026-03-31": {
+      "claude_code": 10940094
+    },
+    "2026-04-01": {
+      "claude_code": 5325264,
+      "codex": 7316831029
+    },
+    "2026-04-02": {
+      "claude_code": 2460796,
+      "codex": 1800926
+    },
+    "2026-04-05": {
+      "claude_code": 30670659
+    },
+    "2026-04-06": {
+      "claude_code": 83133700
+    },
+    "2026-03-09": {
+      "claude_code": 56884016,
+      "codex": 807303856
+    },
+    "2026-03-10": {
+      "claude_code": 6748112,
+      "codex": 69564246
+    },
+    "2026-03-14": {
+      "claude_code": 165783
+    },
+    "2026-04-30": {
+      "claude_code": 44478602,
+      "codex": 319132708
+    },
+    "2026-05-01": {
+      "claude_code": 26847709,
+      "codex": 1046143238
+    },
+    "2026-02-24": {
+      "claude_code": 3226497,
+      "codex": 24776516
+    },
+    "2026-03-01": {
+      "claude_code": 5627225,
+      "codex": 5086786
+    },
+    "2026-03-02": {
+      "claude_code": 2453590,
+      "codex": 148542973
+    },
+    "2026-03-03": {
+      "claude_code": 2563383,
+      "codex": 561516739
+    },
+    "2026-04-24": {
+      "claude_code": 14336662
+    },
+    "2026-04-25": {
+      "claude_code": 29429803
+    },
+    "2026-04-26": {
+      "claude_code": 12991179,
+      "codex": 357475611
+    },
+    "2026-04-23": {
+      "claude_code": 24291472,
+      "codex": 500350640
+    },
+    "2026-04-07": {
+      "claude_code": 33376795,
+      "codex": 33633993
+    },
+    "2026-04-09": {
+      "claude_code": 2258895,
+      "codex": 98253015
+    },
+    "2026-04-12": {
+      "claude_code": 18551731
+    },
+    "2026-04-13": {
+      "claude_code": 38370326,
+      "codex": 22466014
+    },
+    "2026-04-14": {
+      "claude_code": 29550465
+    },
+    "2026-04-15": {
+      "claude_code": 6420832
+    },
+    "2026-02-06": {
+      "codex": 60460302
+    },
+    "2026-02-07": {
+      "codex": 71073151
+    },
+    "2026-02-26": {
+      "codex": 77020123
+    },
+    "2026-02-27": {
+      "codex": 108607865
+    },
+    "2026-02-08": {
+      "codex": 40307511
+    },
+    "2026-02-09": {
+      "codex": 6393640
+    },
+    "2026-02-10": {
+      "codex": 14632937
+    },
+    "2026-02-13": {
+      "codex": 258400
+    },
+    "2026-02-14": {
+      "codex": 46842855
+    },
+    "2026-02-15": {
+      "codex": 23132179
+    },
+    "2026-02-16": {
+      "codex": 20165954
+    },
+    "2026-02-20": {
+      "codex": 27118752
+    },
+    "2026-02-21": {
+      "codex": 35263061
+    },
+    "2026-02-22": {
+      "codex": 6964699
+    },
+    "2026-02-23": {
+      "codex": 258400
+    },
+    "2026-02-25": {
+      "codex": 5637132
+    },
+    "2026-02-28": {
+      "codex": 258400
+    },
+    "2026-03-04": {
+      "codex": 8606972
+    },
+    "2026-03-05": {
+      "codex": 7142763
+    },
+    "2026-03-07": {
+      "codex": 18544609
+    },
+    "2026-03-16": {
+      "codex": 357830
+    },
+    "2026-03-21": {
+      "codex": 3663856468
+    },
+    "2026-03-26": {
+      "codex": 651030
+    },
+    "2026-04-08": {
+      "codex": 1233502907
+    },
+    "2026-04-10": {
+      "codex": 110931629
+    },
+    "2026-04-11": {
+      "codex": 16162510
+    },
+    "2026-04-17": {
+      "codex": 39325598
+    },
+    "2026-04-20": {
+      "codex": 148697610
+    },
+    "2026-04-22": {
+      "codex": 133826248
+    },
+    "2026-04-27": {
+      "codex": 368005401
+    },
+    "2026-04-28": {
+      "codex": 934601900
+    },
+    "2026-04-29": {
+      "codex": 818159054
+    },
+    "2026-05-02": {
+      "codex": 298402521
+    },
+    "2026-05-03": {
+      "codex": 202054545
+    },
+    "2026-05-04": {
+      "codex": 598944879
+    },
+    "2026-05-05": {
+      "codex": 222242475
+    },
+    "2026-05-06": {
+      "codex": 320385362
+    },
+    "2026-05-07": {
+      "codex": 229406042
+    },
+    "2026-05-08": {
+      "codex": 377178004
+    },
+    "2026-05-09": {
+      "codex": 1924232152
+    },
+    "2026-05-10": {
+      "codex": 1564452472
+    },
+    "2026-05-11": {
+      "codex": 246605283
+    },
+    "2026-05-12": {
+      "codex": 2418271781
+    },
+    "2026-05-13": {
+      "codex": 307357511
+    },
+    "2026-05-14": {
+      "codex": 572914851
+    },
+    "2026-05-15": {
+      "codex": 45331277
+    },
+    "2026-05-16": {
+      "codex": 422702230
+    },
+    "2026-05-17": {
+      "codex": 6216698888
+    },
+    "2026-05-18": {
+      "codex": 123929885
+    },
+    "2026-05-19": {
+      "codex": 2465356253
+    },
+    "2026-05-20": {
+      "codex": 1716460076
+    },
+    "2026-05-21": {
+      "codex": 8913514249
+    },
+    "2026-05-22": {
+      "codex": 3075343478
+    },
+    "2026-05-23": {
+      "codex": 1585932667
+    },
+    "2026-05-24": {
+      "codex": 299697346
+    },
+    "2026-05-25": {
+      "codex": 1964435687
+    },
+    "2026-05-26": {
+      "codex": 1463924294
+    },
+    "2026-05-27": {
+      "codex": 297566736
+    },
+    "2026-05-28": {
+      "codex": 702423046
+    },
+    "2026-05-29": {
+      "codex": 781871312
+    },
+    "2026-05-30": {
+      "codex": 668712113
+    },
+    "2026-05-31": {
+      "codex": 1782251332
+    },
+    "2026-06-01": {
+      "codex": 2171864582
+    },
+    "2026-06-02": {
+      "codex": 212744404
+    },
+    "2026-06-03": {
+      "codex": 661111746
+    },
+    "2026-06-04": {
+      "codex": 219774339
+    },
+    "2026-06-05": {
+      "codex": 1456168
+    },
+    "2026-06-06": {
+      "codex": 4231985
+    },
+    "2026-06-07": {
+      "codex": 2328898
+    },
+    "2026-06-08": {
+      "codex": 1471077397
+    },
+    "2026-06-09": {
+      "codex": 741852
+    },
+    "2026-06-10": {
+      "codex": 956613239
+    },
+    "2026-06-11": {
+      "codex": 254463323
+    },
+    "2026-06-12": {
+      "codex": 48418916
+    },
+    "2026-06-16": {
+      "codex": 2678281
+    },
+    "2026-06-14": {
+      "codex": 1414768991
+    },
+    "2026-06-13": {
+      "codex": 505213490
+    },
+    "2026-06-17": {
+      "codex": 5407310
+    },
+    "2026-06-15": {
+      "codex": 9455099
+    },
+    "2026-06-18": {
+      "codex": 358162033
+    },
+    "2026-06-19": {
+      "codex": 26448768
+    },
+    "2026-06-20": {
+      "codex": 894715197
+    },
+    "2026-06-21": {
+      "codex": 147727071
+    },
+    "2026-06-22": {
+      "codex": 247675756
+    },
+    "2026-06-23": {
+      "codex": 117104742
+    },
+    "2026-06-24": {
+      "codex": 277820963
+    },
+    "2026-06-25": {
+      "codex": 60991242
+    },
+    "2026-06-26": {
+      "codex": 307236819
+    },
+    "2026-06-27": {
+      "codex": 393695072
+    },
+    "2026-06-28": {
+      "codex": 365316715
+    },
+    "2026-06-29": {
+      "codex": 143344415
+    },
+    "2026-06-30": {
+      "codex": 39997660
+    },
+    "2026-07-01": {
+      "codex": 80425602
+    },
+    "2026-07-02": {
+      "codex": 248183466
+    },
+    "2026-07-03": {
+      "codex": 521768019
+    },
+    "2026-07-04": {
+      "codex": 354340151
+    },
+    "2026-07-05": {
+      "codex": 41412919
+    },
+    "2026-07-06": {
+      "codex": 1527958
+    },
+    "2026-07-07": {
+      "codex": 508380506
+    },
+    "2026-07-08": {
+      "codex": 237186507
+    },
+    "2026-07-09": {
+      "codex": 100739341
+    },
+    "2026-07-10": {
+      "codex": 49652448
+    },
+    "2026-07-11": {
+      "codex": 1398673537
+    },
+    "2026-07-12": {
+      "codex": 444339222
+    },
+    "2026-07-13": {
+      "codex": 754302267
+    },
+    "2026-07-14": {
+      "codex": 606725181
+    },
+    "2026-07-15": {
+      "codex": 3496825
+    },
+    "2026-07-16": {
+      "codex": 205635128
+    },
+    "2026-07-17": {
+      "codex": 1135726144
+    },
+    "2026-07-18": {
+      "codex": 1511858
+    },
+    "2026-07-19": {
+      "codex": 6475545
+    },
+    "2026-07-20": {
+      "codex": 58265928
+    },
+    "2026-07-21": {
+      "codex": 957276
+    },
+    "2026-07-22": {
+      "codex": 1183549490
+    },
+    "2026-07-23": {
+      "codex": 54785938
+    },
+    "2026-07-24": {
+      "codex": 1057154416
+    },
+    "2026-07-25": {
+      "codex": 1790158298
+    },
+    "2026-07-26": {
+      "codex": 3939698454
+    },
+    "2026-07-27": {
+      "codex": 489903581
+    },
+    "2026-07-28": {
+      "codex": 2771542180
+    },
+    "2026-07-29": {
+      "codex": 1434326756
+    },
+    "2026-07-30": {
+      "codex": 75689212
+    },
+    "2026-07-31": {
+      "codex": 626756682
+    },
+    "2026-08-01": {
+      "codex": 984915526
+    },
+    "2026-08-02": {
+      "codex": 645710707
+    },
+    "2026-08-03": {
+      "codex": 583002189
+    },
+    "2026-08-04": {
+      "codex": 698853
+    },
+    "2026-08-06": {
+      "codex": 0
+    },
+    "2026-08-08": {
+      "codex": 948022056
+    },
+    "2026-08-09": {
+      "codex": 43632451
+    },
+    "2026-08-10": {
+      "codex": 271146
+    },
+    "2026-08-11": {
+      "codex": 1187211047
+    },
+    "2026-08-12": {
+      "codex": 1164999292
+    },
+    "2026-08-13": {
+      "codex": 4176319926
+    },
+    "2026-08-14": {
+      "codex": 2071286144
+    },
+    "2026-08-15": {
+      "codex": 252440183
+    },
+    "2026-08-16": {
+      "codex": 235721087
+    },
+    "2026-08-17": {
+      "codex": 309481722
+    },
+    "2026-08-20": {
+      "codex": 57382
+    },
+    "2026-08-22": {
+      "codex": 9551885
+    },
+    "2026-08-23": {
+      "codex": 155209179
+    },
+    "2026-08-24": {
+      "codex": 291709791
+    },
+    "2026-08-25": {
+      "codex": 3048606
+    },
+    "2026-08-26": {
+      "codex": 11255671
+    },
+    "2026-08-27": {
+      "codex": 25123471
+    },
+    "2026-08-28": {
+      "codex": 80858964
+    },
+    "2026-08-29": {
+      "codex": 103784671
+    },
+    "2026-08-30": {
+      "codex": 97425771
+    },
+    "2026-09-01": {
+      "codex": 253230798
+    },
+    "2026-09-04": {
+      "codex": 55817073
+    },
+    "2026-09-05": {
+      "codex": 13460609
+    },
+    "2026-09-06": {
+      "codex": 9895156
+    },
+    "2026-09-07": {
+      "codex": 8721284
+    },
+    "2026-09-08": {
+      "codex": 145024
+    },
+    "2026-09-09": {
+      "codex": 93014203
+    },
+    "2026-09-13": {
+      "codex": 1766990510
+    },
+    "2026-09-10": {
+      "codex": 4754505
+    },
+    "2026-09-11": {
+      "codex": 96492640
+    },
+    "2026-09-12": {
+      "codex": 53951335
+    },
+    "2026-09-14": {
+      "codex": 42065489
+    },
+    "2026-09-19": {
+      "codex": 467186051,
+      "opencode": 812982940
+    },
+    "2026-09-15": {
+      "codex": 26821285
+    },
+    "2026-09-18": {
+      "codex": 0
+    },
+    "2026-09-23": {
+      "codex": 864111782,
+      "opencode": 1465509733
+    },
+    "2026-09-24": {
+      "codex": 110693038,
+      "opencode": 16771663
+    },
+    "2026-09-25": {
+      "codex": 1332123846
+    },
+    "2026-09-26": {
+      "codex": 11538524,
+      "opencode": 7389823
+    },
+    "2026-09-27": {
+      "codex": 257394347,
+      "opencode": 9021143
+    },
+    "2026-09-28": {
+      "codex": 525799518
+    },
+    "2026-09-29": {
+      "codex": 213649876,
+      "opencode": 974236392
+    },
+    "2026-10-02": {
+      "codex": 838698587,
+      "opencode": 307968133
+    },
+    "2026-10-01": {
+      "codex": 11635961,
+      "opencode": 173816993
+    },
+    "2026-10-03": {
+      "codex": 177493205,
+      "opencode": 656135124
+    },
+    "2026-10-06": {
+      "codex": 50610503,
+      "opencode": 152248129
+    },
+    "2026-10-07": {
+      "codex": 1037080075
+    },
+    "2026-10-08": {
+      "codex": 239623718
+    },
+    "2026-10-09": {
+      "codex": 452941660
+    },
+    "2026-10-10": {
+      "codex": 244764801,
+      "opencode": 71219851
+    },
+    "2026-10-11": {
+      "codex": 578291469,
+      "opencode": 7292394
+    },
+    "2026-10-12": {
+      "codex": 129646001
+    },
+    "2026-10-13": {
+      "codex": 707916650,
+      "opencode": 18559635
+    },
+    "2026-10-14": {
+      "codex": 279692792,
+      "opencode": 125531954
+    },
+    "2026-10-15": {
+      "codex": 360649727,
+      "opencode": 1120870
+    },
+    "2026-10-16": {
+      "codex": 317748441,
+      "opencode": 671988
+    },
+    "2026-10-17": {
+      "codex": 137908205,
+      "opencode": 60492176
+    },
+    "2026-10-18": {
+      "codex": 802649699,
+      "opencode": 143610651
+    },
+    "2026-10-19": {
+      "codex": 550069832,
+      "opencode": 41186
+    },
+    "2026-10-20": {
+      "codex": 568034027,
+      "opencode": 40637612
+    },
+    "2026-10-21": {
+      "codex": 346758343,
+      "opencode": 6925726
+    },
+    "2026-10-23": {
+      "codex": 486779977
+    },
+    "2026-10-22": {
+      "codex": 583040517,
+      "opencode": 19891818
+    },
+    "2026-10-24": {
+      "codex": 294222040
+    },
+    "2026-10-25": {
+      "codex": 685140190
+    },
+    "2026-10-26": {
+      "codex": 738326439
+    },
+    "2026-10-27": {
+      "codex": 157741744,
+      "opencode": 130961838
+    },
+    "2026-10-29": {
+      "codex": 516391129,
+      "opencode": 10390265
+    },
+    "2026-10-28": {
+      "codex": 402526123,
+      "opencode": 7251669
+    },
+    "2026-11-03": {
+      "codex": 1034556440
+    },
+    "2026-10-30": {
+      "codex": 78302955,
+      "opencode": 86968
+    },
+    "2026-10-31": {
+      "codex": 538592,
+      "opencode": 10524633
+    },
+    "2026-11-01": {
+      "codex": 137952305
+    },
+    "2026-11-02": {
+      "codex": 819691497
+    },
+    "2026-11-04": {
+      "codex": 7479350
+    },
+    "2026-11-05": {
+      "codex": 462819791
+    },
+    "2026-11-06": {
+      "codex": 28386645
+    },
+    "2026-11-07": {
+      "codex": 331513623
+    },
+    "2026-11-08": {
+      "codex": 514782526
+    },
+    "2026-11-09": {
+      "codex": 873755585
+    },
+    "2026-11-10": {
+      "codex": 103081567
+    },
+    "2026-11-11": {
+      "codex": 357879639
+    },
+    "2026-11-12": {
+      "codex": 792687696
+    },
+    "2026-11-13": {
+      "codex": 897705131
+    },
+    "2026-11-14": {
+      "codex": 761161664
+    },
+    "2026-11-15": {
+      "codex": 951915346
+    },
+    "2026-11-17": {
+      "codex": 440757989
+    },
+    "2026-11-18": {
+      "codex": 890428409
+    },
+    "2026-11-19": {
+      "codex": 225081740
+    },
+    "2026-11-20": {
+      "codex": 1186401193,
+      "opencode": 12119837
+    },
+    "2026-11-23": {
+      "codex": 930980228,
+      "opencode": 15938087
+    },
+    "2026-11-25": {
+      "codex": 1326565958,
+      "opencode": 1786717
+    },
+    "2026-11-26": {
+      "codex": 8048115
+    },
+    "2026-11-27": {
+      "codex": 497507677
+    },
+    "2026-11-28": {
+      "codex": 306040055,
+      "opencode": 832939212
+    },
+    "2026-12-09": {
+      "codex": 0,
+      "opencode": 1336329079
+    },
+    "2026-09-20": {
+      "opencode": 85165315
+    },
+    "2026-09-21": {
+      "opencode": 181585764
+    },
+    "2026-09-22": {
+      "opencode": 702165827
+    },
+    "2026-10-04": {
+      "opencode": 1081084393
+    },
+    "2026-10-05": {
+      "opencode": 111932650
+    },
+    "2026-11-24": {
+      "opencode": 118213914
+    },
+    "2026-11-29": {
+      "opencode": 162613434
+    },
+    "2026-11-30": {
+      "opencode": 215079255
+    },
+    "2026-12-01": {
+      "opencode": 1034158480
+    },
+    "2026-12-02": {
+      "opencode": 83581
+    },
+    "2026-12-03": {
+      "opencode": 298878047
+    },
+    "2026-12-04": {
+      "opencode": 9550063
+    },
+    "2026-12-05": {
+      "opencode": 253547336
+    },
+    "2026-12-06": {
+      "opencode": 24976149
+    },
+    "2026-12-07": {
+      "opencode": 1366247925
+    },
+    "2026-12-08": {
+      "opencode": 170054152
+    },
+    "2026-12-10": {
+      "opencode": 207480485
+    },
+    "2026-12-12": {
+      "opencode": 796776042
+    },
+    "2026-12-13": {
+      "opencode": 35305358
+    },
+    "2026-12-14": {
+      "opencode": 1609151067
+    },
+    "2026-12-16": {
+      "opencode": 265797053
+    }
+  },
+  "days_meta": {
+    "year": 2026,
+    "days_recorded": 276,
+    "total_tokens": 154854075276,
+    "first_day": "2026-02-06",
+    "last_day": "2026-12-16",
+    "by_tool": {
+      "claude_code": 604521923,
+      "codex": 138089302824,
+      "opencode": 16160250529
+    },
+    "attribution": {
+      "claude_code": true,
+      "codex": true,
+      "opencode": true
+    }
+  },
+  "first_activity": {
+    "date": "2026-02-06",
+    "ts": "2026-02-06T08:51:48+00:00",
+    "tool": "codex",
+    "label": "Codex",
+    "command": "codex"
+  },
+  "last_activity": {
+    "date": "2026-12-16",
+    "tool": "opencode",
+    "label": "OpenCode"
+  },
+  "session_span": {
+    "hours_union": 7174.1,
+    "days_union": 298.9,
+    "by_tool_hours_union": {
+      "codex": 6739.8,
+      "opencode": 2130.5,
+      "claude_code": 1245.8
+    },
+    "sessions_counted": {
+      "codex": 2327,
+      "opencode": 278,
+      "claude_code": 12
+    },
+    "first_activity": "2026-02-06T08:51:48+00:00",
+    "last_activity": "2026-12-17T04:10:00.608000+00:00",
+    "covered_tools": [
+      "claude_code",
+      "codex",
+      "opencode"
+    ],
+    "definition": "Union of [first activity, last activity] per session, summed across ledgers that expose duration. Wall-clock time with a session open — not focused work time."
+  },
+  "subagents": {
+    "tool": "codex",
+    "label": "Codex",
+    "color": "#5fe3ff",
+    "threads": 1672,
+    "tokens": 68096721921,
+    "direct_threads": 776,
+    "direct_tokens": 69992580903,
+    "first_date": "2026-04-26",
+    "last_date": "2026-11-25",
+    "active_days": 152,
+    "daily": {
+      "2026-04-26": {
+        "count": 16,
+        "tokens": 235894874
+      },
+      "2026-04-27": {
+        "count": 10,
+        "tokens": 125245727
+      },
+      "2026-04-28": {
+        "count": 43,
+        "tokens": 528864173
+      },
+      "2026-04-29": {
+        "count": 25,
+        "tokens": 566461527
+      },
+      "2026-04-30": {
+        "count": 13,
+        "tokens": 57835982
+      },
+      "2026-05-01": {
+        "count": 21,
+        "tokens": 720927503
+      },
+      "2026-05-02": {
+        "count": 9,
+        "tokens": 298402521
+      },
+      "2026-05-03": {
+        "count": 26,
+        "tokens": 45102703
+      },
+      "2026-05-04": {
+        "count": 13,
+        "tokens": 598944879
+      },
+      "2026-05-05": {
+        "count": 1,
+        "tokens": 222242475
+      },
+      "2026-05-06": {
+        "count": 17,
+        "tokens": 99718126
+      },
+      "2026-05-07": {
+        "count": 36,
+        "tokens": 38727951
+      },
+      "2026-05-08": {
+        "count": 43,
+        "tokens": 377178004
+      },
+      "2026-05-09": {
+        "count": 45,
+        "tokens": 52306843
+      },
+      "2026-05-10": {
+        "count": 68,
+        "tokens": 1364808995
+      },
+      "2026-05-11": {
+        "count": 48,
+        "tokens": 80647167
+      },
+      "2026-05-12": {
+        "count": 100,
+        "tokens": 2394509670
+      },
+      "2026-05-13": {
+        "count": 87,
+        "tokens": 115373038
+      },
+      "2026-05-14": {
+        "count": 26,
+        "tokens": 265509256
+      },
+      "2026-05-15": {
+        "count": 30,
+        "tokens": 7073619
+      },
+      "2026-05-16": {
+        "count": 29,
+        "tokens": 422702230
+      },
+      "2026-05-17": {
+        "count": 45,
+        "tokens": 6216698888
+      },
+      "2026-05-18": {
+        "count": 33,
+        "tokens": 41479318
+      },
+      "2026-05-19": {
+        "count": 32,
+        "tokens": 2085845705
+      },
+      "2026-05-20": {
+        "count": 18,
+        "tokens": 1709323016
+      },
+      "2026-05-21": {
+        "count": 34,
+        "tokens": 8900263789
+      },
+      "2026-05-22": {
+        "count": 10,
+        "tokens": 3040242936
+      },
+      "2026-05-23": {
+        "count": 2,
+        "tokens": 1585932667
+      },
+      "2026-05-24": {
+        "count": 8,
+        "tokens": 230458309
+      },
+      "2026-05-25": {
+        "count": 13,
+        "tokens": 1964435687
+      },
+      "2026-05-26": {
+        "count": 11,
+        "tokens": 318425250
+      },
+      "2026-05-27": {
+        "count": 8,
+        "tokens": 252040237
+      },
+      "2026-05-28": {
+        "count": 8,
+        "tokens": 73309305
+      },
+      "2026-05-29": {
+        "count": 8,
+        "tokens": 781871312
+      },
+      "2026-05-30": {
+        "count": 7,
+        "tokens": 13562712
+      },
+      "2026-05-31": {
+        "count": 7,
+        "tokens": 1696996723
+      },
+      "2026-06-01": {
+        "count": 17,
+        "tokens": 2049321433
+      },
+      "2026-06-02": {
+        "count": 12,
+        "tokens": 11704263
+      },
+      "2026-06-03": {
+        "count": 10,
+        "tokens": 23177163
+      },
+      "2026-06-04": {
+        "count": 15,
+        "tokens": 86470281
+      },
+      "2026-06-06": {
+        "count": 15,
+        "tokens": 4231985
+      },
+      "2026-06-07": {
+        "count": 4,
+        "tokens": 2328898
+      },
+      "2026-06-08": {
+        "count": 4,
+        "tokens": 937790163
+      },
+      "2026-06-09": {
+        "count": 1,
+        "tokens": 491841
+      },
+      "2026-06-11": {
+        "count": 5,
+        "tokens": 178853278
+      },
+      "2026-06-12": {
+        "count": 9,
+        "tokens": 24209442
+      },
+      "2026-06-13": {
+        "count": 5,
+        "tokens": 486532705
+      },
+      "2026-06-14": {
+        "count": 4,
+        "tokens": 1256350142
+      },
+      "2026-06-15": {
+        "count": 10,
+        "tokens": 9455099
+      },
+      "2026-06-16": {
+        "count": 3,
+        "tokens": 2441145
+      },
+      "2026-06-17": {
+        "count": 7,
+        "tokens": 5157826
+      },
+      "2026-06-18": {
+        "count": 24,
+        "tokens": 13400656
+      },
+      "2026-06-19": {
+        "count": 5,
+        "tokens": 26448768
+      },
+      "2026-06-20": {
+        "count": 20,
+        "tokens": 418628764
+      },
+      "2026-06-21": {
+        "count": 6,
+        "tokens": 147727071
+      },
+      "2026-06-22": {
+        "count": 5,
+        "tokens": 212074199
+      },
+      "2026-06-23": {
+        "count": 7,
+        "tokens": 102298660
+      },
+      "2026-06-24": {
+        "count": 28,
+        "tokens": 209955396
+      },
+      "2026-06-25": {
+        "count": 5,
+        "tokens": 7323633
+      },
+      "2026-06-26": {
+        "count": 7,
+        "tokens": 284291558
+      },
+      "2026-06-27": {
+        "count": 7,
+        "tokens": 360489158
+      },
+      "2026-06-28": {
+        "count": 5,
+        "tokens": 17842104
+      },
+      "2026-06-29": {
+        "count": 10,
+        "tokens": 97937064
+      },
+      "2026-06-30": {
+        "count": 5,
+        "tokens": 5685663
+      },
+      "2026-07-01": {
+        "count": 10,
+        "tokens": 7168019
+      },
+      "2026-07-02": {
+        "count": 1,
+        "tokens": 430456
+      },
+      "2026-07-03": {
+        "count": 9,
+        "tokens": 7973991
+      },
+      "2026-07-04": {
+        "count": 6,
+        "tokens": 19603300
+      },
+      "2026-07-05": {
+        "count": 1,
+        "tokens": 0
+      },
+      "2026-07-06": {
+        "count": 7,
+        "tokens": 1269558
+      },
+      "2026-07-07": {
+        "count": 3,
+        "tokens": 4296348
+      },
+      "2026-07-08": {
+        "count": 6,
+        "tokens": 4468088
+      },
+      "2026-07-09": {
+        "count": 1,
+        "tokens": 3248518
+      },
+      "2026-07-10": {
+        "count": 6,
+        "tokens": 11275241
+      },
+      "2026-07-11": {
+        "count": 10,
+        "tokens": 522502798
+      },
+      "2026-07-12": {
+        "count": 10,
+        "tokens": 378504556
+      },
+      "2026-07-13": {
+        "count": 8,
+        "tokens": 64557041
+      },
+      "2026-07-14": {
+        "count": 3,
+        "tokens": 606725181
+      },
+      "2026-07-15": {
+        "count": 2,
+        "tokens": 992038
+      },
+      "2026-07-16": {
+        "count": 3,
+        "tokens": 205635128
+      },
+      "2026-07-17": {
+        "count": 7,
+        "tokens": 5660916
+      },
+      "2026-07-18": {
+        "count": 2,
+        "tokens": 758921
+      },
+      "2026-07-19": {
+        "count": 4,
+        "tokens": 3257296
+      },
+      "2026-07-20": {
+        "count": 1,
+        "tokens": 379659
+      },
+      "2026-07-21": {
+        "count": 2,
+        "tokens": 957276
+      },
+      "2026-07-22": {
+        "count": 7,
+        "tokens": 706182186
+      },
+      "2026-07-23": {
+        "count": 2,
+        "tokens": 15778415
+      },
+      "2026-07-24": {
+        "count": 9,
+        "tokens": 946711266
+      },
+      "2026-07-25": {
+        "count": 6,
+        "tokens": 1028715549
+      },
+      "2026-07-26": {
+        "count": 19,
+        "tokens": 3855825670
+      },
+      "2026-07-27": {
+        "count": 4,
+        "tokens": 481834000
+      },
+      "2026-07-28": {
+        "count": 8,
+        "tokens": 2765344493
+      },
+      "2026-07-29": {
+        "count": 7,
+        "tokens": 1249403204
+      },
+      "2026-07-30": {
+        "count": 7,
+        "tokens": 3138423
+      },
+      "2026-07-31": {
+        "count": 17,
+        "tokens": 246236251
+      },
+      "2026-08-01": {
+        "count": 12,
+        "tokens": 984915526
+      },
+      "2026-08-02": {
+        "count": 15,
+        "tokens": 23573058
+      },
+      "2026-08-03": {
+        "count": 5,
+        "tokens": 538122888
+      },
+      "2026-08-08": {
+        "count": 4,
+        "tokens": 6446653
+      },
+      "2026-08-09": {
+        "count": 2,
+        "tokens": 354380
+      },
+      "2026-08-10": {
+        "count": 1,
+        "tokens": 197192
+      },
+      "2026-08-11": {
+        "count": 15,
+        "tokens": 900909352
+      },
+      "2026-08-12": {
+        "count": 12,
+        "tokens": 1164999292
+      },
+      "2026-08-13": {
+        "count": 15,
+        "tokens": 4175758067
+      },
+      "2026-08-14": {
+        "count": 16,
+        "tokens": 1370270564
+      },
+      "2026-08-15": {
+        "count": 6,
+        "tokens": 252440183
+      },
+      "2026-08-16": {
+        "count": 1,
+        "tokens": 235721087
+      },
+      "2026-08-17": {
+        "count": 1,
+        "tokens": 307897991
+      },
+      "2026-08-24": {
+        "count": 3,
+        "tokens": 5122119
+      },
+      "2026-08-25": {
+        "count": 1,
+        "tokens": 2004538
+      },
+      "2026-08-26": {
+        "count": 2,
+        "tokens": 7307300
+      },
+      "2026-08-27": {
+        "count": 2,
+        "tokens": 1759012
+      },
+      "2026-08-29": {
+        "count": 3,
+        "tokens": 4553823
+      },
+      "2026-09-06": {
+        "count": 4,
+        "tokens": 3472145
+      },
+      "2026-09-07": {
+        "count": 3,
+        "tokens": 8721284
+      },
+      "2026-09-11": {
+        "count": 4,
+        "tokens": 8244548
+      },
+      "2026-09-12": {
+        "count": 1,
+        "tokens": 6022415
+      },
+      "2026-09-13": {
+        "count": 1,
+        "tokens": 0
+      },
+      "2026-09-14": {
+        "count": 6,
+        "tokens": 11904506
+      },
+      "2026-09-15": {
+        "count": 1,
+        "tokens": 130584
+      },
+      "2026-09-25": {
+        "count": 3,
+        "tokens": 500753
+      },
+      "2026-10-02": {
+        "count": 18,
+        "tokens": 29158759
+      },
+      "2026-10-03": {
+        "count": 4,
+        "tokens": 1796938
+      },
+      "2026-10-06": {
+        "count": 1,
+        "tokens": 252549
+      },
+      "2026-10-07": {
+        "count": 6,
+        "tokens": 40533101
+      },
+      "2026-10-08": {
+        "count": 11,
+        "tokens": 52192618
+      },
+      "2026-10-09": {
+        "count": 3,
+        "tokens": 57761399
+      },
+      "2026-10-11": {
+        "count": 4,
+        "tokens": 6280500
+      },
+      "2026-10-12": {
+        "count": 1,
+        "tokens": 1359747
+      },
+      "2026-10-13": {
+        "count": 2,
+        "tokens": 347311
+      },
+      "2026-10-14": {
+        "count": 1,
+        "tokens": 0
+      },
+      "2026-10-15": {
+        "count": 5,
+        "tokens": 14223065
+      },
+      "2026-10-16": {
+        "count": 6,
+        "tokens": 14878340
+      },
+      "2026-10-18": {
+        "count": 8,
+        "tokens": 15394677
+      },
+      "2026-10-19": {
+        "count": 3,
+        "tokens": 1982196
+      },
+      "2026-10-21": {
+        "count": 3,
+        "tokens": 8531552
+      },
+      "2026-10-22": {
+        "count": 1,
+        "tokens": 3290070
+      },
+      "2026-10-23": {
+        "count": 5,
+        "tokens": 39059026
+      },
+      "2026-10-24": {
+        "count": 2,
+        "tokens": 5582998
+      },
+      "2026-10-25": {
+        "count": 4,
+        "tokens": 10360893
+      },
+      "2026-10-26": {
+        "count": 11,
+        "tokens": 19917439
+      },
+      "2026-10-27": {
+        "count": 2,
+        "tokens": 5897632
+      },
+      "2026-10-29": {
+        "count": 4,
+        "tokens": 3347955
+      },
+      "2026-10-30": {
+        "count": 8,
+        "tokens": 32207698
+      },
+      "2026-10-31": {
+        "count": 2,
+        "tokens": 538592
+      },
+      "2026-11-05": {
+        "count": 1,
+        "tokens": 110512
+      },
+      "2026-11-14": {
+        "count": 2,
+        "tokens": 8356267
+      },
+      "2026-11-15": {
+        "count": 2,
+        "tokens": 601117
+      },
+      "2026-11-17": {
+        "count": 3,
+        "tokens": 2581345
+      },
+      "2026-11-18": {
+        "count": 2,
+        "tokens": 15045659
+      },
+      "2026-11-19": {
+        "count": 8,
+        "tokens": 17931732
+      },
+      "2026-11-25": {
+        "count": 7,
+        "tokens": 5035713
+      }
+    },
+    "peak_month": {
+      "month": "2026-05",
+      "count": 843,
+      "tokens": 36015060834
+    },
+    "peak_day": {
+      "date": "2026-05-12",
+      "count": 100,
+      "tokens": 2394509670
+    }
+  },
+  "coverage": {
+    "tools_with_usage": [
+      "claude_code",
+      "codex",
+      "opencode"
+    ],
+    "detected_no_usage": [
+      "cursor",
+      "copilot"
+    ],
+    "field_coverage": {
+      "claude_code": {
+        "tokens": true,
+        "sessions": true,
+        "timestamps": true,
+        "models": true,
+        "projects": true,
+        "daily": true,
+        "cache": true,
+        "cost": false,
+        "subagents": false,
+        "span": true
+      },
+      "codex": {
+        "tokens": true,
+        "sessions": true,
+        "timestamps": true,
+        "models": true,
+        "projects": true,
+        "daily": true,
+        "cache": false,
+        "cost": false,
+        "subagents": true,
+        "span": true
+      },
+      "opencode": {
+        "tokens": true,
+        "sessions": true,
+        "timestamps": true,
+        "models": true,
+        "projects": true,
+        "daily": true,
+        "cache": true,
+        "cost": true,
+        "subagents": false,
+        "span": true
+      }
+    },
+    "notes": [
+      "Claude Code: Per-message usage, deduped by message.id + requestId. Cache split reported; no dollar cost logged.",
+      "Codex: Thread lifetime tokens_used attributed to thread creation day. Reports a single total per thread — no input/output/cache split, no dollar cost. Flags subagent threads.",
+      "OpenCode: Session token counters attributed to session start day. Cache split and logged cost included.",
+      "Cursor: Cursor files found (2 agent transcript file(s), 3 scored commits), but Cursor does not write token counters to these local files. Export usage from Cursor and import it to include it.",
+      "GitHub Copilot: ~/.copilot exists (10 local files: config, logs, skills), but no local session token ledger. Use an imported usage export to include Copilot."
+    ]
+  },
+  "data_quality": {
+    "notes": [
+      "Claude Code: Per-message usage, deduped by message.id + requestId. Cache split reported; no dollar cost logged.",
+      "Codex: Thread lifetime tokens_used attributed to thread creation day. Reports a single total per thread — no input/output/cache split, no dollar cost. Flags subagent threads.",
+      "OpenCode: Session token counters attributed to session start day. Cache split and logged cost included.",
+      "Cursor: Cursor files found (2 agent transcript file(s), 3 scored commits), but Cursor does not write token counters to these local files. Export usage from Cursor and import it to include it.",
+      "GitHub Copilot: ~/.copilot exists (10 local files: config, logs, skills), but no local session token ledger. Use an imported usage export to include Copilot."
+    ]
+  },
+  "persona": {
+    "traits": [
+      {
+        "id": "delegator",
+        "name": "The Delegator.",
+        "short": "Delegator",
+        "score": 49.3,
+        "pct": "49.3%",
+        "color": "#9d8cff",
+        "sprite": "crown",
+        "copy": "You didn't just use AI this year. You <b>managed</b> it: 1,672 of 2,448 Codex threads were subagent missions — 49.3% of Codex output.",
+        "evidence": "1,672 subagent threads · 68.10B tokens"
+      },
+      {
+        "id": "marathoner",
+        "name": "The Marathoner.",
+        "short": "Marathoner",
+        "score": 87.9,
+        "pct": "87.9%",
+        "color": "#ff8a5c",
+        "sprite": "flame",
+        "copy": "You showed up <b>276 of the 314 days</b> since your first session. Almost every day, all year.",
+        "evidence": "276 of 314 days active"
+      },
+      {
+        "id": "finisher",
+        "name": "The Finisher.",
+        "short": "Finisher",
+        "score": 38.0,
+        "pct": "38%",
+        "color": "#d8ff3e",
+        "sprite": "star",
+        "copy": "You locked in a <b>105-day streak</b> (Apr 22 → Aug 4) — 38% of your 276 active days in one unbroken run.",
+        "evidence": "105-day streak · Apr 22 → Aug 4"
+      },
+      {
+        "id": "cache",
+        "name": "The Cache Whisperer.",
+        "short": "Cache Whisperer",
+        "score": 97.4,
+        "pct": "97.4%",
+        "color": "#5fe3ff",
+        "sprite": "spark",
+        "copy": "Claude Code <b>95.4% cache reads</b> (604.5M) and OpenCode <b>97.5% cache reads</b> (16.16B) — 97.4% of 16.76B combined. Codex reports one total: 138.09B unknown.",
+        "evidence": "97.4% cache reads across 16.76B typed tokens"
+      },
+      {
+        "id": "hopper",
+        "name": "The Model-Hopper.",
+        "short": "Model-Hopper",
+        "score": 70.0,
+        "pct": "70%",
+        "color": "#ff5fb2",
+        "sprite": "rocket",
+        "copy": "The monthly crown changed hands <b>7 times in 10 switches</b>. You ran <b>26 different models</b> — gpt-5.5 held the throne longest, May to Jul.",
+        "evidence": "7 leader changes in 10 switches · 26 models"
+      },
+      {
+        "id": "weekend",
+        "name": "The Weekend Warrior.",
+        "short": "Weekend Warrior",
+        "score": 31.1,
+        "pct": "31.1%",
+        "color": "#ffd24f",
+        "sprite": "sun",
+        "copy": "<b>31.1%</b> of your tokens were burned on Saturdays and Sundays — 48.16B across 83 weekend days.",
+        "evidence": "48.16B tokens across 83 weekend days"
+      },
+      {
+        "id": "night",
+        "name": "The Night Owl.",
+        "short": "Night Owl",
+        "score": 24.9,
+        "pct": "24.9%",
+        "color": "#9d8cff",
+        "sprite": "moon",
+        "copy": "<b>24.9%</b> of your tokens belong to sessions started between 9pm and 5am. The midnight hour alone: 6.26B tokens.",
+        "evidence": "38.63B tokens started 9pm–5am"
+      },
+      {
+        "id": "homebody",
+        "name": "The Homebody.",
+        "short": "Homebody",
+        "score": 78.3,
+        "pct": "78.3%",
+        "color": "#5fe3ff",
+        "sprite": "house",
+        "copy": "<b>78.3%</b> of your tokens stayed in three projects. demoboy-main alone took 36.1% — your year had one main character.",
+        "evidence": "top 3 projects = 78.3% of tokens"
+      }
+    ],
+    "top": "delegator",
+    "order": [
+      "delegator",
+      "marathoner",
+      "finisher",
+      "cache",
+      "hopper",
+      "weekend",
+      "night",
+      "homebody"
+    ]
+  }
+}

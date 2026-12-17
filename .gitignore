@@ -1,0 +1,18 @@
+# personal outputs / generated data
+data/wrapped.json
+data/days.json
+data/imports/
+arcade-wrapped.html
+# local-only notes & scratch
+AUDIT.md
+GENERALIZATION.md
+legacy/
+.agents/
+skills-lock.json
+# os / python / tooling
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.wrangler/
+node_modules/

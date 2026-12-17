@@ -1,0 +1,31 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>You didn't do it alone</span></p>
+      <div class="dc-mid">
+        <div class="corp" id="corp" data-total="{{ v.total_b }}" data-sub="{{ v.sub_b }}" data-direct="{{ v.direct_b }}" data-threads="{{ v.threads_label }}" data-direct-threads="{{ v.direct_threads_label }}" data-pct="{{ v.sub_pct_raw }}" data-label="{{ v.label }}">
+          <div class="cal-panel">
+            <div class="cal-top"><span class="cal-title"><b>Subagents</b> per day</span><span class="cal-range">{{ v.range_label }}</span></div>
+            <div class="cal-sub">Each square = 1 day. Brighter = more subagents started.</div>
+            <div class="cal-body">
+              <div class="cal-days" aria-hidden="true"><span style="grid-row:2">Mon</span><span style="grid-row:4">Wed</span><span style="grid-row:6">Fri</span></div>
+              <div class="cal-months" aria-hidden="true" style="grid-template-columns:repeat({{ v.cols }},minmax(0,1fr))">{% for ml in v.month_labels %}<span style="grid-column:{{ ml.grid }}">{{ ml.label }}</span>{% endfor %}</div>
+              <div class="cal-grid" id="calGrid" data-cols="{{ v.cols }}" role="group" aria-label="{{ v.cal_aria }}" style="grid-template-columns:repeat({{ v.cols }},minmax(0,1fr))">
+                {% for c in v.cells %}<button type="button" class="hc lv{{ c.lv }}{% if c.peak %} sel{% endif %}" data-row="{{ c.row }}" data-col="{{ c.col }}" style="grid-row:{{ c.row + 1 }};grid-column:{{ c.col + 1 }}" data-date="{{ c.ds }}" data-label="{{ c.label }}" data-count="{{ c.count }}" data-tokens="{{ c.tok_b }}" tabindex="{{ '0' if c.peak else '-1' }}"{% if c.peak %} data-default{% endif %} aria-label="{{ c.aria }}"><i style="--c:{{ c.col }};--r:{{ c.row }}"></i></button>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="cal-foot">
+              <span class="cal-legend" aria-hidden="true"><span>Less</span><i></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><span>More</span></span>
+              <span class="cal-active"><b>{{ v.active_days_label }}</b> active days · <b>{{ v.peak_month_count_label }}</b> in {{ v.peak_month_name }}</span>
+            </div>
+            <div class="cal-read" aria-live="polite"><b class="cal-read-date" id="calDate">{{ v.peak_day_label }}</b><span class="cal-read-val" id="calVal">{{ v.peak_day_val_html|safe }}</span></div>
+          </div>
+          <div class="corp-num" id="corpNum">{{ v.total_b }}B</div>
+          <div class="corp-cap" id="corpCap">{{ v.cap_html|safe }}</div>
+          <div class="corp-split">
+            <div class="corp-bar" aria-hidden="true" style="--sub:{{ v.sub_pct_css }}%"><i class="bar-dir"></i><i class="bar-sub"></i></div>
+            <div class="corp-legend"><span class="cl-sub"><i></i><b>{{ v.sub_tok_label }}</b> · {{ v.threads_label }} subagent {{ v.noun }}</span><span class="cl-dir"><i></i><b>{{ v.direct_tok_label }}</b> · {{ v.direct_threads_label }} direct {{ v.noun }}</span></div>
+          </div>
+          <button class="corp-toggle" id="corpToggle" type="button" aria-pressed="false">Hide the {{ v.threads_label }} subagents</button>
+          <p class="corp-foot">{{ v.foot_html|safe }}</p>
+        </div>
+      </div>
+      <span class="hint-pill">Tap or drag across the calendar</span>

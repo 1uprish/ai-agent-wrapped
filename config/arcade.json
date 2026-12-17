@@ -1,0 +1,91 @@
+{
+  "default_price_per_million_usd": 3.0,
+  "quiz": {
+    "factor": 0.75,
+    "steps": [
+      [
+        2000,
+        1000
+      ],
+      [
+        200,
+        100
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "basket": [
+    {
+      "icon": "car",
+      "unit_usd": 40000,
+      "one": "new car",
+      "label": "{n} {noun}",
+      "how": "at $40k each",
+      "color": "#5fe3ff"
+    },
+    {
+      "icon": "house",
+      "unit_usd": 2000,
+      "one": "month of rent",
+      "special": "months_of_rent",
+      "how": "at $2,000 a month",
+      "color": "#d8ff3e"
+    },
+    {
+      "icon": "phone",
+      "unit_usd": 1200,
+      "one": "new phone",
+      "label": "{n} {noun}",
+      "how": "at $1,200 each",
+      "color": "#9d8cff"
+    },
+    {
+      "icon": "ps5",
+      "unit_usd": 500,
+      "one": "PS5",
+      "label": "{n} {noun}",
+      "how": "at $500 each",
+      "color": "#ff5fb2"
+    },
+    {
+      "icon": "plane",
+      "unit_usd": 600,
+      "one": "return flight",
+      "label": "{n} {noun}",
+      "how": "at $600 each",
+      "color": "#ff8a5c"
+    },
+    {
+      "icon": "chai",
+      "unit_usd": 5,
+      "one": "cup of coffee",
+      "special": "cups_of_coffee",
+      "how": "at $5 each",
+      "color": "#ffd24f"
+    }
+  ],
+  "basket_fallback": {
+    "icon": "chai",
+    "label": "a very nice dinner",
+    "how": "somewhere local",
+    "color": "#ffd24f"
+  },
+  "reel": {
+    "durations": {
+      "intro": 2.2,
+      "tools": 2.2,
+      "peak": 2.0,
+      "model": 2.0,
+      "persona": 2.0,
+      "outro": 1.6
+    },
+    "default_duration": 2.0
+  }
+}

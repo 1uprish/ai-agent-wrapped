@@ -1,0 +1,20 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>How long were your agents on?</span></p>
+      <div class="hours" id="hoursCard">
+        <div class="hours-stage">
+          <div class="hours-ask">
+            <canvas class="hrglass" id="hourglass" width="16" height="16" aria-hidden="true"></canvas>
+            <div class="big-q">More or less than<br>{{ v.quest }}?</div>
+            <p class="pre">With a session open, at least one of your agents was on the clock for…</p>
+            <div class="hours-quiz" id="hoursQuiz">
+              <button type="button" class="hbtn" data-ans="under"><span>Under</span><b>{{ v.quest }}</b></button>
+              <button type="button" class="hbtn" data-ans="over"><span>Over</span><b>{{ v.quest }}</b></button>
+            </div>
+          </div>
+          <div class="reveal-box" aria-live="polite" aria-hidden="true" tabindex="-1">
+            <div class="hours-big">{{ v.hours_label }}<span>hours</span></div>
+            <div class="ans-tok">{{ v.days_label }}</div>
+            <p class="ans-note">{{ v.note }}</p>
+          </div>
+        </div>
+        <span class="hint-pill" id="hoursHint">Pick one</span>
+      </div>

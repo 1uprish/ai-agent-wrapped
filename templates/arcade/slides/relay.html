@@ -1,0 +1,24 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>Who you leaned on</span></p>
+      <div class="dc-mid">
+        <div class="tm">
+          <span class="tm-label">TOP MODEL</span>
+          <div class="tm-top">
+            <div class="{{ v.top.name_cls }}">{{ v.top.name }}</div>
+            <div class="tm-pct"><b>{{ v.top.pct }}</b><span>of everything</span></div>
+          </div>
+          <div class="tm-share">{{ v.share_html|safe }}</div>
+        </div>
+        <div class="sky-head"><span><b>Who ran each month</b></span><span>tower height = tokens</span></div>
+        <div class="sky" id="sky" role="group" aria-label="Stacked towers of tokens by month, coloured by model" style="grid-template-columns:repeat({{ v.n }},minmax(0,1fr))">
+          {% if v.reign.show %}<div class="reign" aria-hidden="true" style="grid-column:{{ v.reign.grid }}"><span class="reign-tag">{{ v.reign.tag }}</span><i class="reign-bar"></i></div>{% endif %}
+          {% for t in v.towers %}<button type="button" class="twr" style="--i:{{ t.i }};--h:{{ t.h }}" data-month="{{ t.month }}" data-tokens="{{ t.tokens }}" data-model="{{ t.model }}" data-pct="{{ t.pct }}" data-color="{{ t.color }}" data-leadtok="{{ t.leadtok }}" data-runner="{{ t.runner }}" data-runnerpct="{{ t.runnerpct }}" aria-label="{{ t.aria }}" aria-pressed="false"{% if t.default %} data-default{% endif %}><span class="twr-body">{% for s in t.segs %}<i style="flex:{{ s.flex }};background:{{ s.color }}"></i>{% endfor %}</span></button>{% endfor %}
+        </div>
+        <div class="sky-months" id="skyMonths" aria-hidden="true" style="grid-template-columns:repeat({{ v.n }},minmax(0,1fr))">{% for l in v.labels %}<span class="mlab" style="--i:{{ l.i }}">{{ l.mon }}</span>{% endfor %}</div>
+        <div class="sky-legend" aria-hidden="true">{% for lg in v.legend %}<span><i style="background:{{ lg.color }}"></i>{{ lg.name }}</span>{% endfor %}</div>
+        <div class="sky-read" aria-live="polite">
+          <div class="sky-read-head"><span id="skyWhen">{{ v.peak.when }}</span><span id="skyIdx">{{ v.peak.idx_label }}</span></div>
+          <div class="sky-lead"><i class="sky-dot" id="skyDot" style="background:{{ v.peak.color }}"></i><b class="sky-model" id="skyModel" style="color:{{ v.peak.color }}">{{ v.peak.model }}</b><span class="sky-pct" id="skyPct" style="color:{{ v.peak.color }}">{{ v.peak.pct }}</span></div>
+          <p class="sky-sub" id="skySub">{{ v.peak.sub_html|safe }}</p>
+        </div>
+      </div>
+      <span class="hint-pill">Tap or drag across the skyline</span>

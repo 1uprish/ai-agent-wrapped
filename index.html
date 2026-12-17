@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>AI Agent Wrapped — your year in AI, wrapped.</title>
+<meta name="description" content="A local-first, 16-card year in review built from your coding-agent logs. Copy one prompt, paste it into one agent, get your deck, clip and share card. No uploads, no API keys.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111214'/%3E%3Cpath d='M8 2l1.5 4.5L14 8l-4.5 1.5L8 14 6.5 9.5 2 8l4.5-1.5z' fill='%23d8ff3e'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+@font-face{font-family:"Geist Pixel";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap;unicode-range:U+20-7E,U+A0,U+B7,U+D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2032,U+20AC,U+2122,U+2190-2193,U+2197,U+2212,U+2248}
+:root{
+  --paper:#f5f4ef; --paper-2:#ecebe4; --panel:#ffffff; --code:#fbfaf7;
+  --ink:#111214; --muted:#55575e; --dim:#6b6d75;
+  --line:rgba(17,18,20,.16); --line-2:#111214;
+  --lime:#d8ff3e; --pink:#ff5fb2;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --pixel:"Geist Pixel",ui-monospace,"Courier New",monospace;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);font-weight:600;padding:10px 14px;border-radius:2px;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
+.mono{font-family:var(--mono)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line-2)}
+.nav-in{height:58px;display:flex;align-items:center;gap:26px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:650;letter-spacing:-.02em;font-size:15px;white-space:nowrap}
+.brand svg{display:block;width:22px;height:22px;flex:none;background:var(--ink);padding:3px}
+.nav-links{display:flex;align-items:center;gap:22px;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13.5px;transition:color .15s ease}
+@media (hover:hover) and (pointer:fine){
+  .nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+}
+.nav .copy-btn{height:34px;padding:0 13px;font-size:12.5px}
+@media (max-width:900px){
+  .nav-links{gap:17px}
+  .nav-links a:nth-child(2){display:none}
+}
+@media (max-width:640px){
+  .nav-in{gap:10px}
+  .nav-links{display:none}
+  .nav .copy-btn{margin-left:auto}
+}
+@media (max-width:380px){
+  .wrap{width:calc(100% - 28px)}
+  .brand{font-size:14px;gap:7px}
+  .brand svg{width:20px;height:20px;padding:3px}
+  .nav .copy-btn{height:32px;padding:0 10px;font-size:12px;gap:5px}
+  .nav .copy-btn svg{width:13px;height:13px}
+}
+
+/* buttons */
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;letter-spacing:-.005em;cursor:pointer;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease,color .15s ease}
+.copy-btn svg{display:block;width:15px;height:15px;flex:none}
+.copy-btn .ico-check{display:none}
+.copy-btn.copied .ico-copy{display:none}
+.copy-btn.copied .ico-check{display:block}
+.copy-btn:active{transform:scale(.97)}
+.copy-btn.copied{background:var(--lime);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.copy-btn:hover{background:#2a2c31;color:#fff}}
+.link-underline{display:inline-flex;align-items:center;gap:6px;height:44px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;white-space:nowrap}
+.link-underline span{font-family:var(--mono);display:inline-block;transition:transform .18s var(--ease)}
+.link-underline:active{transform:translateY(1px)}
+@media (hover:hover) and (pointer:fine){
+  .link-underline:hover span{transform:translate(2px,-2px)}
+}
+
+/* hero */
+.hero{padding:72px 0 60px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:56px;align-items:center}
+.hero-grid > *{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;font-family:var(--pixel);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.eyebrow i{display:inline-block;width:7px;height:7px;background:var(--lime);border:1px solid var(--ink)}
+h1{margin:0;font-size:clamp(2.9rem,6.6vw,4.8rem);line-height:.98;letter-spacing:-.05em;font-weight:700}
+h1 .pixel{display:inline-block;font-family:var(--pixel);font-weight:400;font-size:.93em;letter-spacing:-.02em;line-height:1.05}
+h1 .dot{color:var(--pink)}
+.hero-lead{margin:22px 0 0;max-width:480px;font-size:clamp(1.02rem,1.4vw,1.14rem);line-height:1.6;color:var(--muted);letter-spacing:-.006em}
+.hero-lead strong{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;gap:8px 16px;flex-wrap:wrap;margin:20px 0 0;padding:0;list-style:none;font-family:var(--pixel);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trust li{display:inline-flex;align-items:center;gap:8px}
+.trust li + li::before{content:"";width:3px;height:3px;background:var(--dim);margin-right:8px}
+
+/* framed sample-deck viewport */
+.viewport{width:100%;max-width:460px;min-width:0;margin-left:auto;border:1.5px solid var(--ink);background:var(--panel)}
+.vp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--paper);padding:8px 12px;font-family:var(--pixel);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.vp-bar span:last-child{color:#b9bac0}
+.vp-art{display:flex;align-items:center;justify-content:center;aspect-ratio:5/6;background:#070713;overflow:hidden;text-decoration:none}
+.vp-art iframe{flex:none;width:760px;height:880px;border:0;display:block;pointer-events:none;zoom:.58}
+.vp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1.5px solid var(--ink);padding:9px 12px;font-family:var(--pixel);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.vp-foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover) and (pointer:fine){.vp-art:hover .vp-foot a{text-decoration-thickness:2px}}
+@media (max-width:900px){
+  .hero{padding:52px 0 44px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero-lead{max-width:560px}
+  .viewport{margin:0 auto}
+  .vp-art{aspect-ratio:4/5}
+  .vp-art iframe{zoom:.62}
+}
+@media (max-width:560px){.vp-art iframe{zoom:.56}}
+@media (max-width:420px){.vp-art iframe{zoom:.50}}
+@media (max-width:360px){.vp-art iframe{zoom:.42}}
+
+/* prompt */
+.prompt-section{position:relative;padding:0 0 8px}
+.prompt-card{max-width:100%;border:1.5px solid var(--ink);background:var(--panel);overflow:hidden}
+.prompt-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 12px;background:var(--ink);color:var(--paper)}
+.agent-badge{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:2px;background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap}
+.prompt-file{font-family:var(--pixel);font-size:9.5px;letter-spacing:.06em;color:#b9bac0;white-space:nowrap;padding-right:2px}
+.prompt-pre{margin:0;padding:20px 22px;max-height:320px;overflow:auto;background:var(--code);color:var(--ink);font-family:var(--mono);font-size:12.5px;line-height:1.68;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#c9c7be transparent;scrollbar-width:thin;tab-size:2}
+.prompt-pre:focus-visible{outline-offset:-3px;border-radius:0}
+.prompt-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 18px;border-top:1px solid var(--line)}
+.agent-hint{display:flex;align-items:flex-start;gap:9px;margin:0;font-size:12.5px;line-height:1.45;color:var(--muted);min-width:0}
+.agent-hint::before{content:"";width:6px;height:6px;background:var(--lime);border:1px solid var(--ink);flex:none;margin-top:4px}
+.agent-hint strong{color:var(--ink);font-weight:600}
+.prompt-foot .copy-btn{flex:none;min-width:148px;height:40px;font-size:13px}
+@media (max-width:720px){
+  .prompt-file{display:none}
+  .prompt-top{padding:8px}
+  .agent-badge{height:30px;padding:0 11px;font-size:12px}
+  .prompt-pre{font-size:11.5px;padding:14px 15px;max-height:270px}
+  .prompt-foot{flex-direction:column;align-items:stretch;padding:11px}
+  .prompt-foot .copy-btn{width:100%}
+}
+
+/* sections */
+section.block{padding:88px 0 0}
+.sec-head{max-width:640px;margin-bottom:28px}
+.kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-family:var(--pixel);font-size:10.5px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.kicker::before{content:"";width:6px;height:6px;background:var(--pink)}
+h2{margin:0;font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.06;letter-spacing:-.04em;font-weight:700}
+
+/* how */
+.agent-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:52px;align-items:center}
+.agent-copy p:not(.kicker){font-size:15.5px;line-height:1.68;color:var(--muted);margin:16px 0 0;max-width:420px}
+.agent-copy p strong{color:var(--ink);font-weight:600}
+.flow-card{border:1.5px solid var(--ink);background:var(--panel);overflow:hidden}
+.flow-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--ink);color:var(--paper);font-family:var(--pixel);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.flow-bar span:last-child{color:#b9bac0}
+.flow-body{padding:20px;background:var(--code);font-family:var(--mono);font-size:12.5px;line-height:1.85;color:var(--ink);overflow-x:auto}
+.flow-body .you{font-weight:700}
+.flow-body .arrow{color:var(--dim)}
+.flow-body .agent{background:var(--lime);color:var(--ink);font-weight:700;padding:0 4px}
+.flow-tree{margin:4px 0 0 5px;padding-left:15px;border-left:1px solid var(--line);display:grid;gap:2px}
+.flow-row{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.flow-row b{font-weight:700;color:var(--ink);min-width:104px;display:inline-block}
+.flow-row span{color:var(--dim)}
+.flow-body b{font-weight:700}
+@media (max-width:880px){.agent-grid{grid-template-columns:1fr;gap:28px}}
+
+/* what you get */
+.features{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;row-gap:28px}
+.feature{padding-top:16px;border-top:1px solid var(--ink)}
+.f-num{display:block;font-family:var(--pixel);font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin-bottom:11px}
+.feature h3{margin:0 0 6px;font-size:15.5px;font-weight:640;letter-spacing:-.018em}
+.feature p{margin:0;font-size:13.5px;line-height:1.62;color:var(--muted);max-width:300px}
+.feature p b{color:var(--ink);font-weight:600}
+@media (max-width:560px){.features{grid-template-columns:1fr;row-gap:22px}}
+
+/* mcp */
+.mcp-card{border:1.5px solid var(--ink);background:var(--panel);overflow:hidden}
+.mcp-top{padding:26px 28px 24px}
+.mcp-top h3{margin:0;font-size:19px;letter-spacing:-.025em;font-weight:650}
+.mcp-top p{font-size:14.5px;line-height:1.66;color:var(--muted);margin:8px 0 0;max-width:560px}
+.mcp-top p strong{color:var(--ink);font-weight:600}
+.mcp-install{border-top:1.5px solid var(--ink)}
+.install-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.install-head h3{margin:0;font-size:14px;font-weight:650;letter-spacing:-.012em}
+.install-head p{margin:2px 0 0;font-size:12px;color:var(--dim)}
+.install-head .copy-btn{height:36px;padding:0 13px;font-size:12px;flex:none;min-width:112px}
+.install-body{padding:14px 18px 16px}
+.install-top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.install-tabs{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);background:var(--paper-2);max-width:100%}
+.install-tabs::-webkit-scrollbar{display:none}
+.install-tab{height:30px;padding:0 11px;border:0;border-radius:2px;background:transparent;color:var(--muted);font-size:12px;font-weight:560;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .12s var(--ease)}
+.install-tab:active{transform:scale(.97)}
+.install-tab[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (hover:hover) and (pointer:fine){.install-tab:not([aria-pressed="true"]):hover{color:var(--ink)}}
+.install-file{font-family:var(--pixel);font-size:9.5px;letter-spacing:.05em;color:var(--dim);overflow-wrap:anywhere}
+.install-code{margin:0;padding:13px 15px;border:1px solid var(--line);background:var(--code);color:var(--ink);font-family:var(--mono);font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;max-height:230px;scrollbar-width:thin;scrollbar-color:#c9c7be transparent}
+.install-code:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.install-note{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--dim)}
+.install-note code,.faq-a code,.mcp-top code{font-family:var(--mono);font-size:.88em;color:var(--ink);background:var(--paper-2);padding:1px 5px}
+@media (max-width:640px){
+  .mcp-top{padding:22px 18px 20px}
+  .install-head{padding:12px 14px;flex-wrap:wrap}
+  .install-body{padding:12px 14px 15px}
+  .install-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;overflow:visible}
+  .install-tab{width:100%}
+}
+
+/* faq */
+.faq{max-width:840px;border-top:1.5px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 2px;cursor:pointer;font-size:15.5px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .plus{position:relative;width:14px;height:14px;flex:none;color:var(--muted)}
+.faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
+.faq summary .plus::before{width:12px;height:1.5px}
+.faq summary .plus::after{width:1.5px;height:12px;transition:opacity .15s ease}
+.faq details[open] summary .plus{color:var(--ink)}
+.faq details[open] summary .plus::after{opacity:0}
+@media (hover:hover) and (pointer:fine){.faq summary:hover .plus{color:var(--ink)}}
+.faq-a{padding:0 42px 20px 2px;color:var(--muted);font-size:14px;line-height:1.7}
+.faq-a p{margin:0}
+.faq-a strong{color:var(--ink);font-weight:600}
+.faq-a a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* footer */
+footer{margin-top:88px;border-top:1.5px solid var(--ink);padding:24px 0 34px}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot-note{font-family:var(--pixel);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.foot-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:12.5px}
+.foot-links a{color:var(--muted);text-decoration:none;transition:color .15s ease}
+@media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(6px);transition:opacity .28s var(--ease) var(--d,0ms),transform .28s var(--ease) var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:640px){
+  .wrap{width:min(1080px,calc(100% - 28px))}
+  .hero{padding:44px 0 36px}
+  .hero-lead{margin-top:17px}
+  .hero-cta{margin-top:24px;gap:8px 18px}
+  .trust{margin-top:16px}
+  section.block{padding-top:64px}
+  .sec-head{margin-bottom:24px}
+  .faq-a{padding-right:6px}
+  footer{margin-top:64px}
+  .flow-body{padding:16px 14px;font-size:11px;line-height:1.75;white-space:normal;overflow-x:visible}
+  .flow-body div{overflow-wrap:anywhere}
+  .flow-row{white-space:normal;flex-wrap:wrap;gap:0 6px}
+  .flow-row b{min-width:0}
+  .flow-tree{margin-left:3px;padding-left:10px}
+}
+@media (prefers-contrast:more){
+  :root{--line:rgba(17,18,20,.4);--muted:#3c3e44;--dim:#4a4c52}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .copy-btn,.link-underline,.link-underline span,.install-tab{transition:none}
+  .copy-btn:active,.link-underline:active,.install-tab:active{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="AI Agent Wrapped — home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#d8ff3e"/><rect x="1" y="1" width="1" height="1" fill="#d8ff3e"/><rect x="2" y="1" width="1" height="1" fill="#d8ff3e"/><rect x="3" y="1" width="1" height="1" fill="#d8ff3e"/><rect x="0" y="2" width="1" height="1" fill="#d8ff3e"/><rect x="1" y="2" width="1" height="1" fill="#d8ff3e"/><rect x="2" y="2" width="1" height="1" fill="#d8ff3e"/><rect x="3" y="2" width="1" height="1" fill="#d8ff3e"/><rect x="4" y="2" width="1" height="1" fill="#d8ff3e"/><rect x="1" y="3" width="1" height="1" fill="#d8ff3e"/><rect x="2" y="3" width="1" height="1" fill="#d8ff3e"/><rect x="3" y="3" width="1" height="1" fill="#d8ff3e"/><rect x="2" y="4" width="1" height="1" fill="#d8ff3e"/></svg><span>AI Agent Wrapped</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#prompt">Prompt</a>
+      <a href="#how">How it works</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="#mcp">MCP</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="copy-btn js-copy" type="button">
+      <svg class="ico-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.6C3 2.7 3.7 2 4.6 2h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <svg class="ico-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="copy-label">Copy prompt</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> Local-first · 16 cards</p>
+        <h1>Your year in AI,<br><span class="pixel">wrapped<span class="dot">.</span></span></h1>
+        <p class="hero-lead">A 16-card arcade recap built from the agent logs <strong>already on your machine</strong>. One prompt. Nothing uploaded.</p>
+        <div class="hero-cta">
+          <button class="copy-btn js-copy" type="button">
+            <svg class="ico-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.6C3 2.7 3.7 2 4.6 2h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg class="ico-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="copy-label">Copy the prompt</span>
+          </button>
+<a class="link-underline" href="builds/multitool.html" target="_blank" rel="noopener">See sample deck <span aria-hidden="true">↗</span></a>        </div>
+        <ul class="trust" aria-label="Privacy and setup">
+          <li>Local-only</li>
+          <li>No uploads</li>
+          <li>No API keys</li>
+        </ul>
+      </div>
+      <div class="viewport">
+        <div class="vp-bar"><span>SAMPLE_DECK</span><span>01 / 16</span></div>
+        <a class="vp-art" href="builds/multitool.html" target="_blank" rel="noopener" aria-label="Open the deck in a new tab">
+          <iframe src="builds/multitool.html" title="Sample AI Agent Wrapped deck" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </a>
+        <div class="vp-foot"><span>16 cards · 1 clip · 1 picture</span><a href="builds/multitool.html" target="_blank" rel="noopener">Open deck <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prompt-section" id="prompt" aria-labelledby="prompt-title">
+    <div class="wrap">
+      <h2 id="prompt-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The prompt</h2>
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <span class="agent-badge">Any agent</span>
+          <span class="prompt-file">prompt.txt · 7,323 chars</span>
+        </div>
+        <pre class="prompt-pre" id="promptText" tabindex="0" aria-label="The prompt to copy">Build my personal &#34;AI Agent Wrapped&#34; from the AI coding-agent logs on this machine. Use the real pipeline (do not invent numbers, do not rebuild the UI, do not upload anything, and do not read prompts, message bodies, code or credentials).
+
+BOOTSTRAP (no questions — just do it)
+- If collect_any.py is not in this folder, work from ~/.ai-agent-wrapped instead:
+  git clone --depth 1 https://github.com/1uprish/ai-agent-wrapped.git ~/.ai-agent-wrapped 2&gt;/dev/null || git -C ~/.ai-agent-wrapped pull --ff-only
+  No git? Download https://github.com/1uprish/ai-agent-wrapped/archive/refs/heads/main.zip, unzip it to ~/.ai-agent-wrapped, and cd there.
+- cd ~/.ai-agent-wrapped (or stay put if collect_any.py is already here) and run every step below from that folder.
+- Do not ask me about folders, files or commands. Go straight to my wrapped.
+
+FRESHNESS
+- Use the current year unless I tell you another year. Today&#39;s date is on my machine; default to `python3 collect_any.py --out data/wrapped.json` (it picks the current UTC year).
+- Work only from metadata: token counters, timestamps, model names, project paths and session titles. Never print prompts, message contents or secrets.
+
+LOCALE &amp; CURRENCY
+- Personalize for the country this machine is actually in. `collect_any.py` does this automatically and offline: timezone first (TZ / /etc/localtime / /etc/timezone -&gt; country via config/countries.json), then locale fallback (LC_ALL / LANG / macOS AppleLocale).
+- You may also inspect the machine yourself (timezone via `readlink /etc/localtime` or `/etc/timezone`; locale via `locale` or `defaults read -g AppleLocale` on macOS) and pass `--country XX` if auto-detection is wrong or ambiguous.
+- Never guess my country from my name, prompts or log contents. If I explicitly ask for a currency or USD only, honor that.
+- Rates in config/countries.json are approximate as of its `rates_as_of` date and are labeled approximate in the deck. If I give you a current rate or ask for currency precision, pass `--currency-rate` with that rate.
+
+LEADERBOARD NAME (optional)
+- Do not ask me questions before showing the deck. If I give a display name / handle, pass it as `--player-name &#34;&lt;handle&gt;&#34;` to collect_any.py (MCP: `player_name`). Never infer it from logs, prompts, file paths or my real identity.
+- It is stored as `player.name` in data/wrapped.json and only prefills the leaderboard score card / post form — never shown on the shared deck, clip or picture.
+
+1. INSTALL
+   python3 -m pip install -r requirements.txt
+
+2. CHECK FOR MY EXPORTS (other tools)
+   Built in: Claude Code (~/.claude/projects), Codex (~/.codex/state_5.sqlite), OpenCode (~/.local/share/opencode/opencode.db). Cursor, GitHub Copilot and a few other folders are probed automatically.
+   If I have usage exports for any other tool (Cursor, Copilot, Windsurf, Cline, Aider, Amp, Gemini CLI, or anything else), save each as data/imports/&lt;tool&gt;.json before collecting. Format (use dates from the year being wrapped):
+   {&#34;tool&#34;:&#34;windsurf&#34;,&#34;label&#34;:&#34;Windsurf&#34;,&#34;color&#34;:&#34;#5fe3ff&#34;,&#34;sessions&#34;:[{&#34;ts&#34;:&#34;&lt;YEAR&gt;-04-02T10:00:00Z&#34;,&#34;tokens&#34;:120000,&#34;model&#34;:&#34;claude-sonnet-4&#34;,&#34;project&#34;:&#34;my-app&#34;,&#34;cost_usd&#34;:0.42,&#34;input&#34;:1000,&#34;output&#34;:300,&#34;cache_read&#34;:118000,&#34;cache_write&#34;:0,&#34;reasoning&#34;:0,&#34;duration_minutes&#34;:25,&#34;subagent&#34;:false}]}
+   Only ts and tokens are required. If I have no exports, skip this and let the probes report what exists. An import for a tool that already has a built-in ledger merges with it (costs and cache splits are summed).
+
+3. COLLECT
+   python3 collect_any.py --out data/wrapped.json
+   This auto-detects country, timezone and local currency (e.g. US -&gt; USD, IN -&gt; INR ₹, DE -&gt; EUR €, JP -&gt; JPY ¥) from the machine and stores it in meta.personalization + totals.pricing. It shows local currency on the Price Tag and the summary picture when the currency is not USD.
+   Optional overrides only if needed or if I ask: --country XX (e.g. IN, DE, JP), --no-auto-currency (USD only), --currency-code EUR, --currency-symbol €, --currency-rate 0.92 (override detected rate; rates in config/countries.json are approximate, offline, units per 1 USD), --price-per-million 3 (default 3).
+   If the command prints &#34;no token ledgers found&#34;, stop and show me the detected tools list and the import format above.
+
+4. READ THE COVERAGE BEFORE RENDERING
+   Open data/wrapped.json and check:
+   - meta.tools / meta.tool_labels / meta.tool_colors — the tools that actually had token data and were included
+   - meta.detected — tools found on disk with no local token counters (e.g. Cursor, GitHub Copilot)
+   - meta.reader_errors — if non-empty, a built-in ledger failed to open; report that warning instead of silently treating the tool as unused
+   - player.name — optional leaderboard display name/handle (if I gave one); it should never appear in shared assets
+   - meta.personalization + totals.pricing — detected country, timezone, currency code/symbol/rate and whether it came from timezone, locale, manual flag or none (if source/default is wrong, re-run with --country XX)
+   - totals.tokens, totals.sessions (token-bearing sessions), totals.active_days (token-bearing days), totals.active_months, totals.cost, totals.breakdown_known_tools, session_span, subagents, persona.traits
+   Report these back to me briefly before/after rendering. Never hide a detected tool that was left out; tell me how to export and import it.
+
+5. RENDER + HAND OFF
+   python3 render_arcade.py --data data/wrapped.json --out arcade-wrapped.html
+   python3 build_site.py
+   build_site.py rebuilds index.html so its hero shows YOUR_DECK (embedded arcade-wrapped.html) instead of the sample.
+
+6. VERIFY
+   python3 -m unittest discover -s tests -v
+   Confirm the tests pass and that the printed slide count is &gt;= 1. Do not fake missing cards. If a tool was dropped, the slide count simply reflects the cards this person&#39;s data supports.
+   If you can open a browser, load index.html (its hero now embeds YOUR_DECK) and open arcade-wrapped.html full-page. Sweep all slides at 390x700 and 320x568, confirm no horizontal/vertical overflow and no console errors, try the Share Clip / Picture tabs (framed WYSIWYG previews) and interactive cards including keyboard controls. Optionally run Lighthouse on the Share slide: accessibility and best practices should be 100.
+   When done, open arcade-wrapped.html in my browser so I see my wrapped immediately — `open arcade-wrapped.html` on macOS, `xdg-open arcade-wrapped.html` on Linux, or your browser tool. Do not make me hunt for the file.
+
+7. REPORT BACK (short)
+   - Total tokens, sessions, active days/months, list price value if shown (USD + local currency when configured)
+   - Detected country + currency and how it was chosen (timezone / locale / override), so I can correct it
+   - Leaderboard display name if provided (saved as player.name)
+   - Tools included, tools detected but not included (and the one-line import hint for each)
+   - Cards rendered (and cards dropped because the data does not exist)
+   - Any reader warnings (meta.reader_errors) or empty/missing ledgers
+   - Path to arcade-wrapped.html (index.html hero now opens YOUR_DECK directly)
+   - Any import file I should fill to unlock more cards (Codex subagents, cache split, cost, session spans, etc. only unlock when the imported sessions carry those fields)</pre>
+        <div class="prompt-foot">
+          <p class="agent-hint" id="agentHint"><span><strong>Open any coding agent in this project folder</strong>, then paste. It runs the local scripts and reads every supported ledger on this machine.</span></p>
+          <button class="copy-btn js-copy" type="button">
+            <svg class="ico-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.6C3 2.7 3.7 2 4.6 2h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg class="ico-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="copy-label">Copy prompt</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-title">
+    <div class="wrap agent-grid">
+      <div class="agent-copy reveal">
+        <p class="kicker">One agent is enough</p>
+        <h2 id="how-title">One agent.<br>Every ledger.</h2>
+        <p>Paste the prompt into <strong>one</strong> coding agent in this project folder. It runs the local collector, which reads every supported ledger on this machine.</p>
+      </div>
+      <div class="flow-card reveal" style="--d:50ms" aria-label="One agent reads every local ledger">
+        <div class="flow-bar"><span>one_agent.every_ledger</span><span>local</span></div>
+        <div class="flow-body">
+          <div><span class="you">you</span> <span class="arrow">→</span> <span class="agent">one agent</span> <span class="arrow">(this folder)</span></div>
+          <div class="flow-tree">
+            <div><span class="arrow">├─</span> runs <b>collect_any.py</b></div>
+            <div class="flow-tree">
+              <div class="flow-row"><b>Claude Code</b><span>~/.claude/projects</span></div>
+              <div class="flow-row"><b>Codex</b><span>~/.codex/state_5.sqlite</span></div>
+              <div class="flow-row"><b>OpenCode</b><span>~/.local/share/opencode/opencode.db</span></div>
+              <div class="flow-row"><b>Anything else</b><span>data/imports/*.json</span></div>
+            </div>
+            <div><span class="arrow">└─</span> renders <b>arcade-wrapped.html</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="inside" aria-labelledby="inside-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="inside-title">A whole year, in one deck.</h2>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <span class="f-num">01</span>
+          <h3>16 interactive cards</h3>
+          <p>From Odometer to Year in Pixels. A card only appears when your data supports it.</p>
+        </article>
+        <article class="feature reveal" style="--d:30ms">
+          <span class="f-num">02</span>
+          <h3>12-second Clip</h3>
+          <p>Vertical <b>1080×1920</b> recap with live preview, share sheet or download. Silent by design.</p>
+        </article>
+        <article class="feature reveal" style="--d:60ms">
+          <span class="f-num">03</span>
+          <h3>One Picture</h3>
+          <p><b>1080×1920 PNG</b> with your list-price flex, tool split and six highlight tiles. No prompts or project names.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mcp" aria-labelledby="mcp-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="mcp-title">Prefer one tool call?</h2>
+      </div>
+      <div class="mcp-card reveal">
+        <div class="mcp-top">
+          <h3>wrapped-mcp</h3>
+          <p>Runs locally next to your logs. Connect once, then ask <strong>“Generate my wrapped.”</strong> Supports MCP <span class="mono" style="font-size:.85em;color:var(--muted)">2026-07-28</span> and legacy clients.</p>
+        </div>
+        <div class="mcp-install">
+          <div class="install-head">
+            <div><h3>Connect</h3><p>Pick your client, copy, restart.</p></div>
+            <button class="copy-btn js-copy-config" type="button">
+              <svg class="ico-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.6C3 2.7 3.7 2 4.6 2h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <svg class="ico-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="copy-label">Copy config</span>
+            </button>
+          </div>
+          <div class="install-body">
+            <div class="install-top">
+              <div class="install-tabs" role="group" aria-label="Choose your MCP client">
+                <button type="button" class="install-tab" data-client="claude-code" aria-pressed="true">Claude Code</button>
+                <button type="button" class="install-tab" data-client="codex" aria-pressed="false">Codex</button>
+                <button type="button" class="install-tab" data-client="opencode" aria-pressed="false">OpenCode</button>
+                <button type="button" class="install-tab" data-client="cursor" aria-pressed="false">Cursor</button>
+                <button type="button" class="install-tab" data-client="claude-desktop" aria-pressed="false">Claude Desktop</button>
+                <button type="button" class="install-tab" data-client="windsurf" aria-pressed="false">Windsurf</button>
+                <button type="button" class="install-tab" data-client="cline" aria-pressed="false">Cline</button>
+                <button type="button" class="install-tab" data-client="gemini-cli" aria-pressed="false">Gemini CLI</button>
+                <button type="button" class="install-tab" data-client="vscode" aria-pressed="false">VS Code</button>
+                <button type="button" class="install-tab" data-client="zed" aria-pressed="false">Zed</button>
+              </div>
+              <span class="install-file" id="installFile">Terminal · run once</span>
+            </div>
+            <pre class="install-code" id="clientConfig" tabindex="0" aria-label="MCP client configuration">claude mcp add wrapped -- python3 /path/to/iota/mcp_server.py</pre>
+            <p class="install-note">Replace <code>/path/to/iota</code> with this folder, then restart the app.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="faq-title">Questions.</h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>Do I need to paste this into every app?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p><strong>No.</strong> Open one coding agent in this project folder and paste the prompt. It runs the collector and reads every supported ledger on this machine. You need Python 3 and terminal access.</p></div>
+        </details>
+        <details>
+          <summary>Which tools are counted?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Claude Code, Codex and OpenCode are read automatically. Cursor and GitHub Copilot don't write local token counters — export usage and drop a JSON file in <code>data/imports/</code>.</p></div>
+        </details>
+        <details>
+          <summary>Is my data uploaded?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p><strong>No.</strong> Everything runs locally: no account, API key, telemetry or network calls. Only metadata is read — token counts, timestamps, models, project paths. Shared clips and pictures omit prompts, project names and session titles.</p></div>
+        </details>
+        <details>
+          <summary>How does the leaderboard get my name?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>The prompt asks once for an optional display name and stores it as <code>player.name</code> in <code>data/wrapped.json</code>. Drop that file on the <a href="leaderboard.html">leaderboard</a> to see your rank and copy a score card.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="foot-note">Local-first · no accounts · no uploads</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="builds/multitool.html" target="_blank" rel="noopener">Sample deck</a>
+      <a href="MCP_PLAN.md">MCP plan</a>
+      <a href="README.md">Guide</a>
+    </nav>
+  </div>
+</footer>
+
+<p id="copyLive" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // copy prompt — all copy buttons share prompt.txt from the DOM
+  var promptEl = document.getElementById('promptText');
+  var live = document.getElementById('copyLive');
+  var copyBtns = Array.prototype.slice.call(document.querySelectorAll('.js-copy'));
+  var copyTimer = 0;
+  function copyText(txt){
+    if(navigator.clipboard && window.isSecureContext !== false){
+      return navigator.clipboard.writeText(txt).catch(function(){ return legacyCopy(txt); });
+    }
+    return Promise.resolve(legacyCopy(txt));
+  }
+  function legacyCopy(txt){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+    var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+    ta.remove(); return ok;
+  }
+  function flashCopied(ok){
+    copyBtns.forEach(function(b){
+      b.classList.toggle('copied', ok);
+      var l = b.querySelector('.copy-label'); if(l) l.textContent = ok ? 'Copied' : 'Press ⌘/Ctrl+C';
+    });
+    if(live) live.textContent = ok ? 'Prompt copied to clipboard.' : 'Copy was blocked by the browser. Select the prompt text and copy it manually.';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){
+      copyBtns.forEach(function(b){ b.classList.remove('copied'); var l = b.querySelector('.copy-label'); if(l) l.textContent = b.getAttribute('data-label') || 'Copy prompt'; });
+    }, 2000);
+  }
+  copyBtns.forEach(function(b){
+    var lab = b.querySelector('.copy-label'); if(lab) b.setAttribute('data-label', lab.textContent);
+    b.addEventListener('click', function(){
+      var txt = (promptEl.textContent || '').replace(/^\n+|\n+$/g, '');
+      Promise.resolve(copyText(txt)).then(function(res){ flashCopied(res !== false); }, function(){ flashCopied(false); });
+    });
+  });
+
+  // MCP install tabs + copy config
+  var MCP = '{\n  "mcpServers": {\n    "wrapped": {\n      "command": "python3",\n      "args": ["/path/to/iota/mcp_server.py"]\n    }\n  }\n}';
+  var CFG = {
+    'claude-code': {file: 'Terminal · run once', code: 'claude mcp add wrapped -- python3 /path/to/iota/mcp_server.py'},
+    'codex': {file: '~/.codex/config.toml', code: '[mcp_servers.wrapped]\ncommand = "python3"\nargs = ["/path/to/iota/mcp_server.py"]'},
+    'opencode': {file: 'opencode.json', code: '{\n  "mcp": {\n    "wrapped": {\n      "type": "local",\n      "command": ["python3", "/path/to/iota/mcp_server.py"]\n    }\n  }\n}'},
+    'cursor': {file: '.cursor/mcp.json  or  ~/.cursor/mcp.json', code: MCP},
+    'claude-desktop': {file: '~/Library/Application Support/Claude/claude_desktop_config.json', code: MCP},
+    'windsurf': {file: '~/.codeium/windsurf/mcp_config.json', code: MCP},
+    'cline': {file: 'cline_mcp_settings.json', code: MCP},
+    'gemini-cli': {file: '~/.gemini/settings.json', code: MCP},
+    'vscode': {file: '.vscode/mcp.json', code: '{\n  "servers": {\n    "wrapped": {\n      "type": "stdio",\n      "command": "python3",\n      "args": ["/path/to/iota/mcp_server.py"]\n    }\n  }\n}'},
+    'zed': {file: '~/.config/zed/settings.json', code: '{\n  "context_servers": {\n    "wrapped": {\n      "command": {\n        "path": "python3",\n        "args": ["/path/to/iota/mcp_server.py"]\n      }\n    }\n  }\n}'}
+  };
+  var clientPre = document.getElementById('clientConfig');
+  var clientFile = document.getElementById('installFile');
+  var installTabs = Array.prototype.slice.call(document.querySelectorAll('.install-tab'));
+  function selectClient(key){
+    var c = CFG[key] || CFG['claude-code'];
+    installTabs.forEach(function(t){ t.setAttribute('aria-pressed', t.getAttribute('data-client') === key ? 'true' : 'false'); });
+    if(clientPre) clientPre.textContent = c.code;
+    if(clientFile) clientFile.textContent = c.file;
+  }
+  installTabs.forEach(function(t){ t.addEventListener('click', function(){ selectClient(t.getAttribute('data-client')); }); });
+  var cfgBtn = document.querySelector('.js-copy-config');
+  if(cfgBtn && clientPre){
+    var cfgLab = cfgBtn.querySelector('.copy-label'); if(cfgLab) cfgBtn.setAttribute('data-label', cfgLab.textContent);
+    var cfgTimer = 0;
+    cfgBtn.addEventListener('click', function(){
+      var txt = clientPre.textContent || '';
+      Promise.resolve(copyText(txt)).then(function(res){
+        var ok = res !== false;
+        cfgBtn.classList.toggle('copied', ok);
+        if(cfgLab) cfgLab.textContent = ok ? 'Copied' : 'Press ⌘/Ctrl+C';
+        if(live) live.textContent = ok ? 'MCP config copied to clipboard.' : 'Copy was blocked — select the config text and copy manually.';
+        clearTimeout(cfgTimer);
+        cfgTimer = setTimeout(function(){ cfgBtn.classList.remove('copied'); if(cfgLab) cfgLab.textContent = cfgBtn.getAttribute('data-label') || 'Copy config'; }, 2000);
+      });
+    });
+  }
+
+  // subtle scroll reveal (content stays visible without JS or with reduced motion)
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if(!reduce && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -36px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

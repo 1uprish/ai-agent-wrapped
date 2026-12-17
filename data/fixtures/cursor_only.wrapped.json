@@ -1,0 +1,238 @@
+{
+  "meta": {
+    "title": "AI Agent Wrapped 2026",
+    "year": 2026,
+    "generated_at": "2026-12-17T04:10:04Z",
+    "snapshot_date": null,
+    "timezone": "UTC",
+    "tools": [],
+    "tool_labels": {},
+    "tool_colors": {},
+    "tool_commands": {},
+    "detected": [
+      {
+        "id": "cursor",
+        "label": "Cursor",
+        "status": "detected_no_usage",
+        "has_tokens": false,
+        "path": "/private/var/folders/vg/khrl74yx483gpg_5mbt_dmyw0000gn/T/opencode/fh_cursor/.cursor/ai-tracking/ai-code-tracking.db",
+        "note": "Cursor files found (2 agent transcript file(s), 3 scored commits), but Cursor does not write token counters to these local files. Export usage from Cursor and import it to include it."
+      }
+    ]
+  },
+  "totals": {
+    "tokens": 0,
+    "sessions": 0,
+    "active_months": 0,
+    "active_days": 0,
+    "date_range": [
+      null,
+      null
+    ],
+    "span_days": null,
+    "by_tool": {},
+    "breakdown_known_tools": null,
+    "logged_cost_usd": null,
+    "cost": null,
+    "pricing": {
+      "price_per_million_usd": 3.0,
+      "currency_code": null,
+      "currency_symbol": "",
+      "currency_rate": null
+    }
+  },
+  "months": [
+    {
+      "month": "2026-01",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-02",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-03",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-04",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-05",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-06",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-07",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-08",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-09",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-10",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-11",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    },
+    {
+      "month": "2026-12",
+      "active": false,
+      "tokens": 0,
+      "sessions": 0,
+      "share_of_year_pct": 0.0,
+      "active_days": 0,
+      "by_tool": {},
+      "projects": [],
+      "models": [],
+      "cost_usd": null
+    }
+  ],
+  "leaderboards": {
+    "top_projects": [],
+    "top_models": [],
+    "peak_month": null,
+    "second_month": null,
+    "busiest_day": null,
+    "active_days": 0,
+    "longest_streak": {
+      "days": 0,
+      "start": null,
+      "end": null
+    },
+    "biggest_session": null,
+    "month_wins_by_tool": {}
+  },
+  "days": {},
+  "days_by_tool": {},
+  "days_meta": {
+    "year": 2026,
+    "days_recorded": 0,
+    "total_tokens": 0,
+    "first_day": null,
+    "last_day": null,
+    "by_tool": {}
+  },
+  "first_activity": null,
+  "last_activity": null,
+  "session_span": null,
+  "subagents": null,
+  "coverage": {
+    "tools_with_usage": [],
+    "detected_no_usage": [
+      "cursor"
+    ],
+    "field_coverage": {},
+    "notes": [
+      "Cursor files found (2 agent transcript file(s), 3 scored commits), but Cursor does not write token counters to these local files. Export usage from Cursor and import it to include it."
+    ]
+  },
+  "data_quality": {
+    "notes": [
+      "Cursor files found (2 agent transcript file(s), 3 scored commits), but Cursor does not write token counters to these local files. Export usage from Cursor and import it to include it."
+    ]
+  },
+  "persona": {
+    "traits": [],
+    "top": null
+  }
+}

@@ -1,0 +1,20 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>What your tokens were worth</span></p>
+      <div class="dc-mid pt">
+        <div class="pt-val">
+          <div class="pt-val-head"><span class="pt-k">At API list price</span><span class="pt-math">{{ v.math_label }}</span></div>
+          <div class="pt-usd{% if v.usd_long %} long{% endif %}">{{ v.usd }}</div>
+          {% if v.local %}<div class="pt-inr{% if v.local.long %} long{% endif %}"><span>≈</span>{{ v.local.text }}</div><div class="pt-rate">{{ v.local.rate_text }}</div>{% endif %}
+        </div>
+        <div class="pt-buy-wrap">
+          <button type="button" class="pt-buy" id="ptBuy" aria-label="{{ v.first_aria }}">
+            <span class="pt-buy-head"><span class="pt-k">What that could've bought</span><span class="pt-idx" id="ptIdx">01 / {{ "%02d"|format(v.basket|length) }}</span></span>
+            <span class="pt-item" id="ptItem">
+              <span class="pt-ico" id="ptIco" aria-hidden="true"></span>
+              <span class="pt-txt"><b id="ptWhat">{{ v.first.label }}</b><em id="ptHow">{{ v.first.how }}</em></span>
+            </span>
+            <span class="pt-dots" id="ptDots" aria-hidden="true">{% for it in v.basket %}<i{% if loop.first %} class="on"{% endif %}></i>{% endfor %}</span>
+          </button>
+        </div>
+        <p class="pt-foot">{{ v.foot_html|safe }}</p>
+      </div>
+      <span class="hint-pill">{{ v.hint }}</span>

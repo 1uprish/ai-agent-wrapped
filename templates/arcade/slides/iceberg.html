@@ -1,0 +1,10 @@
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>A small confession</span></p>
+      <div class="dc-mid ice">
+        <div class="ice-scene" id="iceScene" role="img" aria-label="{{ v.aria_label }}">
+          <canvas class="ice-top" id="iceTop" width="96" height="38" aria-hidden="true"></canvas>
+          <div class="ice-mass-wrap" aria-hidden="true"><canvas class="ice-mass" id="iceMass" width="96" height="80"></canvas></div>
+          <div class="ice-callout"><span class="ice-k">Fresh</span><b>{{ v.fresh_pct }}</b><span class="ice-c">input, output &amp; reasoning</span></div>
+          <div class="ice-label"><div class="ice-pct">{{ v.cache_pct }}</div><div class="ice-word">cache reads</div><p class="ice-sub">your own context, read back to the model</p></div>
+        </div>
+        <p class="ice-scope">{{ v.scope_html|safe }}</p>
+      </div>
