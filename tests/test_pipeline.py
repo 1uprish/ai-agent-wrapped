@@ -104,6 +104,9 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn("starts in", page)
         self.assertNotIn("tm-truth", page)
         self.assertIn('id="yipStreakTip"', page)
+        # exported cards mirror current slides (Neon Skyline etc.) instead of stale generic layouts
+        self.assertIn("TOWER HEIGHT = TOKENS", page)
+        self.assertNotIn("OF EVERYTHING YOU RAN", page)
         self.assertNotIn("yip-band-tag", page)
         self.assertNotIn("yip-bandrow", page)
         self.assertNotIn("days in a row", page)
