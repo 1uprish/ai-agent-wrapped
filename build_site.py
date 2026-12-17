@@ -17,24 +17,6 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
 
-HOSHI_ROWS = [
-    "...............",
-    ".p.............",
-    ".......X.......",
-    "......XXX......",
-    "......XXX......",
-    "...XXXXXXXXX...",
-    "..XXXXXXXXXXX..",
-    "..XXXXXXXXXXX..",
-    "...XXXXXXXXX...",
-    "....XoXXXoX....",
-    "....XXaaaXX....",
-    ".....XXXXX.....",
-    "......XXX......",
-    "..s............",
-    "...............",
-]
-HOSHI_PALETTE = {"X": "#ffe7a3", "o": "#2a1e3f", "a": "#ff9ecb", "p": "#ffb7d9", "s": "#8be4ff"}
 BRAND_ROWS = ["..X..", ".XXX.", "XXXXX", ".XXX.", "..X.."]
 BRAND_PALETTE = {"X": "#d8ff3e"}
 
@@ -57,10 +39,6 @@ def pixel_svg(rows, palette):
 
 def brand_svg():
     return pixel_svg(BRAND_ROWS, BRAND_PALETTE)
-
-
-def hoshi_svg():
-    return pixel_svg(HOSHI_ROWS, HOSHI_PALETTE)
 
 
 PATTERNS = [
@@ -129,7 +107,7 @@ def render_site():
     deck_path = ROOT / "arcade-wrapped.html"
     deck_ready = deck_path.exists() and 'id="slide-cover"' in deck_path.read_text(encoding="utf-8", errors="ignore")
     return env().get_template("site/index.html").render(
-        prompt=prompt, chars=f"{len(prompt):,}", font_css=font_css(), brand_svg=brand_svg(), hoshi_svg=hoshi_svg(),
+        prompt=prompt, chars=f"{len(prompt):,}", font_css=font_css(), brand_svg=brand_svg(),
         deck_ready=deck_ready,
         deck_src="arcade-wrapped.html" if deck_ready else "builds/multitool.html",
         deck_label="YOUR_DECK" if deck_ready else "SAMPLE_DECK",
@@ -149,7 +127,7 @@ def render_leaderboard():
     entries_json = json.dumps(entries, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     return env().get_template("site/leaderboard.html").render(
         board=data, entries=entries, entries_json=entries_json, count=len(entries),
-        top=entries[0] if entries else None, font_css=font_css(), brand_svg=brand_svg(), hoshi_svg=hoshi_svg(),
+        top=entries[0] if entries else None, font_css=font_css(), brand_svg=brand_svg(),
     )
 
 

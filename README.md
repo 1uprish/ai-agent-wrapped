@@ -68,3 +68,9 @@ Everything runs on your machine. Network calls exist only for: fetching this pro
 ## Hosting
 
 See **[DEPLOY.md](DEPLOY.md)**. All free tiers: static site on GitHub Pages/Cloudflare Pages/Vercel/Netlify, live leaderboard via Cloudflare Pages Functions + Workers KV.
+
+## License & credits
+
+- Original code, copy, pixel art and layout: **MIT** (see [LICENSE](LICENSE)).
+- Pixel display font embedded for accent labels: **Geist Pixel** by The Geist Project Authors (Vercel), used under the **SIL Open Font License 1.1** — license text in [licenses/Geist-OFL.txt](licenses/Geist-OFL.txt); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- No third-party logos, brand assets, copy, templates or code are included. All sample decks and fixture data are synthetic, generated in this repo.

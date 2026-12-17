@@ -1,11 +1,11 @@
 # AI Agent Wrapped — the prompt people paste
 
-Open **Claude Code / Codex / Cursor** in this folder and paste everything inside the block below. It builds a personal `arcade-wrapped.html` from the local logs on the machine using the generic pipeline in this repo (nothing is uploaded).
+Copy the prompt from the site (or everything inside the block below) and paste it into any coding agent. It fetches this project to `~/.ai-agent-wrapped` if needed, builds a personal `arcade-wrapped.html` from the local logs on the machine, and opens it in the browser. Nothing is uploaded.
 
 ---
 
 ```text
-Build my personal "AI Agent Wrapped" from the AI coding-agent logs on this machine. Use the real pipeline (do not invent numbers, do not rebuild the UI, do not upload anything, and do not read prompts, message bodies, code or credentials).
+Build my personal "AI Agent Wrapped" from the AI coding-agent logs on this machine. Use the real pipeline (do not invent numbers, do not rewrite the templates or UI, do not upload anything, and do not read prompts, message bodies, code or credentials).
 
 BOOTSTRAP (no questions — just do it)
 - If collect_any.py is not in this folder, work from ~/.ai-agent-wrapped instead:

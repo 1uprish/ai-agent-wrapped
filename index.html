@@ -313,9 +313,9 @@ footer{margin-top:88px;border-top:1.5px solid var(--ink);padding:24px 0 34px}
       <div class="prompt-card">
         <div class="prompt-top">
           <span class="agent-badge">Any agent</span>
-          <span class="prompt-file">prompt.txt · 7,323 chars</span>
+          <span class="prompt-file">prompt.txt · 7,336 chars</span>
         </div>
-        <pre class="prompt-pre" id="promptText" tabindex="0" aria-label="The prompt to copy">Build my personal &#34;AI Agent Wrapped&#34; from the AI coding-agent logs on this machine. Use the real pipeline (do not invent numbers, do not rebuild the UI, do not upload anything, and do not read prompts, message bodies, code or credentials).
+        <pre class="prompt-pre" id="promptText" tabindex="0" aria-label="The prompt to copy">Build my personal &#34;AI Agent Wrapped&#34; from the AI coding-agent logs on this machine. Use the real pipeline (do not invent numbers, do not rewrite the templates or UI, do not upload anything, and do not read prompts, message bodies, code or credentials).
 
 BOOTSTRAP (no questions — just do it)
 - If collect_any.py is not in this folder, work from ~/.ai-agent-wrapped instead:
@@ -481,8 +481,8 @@ LEADERBOARD NAME (optional)
               </div>
               <span class="install-file" id="installFile">Terminal · run once</span>
             </div>
-            <pre class="install-code" id="clientConfig" tabindex="0" aria-label="MCP client configuration">claude mcp add wrapped -- python3 /path/to/iota/mcp_server.py</pre>
-            <p class="install-note">Replace <code>/path/to/iota</code> with this folder, then restart the app.</p>
+            <pre class="install-code" id="clientConfig" tabindex="0" aria-label="MCP client configuration">claude mcp add wrapped -- python3 /path/to/ai-agent-wrapped/mcp_server.py</pre>
+            <p class="install-note">Replace <code>/path/to/ai-agent-wrapped</code> with this folder, then restart the app.</p>
           </div>
         </div>
       </div>
@@ -573,18 +573,18 @@ LEADERBOARD NAME (optional)
   });
 
   // MCP install tabs + copy config
-  var MCP = '{\n  "mcpServers": {\n    "wrapped": {\n      "command": "python3",\n      "args": ["/path/to/iota/mcp_server.py"]\n    }\n  }\n}';
+  var MCP = '{\n  "mcpServers": {\n    "wrapped": {\n      "command": "python3",\n      "args": ["/path/to/ai-agent-wrapped/mcp_server.py"]\n    }\n  }\n}';
   var CFG = {
-    'claude-code': {file: 'Terminal · run once', code: 'claude mcp add wrapped -- python3 /path/to/iota/mcp_server.py'},
-    'codex': {file: '~/.codex/config.toml', code: '[mcp_servers.wrapped]\ncommand = "python3"\nargs = ["/path/to/iota/mcp_server.py"]'},
-    'opencode': {file: 'opencode.json', code: '{\n  "mcp": {\n    "wrapped": {\n      "type": "local",\n      "command": ["python3", "/path/to/iota/mcp_server.py"]\n    }\n  }\n}'},
+    'claude-code': {file: 'Terminal · run once', code: 'claude mcp add wrapped -- python3 /path/to/ai-agent-wrapped/mcp_server.py'},
+    'codex': {file: '~/.codex/config.toml', code: '[mcp_servers.wrapped]\ncommand = "python3"\nargs = ["/path/to/ai-agent-wrapped/mcp_server.py"]'},
+    'opencode': {file: 'opencode.json', code: '{\n  "mcp": {\n    "wrapped": {\n      "type": "local",\n      "command": ["python3", "/path/to/ai-agent-wrapped/mcp_server.py"]\n    }\n  }\n}'},
     'cursor': {file: '.cursor/mcp.json  or  ~/.cursor/mcp.json', code: MCP},
     'claude-desktop': {file: '~/Library/Application Support/Claude/claude_desktop_config.json', code: MCP},
     'windsurf': {file: '~/.codeium/windsurf/mcp_config.json', code: MCP},
     'cline': {file: 'cline_mcp_settings.json', code: MCP},
     'gemini-cli': {file: '~/.gemini/settings.json', code: MCP},
-    'vscode': {file: '.vscode/mcp.json', code: '{\n  "servers": {\n    "wrapped": {\n      "type": "stdio",\n      "command": "python3",\n      "args": ["/path/to/iota/mcp_server.py"]\n    }\n  }\n}'},
-    'zed': {file: '~/.config/zed/settings.json', code: '{\n  "context_servers": {\n    "wrapped": {\n      "command": {\n        "path": "python3",\n        "args": ["/path/to/iota/mcp_server.py"]\n      }\n    }\n  }\n}'}
+    'vscode': {file: '.vscode/mcp.json', code: '{\n  "servers": {\n    "wrapped": {\n      "type": "stdio",\n      "command": "python3",\n      "args": ["/path/to/ai-agent-wrapped/mcp_server.py"]\n    }\n  }\n}'},
+    'zed': {file: '~/.config/zed/settings.json', code: '{\n  "context_servers": {\n    "wrapped": {\n      "command": {\n        "path": "python3",\n        "args": ["/path/to/ai-agent-wrapped/mcp_server.py"]\n      }\n    }\n  }\n}'}
   };
   var clientPre = document.getElementById('clientConfig');
   var clientFile = document.getElementById('installFile');
