@@ -296,8 +296,10 @@ class MusicTests(unittest.TestCase):
     def test_interaction_music_is_embedded_opt_in(self):
         page, ids = render_html(load_fixture("full_example"))
         self.assertIn('id="musicBtn"', page)
-        self.assertIn('aria-pressed="true"', page)
-        self.assertIn("Turn interaction music off", page)
+        self.assertIn('id="musicBtn"', page)
+        self.assertIn('aria-pressed="false"', page)
+        self.assertIn("Turn interaction music on", page)
+        self.assertIn("enabled = false", page)  # off by default
         self.assertIn('id="bgMusic"', page)
         self.assertIn("data:audio/mp4;base64,", page)
         self.assertIn("wrapped:recording", page)

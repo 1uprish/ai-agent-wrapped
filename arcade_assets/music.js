@@ -1,11 +1,11 @@
 /* interaction music — a generated 30s loop bed + a musical note for every interactive clicker.
-   Armed by default; audio unlocks on the first gesture (browser autoplay rules), and the Music pill mutes/resumes everything. */
+   Off by default; tapping Music turns it on (remembered in localStorage) and audio unlocks on that gesture. */
 (function(){
   var btn = document.getElementById('musicBtn'), audio = document.getElementById('bgMusic');
   if(!btn || !audio) return;
-  var ac = null, enabled = true, started = false, ducked = false, fadeTimer = 0, lastIdx = null, lastNoteAt = 0;
+  var ac = null, enabled = false, started = false, ducked = false, fadeTimer = 0, lastIdx = null, lastNoteAt = 0;
   var MUSIC_VOL = 0.28, STORE_KEY = 'ai-agent-wrapped-music-muted';
-  try{ if(localStorage.getItem(STORE_KEY) === '1') enabled = false; }catch(e){}
+  try{ if(localStorage.getItem(STORE_KEY) === '0') enabled = true; }catch(e){}
   function rememberMuted(){ try{ localStorage.setItem(STORE_KEY, enabled ? '0' : '1'); }catch(e){} }
   var NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51]; // C major pentatonic, two octaves
   var note = 0;
