@@ -81,6 +81,7 @@ h2{margin:0;font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.06;letter-spacing
 @media (hover:hover) and (pointer:fine){.filter:not(.sel):hover{color:var(--ink)}}
 .filter.sel{background:var(--ink);color:var(--paper)}
 .demo-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px;font-size:13px;color:var(--muted)}
+.demo-note[hidden]{display:none}
 .demo-note .pill{font-family:var(--pixel);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--ink);background:var(--lime);border:1px solid var(--ink);padding:4px 8px;white-space:nowrap}
 
 /* podium */
@@ -676,7 +677,7 @@ footer{margin-top:84px;border-top:1.5px solid var(--ink);padding:24px 0 34px}
       var mine = BOARD.filter(function(e){ return e.is_you; });
       BOARD = incoming.concat(mine);
       var dn = document.getElementById('demoNote'); if(dn) dn.hidden = true;
-      var meta = document.getElementById('lbMeta'); if(meta) meta.textContent = BOARD.length + ' players' + (data.updated ? ' · Updated ' + data.updated : '');
+      var meta = document.getElementById('lbMeta'); if(meta) meta.textContent = (BOARD.length === 1 ? '1 player' : BOARD.length + ' players') + (data.updated ? ' · Updated ' + data.updated : '');
       renderBoard();
     }).catch(function(){});
   }
