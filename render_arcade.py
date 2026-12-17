@@ -590,7 +590,7 @@ def build_iceberg(d, X):
         names = [bt[x]["label"] for x in unknown]
         scope += f" {esc(list_names(names))} {'reports' if len(names) == 1 else 'report'} one total, no split."
     aria = f"Pixel-art iceberg: a small lime-lit tip above the waterline is {fmt_pct(fresh_pct)} fresh input, output and reasoning; the huge submerged mass is {fmt_pct(cache_pct)} cache reads, your own context read back to the model."
-    return slide("slide-iceberg", "The iceberg", "iceberg", {"fresh_pct": fmt_pct(fresh_pct), "cache_pct": fmt_pct(cache_pct), "scope_html": Markup(scope), "aria_label": aria})
+    return slide("slide-iceberg", "The iceberg", "iceberg", {"fresh_pct": fmt_pct(fresh_pct), "cache_pct": fmt_pct(cache_pct), "scope_html": Markup(scope), "aria_label": aria, "name": display_name(d)})
 
 
 def local_currency(value_usd, pricing):
@@ -667,7 +667,7 @@ def build_price(d, X):
         "math_label": f"{fmt_tok(t['tokens'])} tokens × ${price:g}/M", "usd": usd, "usd_long": len(usd) > 9,
         "local": local, "basket": items, "first": first,
         "first_aria": f"What that money could have bought: {first['label']}, {first['how']}. Tap for the next idea.",
-        "foot_html": Markup(foot), "hint": "Auto-rotating · tap the panel to skip" if len(items) > 1 else "What that could’ve bought",
+        "foot_html": Markup(foot), "hint": "Tap the panel for the next idea" if len(items) > 1 else "What that could’ve bought",
     })
 
 

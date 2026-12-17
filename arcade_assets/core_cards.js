@@ -48,7 +48,7 @@
       toolEls.forEach(function(el){ fmtTool(el, parseFloat(el.dataset.total)); });
       if(fill) fill.style.transform = 'scaleX(1)';
       card.classList.add('done');
-      if(hint) hint.textContent = 'Tap to count again from zero';
+      if(hint) hint.textContent = 'Tap to watch it count again';
       ariaDone(true);
       try{ document.dispatchEvent(new CustomEvent('wrapped:done')); }catch(e){}
       if(!reduce){
@@ -79,7 +79,7 @@
       num.textContent = fmtN(0); fitNum();
       setToolVals(0);
       if(fill) fill.style.transform = 'scaleX(0)';
-      if(hint) hint.textContent = reduce ? 'Tap to count again from zero' : 'Counting up from zero…';
+      if(hint) hint.textContent = reduce ? 'Tap to watch it count again' : 'Counting up from zero…';
       if(reduce){ setFinal(); return; }
       raf = requestAnimationFrame(frame);
     }

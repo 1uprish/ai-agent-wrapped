@@ -365,10 +365,13 @@
       var sy = 212, sh = CW * 76 / 120;
       drawCanvasArt(ctx, scene, L, sy, CW, sh, 26, 'rgba(157,140,255,.28)', 'rgba(255,95,178,.2)');
       var y = sy + sh + 112;
-      var name = txt(slide, '.cover-hey b');
-      if(name){
+      var heyEl = slide.querySelector('.cover-hey');
+      if(heyEl){
+        var hb = heyEl.querySelector('b');
+        var pre = hb && hb.previousSibling ? hb.previousSibling.textContent : 'hey ';
+        var post = hb && hb.nextSibling ? hb.nextSibling.textContent : '.';
         ctx.font = '400 52px ' + PIX;
-        drawParts(ctx, [{ text: 'hey, ', color: FG }, { text: name, color: key }, { text: '.', color: FG }], 540, y, 'center');
+        drawParts(ctx, [{ text: pre, color: FG }, { text: hb ? norm(hb.textContent) : '', color: key }, { text: post, color: FG }], 540, y, 'center');
         y += 134;
       }
       var tsize = fitSize('your year in', 132, CW);

@@ -413,7 +413,8 @@ class CollectorTests(unittest.TestCase):
         self.assertIn("hey, <b>Maya</b>.", page3)
         self.assertIn("\"name\":\"Maya\"", page3)  # clip intro + summary picture payload
         plain, _ = render_html(d2)
-        self.assertNotIn('<p class="cover-hey">', plain)
+        self.assertIn("hey <b>there</b>.", plain)  # friendly fallback greeting when no name is set
+        self.assertNotIn("hey, <b>", plain)
 
     def test_default_year_falls_back_to_latest_active_year(self):
         import datetime as _dt
