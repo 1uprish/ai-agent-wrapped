@@ -28,7 +28,7 @@ python3 -m unittest discover -s tests -v     # 46 guard-rail tests
 Open `arcade-wrapped.html` (deck) or `index.html` (landing + live sample/your deck).
 
 - **Local ledgers read automatically:** Claude Code (`~/.claude/projects`), Codex (`~/.codex/state_5.sqlite`), OpenCode (`~/.local/share/opencode/opencode.db`). Other tools (Cursor, Copilot, Windsurf, Cline, Aider, Amp, Gemini CLI, …) can be added by dropping export JSON in `data/imports/` — format in `PROMPT.md`.
-- **Metadata only:** token counts, timestamps, models and project paths. Never prompt text, message bodies, code or secrets. Shared assets omit project/session names and prompts.
+- **Metadata only:** token counts, timestamps, models and project paths. Never prompt text, message bodies, code or secrets. Shared assets omit prompts, project names and session titles. The optional display name (first name) appears as a greeting on the cover, clip and picture when provided.
 - **Any year / currency:** current year by default (`--year`); local currency auto-detected offline from timezone/locale (`--country`, `--currency-code`, `--currency-rate` to override).
 
 ## What's in the box

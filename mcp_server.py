@@ -391,7 +391,7 @@ TOOLS = [
             "properties": {
                 "year": {"type": "integer", "minimum": 2000, "maximum": 2100, "description": "Year to wrap (defaults to current UTC year)."},
                 "country": {"type": "string", "description": "2-letter ISO country code (e.g. IN); default auto-detects from timezone/locale."},
-                "player_name": {"type": "string", "maxLength": 32, "description": "Optional leaderboard display name/handle (stored as player.name; ask the user, never infer from logs)."},
+                "player_name": {"type": "string", "maxLength": 32, "description": "Optional display name (stored as player.name; first name is shown on the wrapped cover/clip/picture and prefills the leaderboard; never infer from logs)."},
                 "no_auto_currency": {"type": "boolean", "description": "Skip auto currency detection and stay USD-only."},
                 "currency_code": {"type": "string", "description": "3-letter currency override (e.g. EUR)."},
                 "currency_symbol": {"type": "string", "description": "Currency symbol override (e.g. €)."},
@@ -430,7 +430,7 @@ TOOLS = [
             "properties": {
                 "year": {"type": "integer", "minimum": 2000, "maximum": 2100, "description": "Year to wrap (defaults to current UTC year)."},
                 "country": {"type": "string", "description": "2-letter ISO country code (e.g. IN, US, DE)."},
-                "player_name": {"type": "string", "maxLength": 32, "description": "Optional leaderboard display name/handle (stored as player.name; ask the user, never infer from logs)."},
+                "player_name": {"type": "string", "maxLength": 32, "description": "Optional display name (stored as player.name; first name is shown on the wrapped cover/clip/picture and prefills the leaderboard; never infer from logs)."},
                 "no_auto_currency": {"type": "boolean", "description": "Stay USD-only."},
                 "currency_code": {"type": "string", "description": "3-letter currency code override."},
                 "currency_symbol": {"type": "string", "description": "Currency symbol override."},

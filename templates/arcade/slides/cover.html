@@ -2,6 +2,7 @@
         <div class="cover-scene">
           <canvas class="cover-sunset" id="sunset" width="120" height="76" role="img" aria-label="Pixel-art neon sunset: a lime-to-pink sun over mountains and a shimmering sea"></canvas>
         </div>
+        {% if v.name %}<p class="cover-hey">hey, <b>{{ v.name }}</b>.</p>{% endif %}
         <h1 class="cover-title">
           <span class="ct-line ct-l1"><span class="ct-w cw1">your</span> <span class="ct-w cw2">year</span> <span class="ct-w cw3">in</span></span>
           <span class="ct-line ct-l2"><span class="ct-w ct-ai grad">AI.</span><span class="ct-cursor" aria-hidden="true"></span></span>

@@ -170,7 +170,7 @@ class ShareTests(unittest.TestCase):
         self.assertIn("Go on,", page)
         self.assertIn("brag a little.", page)
         self.assertIn("share-sheet", page)
-        self.assertIn("no prompts, names or titles", page)
+        self.assertIn("no prompts, projects or titles", page)
         # the tray is just the segmented control + CTA + status; no chapter grid
         self.assertNotIn('id="reelChapters"', page)
         self.assertNotIn('id="cardChips"', page)
@@ -359,13 +359,20 @@ class CollectorTests(unittest.TestCase):
             p.write_text(json.dumps({"tool": "acme", "label": "Acme Agent", "sessions": sessions}))
             d = collect_any.build(2026, [str(p)], {"player_name": "  pixel_me  \n"}, probe=False, builtins=False)
             d2 = collect_any.build(2026, [str(p)], {"player_name": "   "}, probe=False, builtins=False)
+            d3 = collect_any.build(2026, [str(p)], {"player_name": "Maya Lopez"}, probe=False, builtins=False)
         self.assertEqual(d["player"]["name"], "pixel_me")
         self.assertNotIn("player", d2)
         self.assertEqual(collect_any.clean_player_name("x" * 100), "x" * 32)
         home_meta = json.loads((ROOT / "data" / "fixtures" / "full_example.wrapped.json").read_text())
         self.assertNotIn("player", home_meta)
-        page, _ = render_html(d)
-        self.assertIn("slide-cover", page)
+        page, ids = render_html(d)
+        self.assertIn("slide-cover", ids)
+        self.assertIn("hey, <b>Pixel_me</b>.", page)  # first name greets the cover
+        page3, _ = render_html(d3)
+        self.assertIn("hey, <b>Maya</b>.", page3)
+        self.assertIn("\"name\":\"Maya\"", page3)  # clip intro + summary picture payload
+        plain, _ = render_html(d2)
+        self.assertNotIn('<p class="cover-hey">', plain)
 
     def test_import_adapter_derives_capabilities(self):
 

@@ -13,7 +13,8 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 html{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-body{background:#020308;color:var(--ink);font-family:var(--sans);display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+html{background:#000}
+body{background:#000;color:var(--ink);font-family:var(--sans);display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
 canvas#bgStars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button,a{touch-action:manipulation}
@@ -77,6 +78,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .cover-inner{align-items:center;text-align:center;justify-content:center}
 .cover-scene{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#07061a;margin:0 0 20px;box-shadow:0 0 0 1px #261c4d,0 22px 48px rgba(0,0,0,.45),0 0 56px rgba(255,95,178,.16)}
 .cover-sunset{display:block;width:100%;aspect-ratio:120/76;height:auto;image-rendering:pixelated;-webkit-image-rendering:pixelated}
+.cover-hey{font-family:var(--pixel);font-size:clamp(1.05rem,4.8cqw,1.32rem);line-height:1;letter-spacing:-.01em;color:var(--ink);margin:0 0 10px;font-weight:400;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cover-hey b{color:var(--lime);font-weight:400}
 .cover-title{font-family:var(--pixel);font-size:clamp(3rem,15cqw,4.4rem);line-height:.93;letter-spacing:-.03em;margin:0 0 .7rem;font-weight:400}
 .ct-line{display:block;white-space:nowrap}
 .ct-l2{display:flex;align-items:flex-end;justify-content:center}
@@ -463,6 +466,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #slide-cover .cw2{transition-delay:155ms}
 #slide-cover .cw3{transition-delay:200ms}
 #slide-cover .ct-ai{transition-delay:270ms}
+#slide-cover .cover-hey{opacity:0;transform:translateY(8px);transition:opacity 280ms var(--ease-out) 60ms,transform 320ms var(--ease-out) 60ms}
+#slide-cover.in .cover-hey{opacity:1;transform:none}
 #slide-cover .cover-sub{opacity:0;transform:translateY(8px);transition:opacity 300ms var(--ease-out) 330ms,transform 340ms var(--ease-out) 330ms}
 #slide-cover.in .cover-sub{opacity:1;transform:none}
 #slide-cover .cover-meta span{opacity:0;transform:translateY(8px);transition:opacity 280ms var(--ease-out),transform 320ms var(--ease-out)}
@@ -684,7 +689,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @media (max-width:360px){.outro-body{gap:11px}.reel-wrap{width:clamp(112px,36cqw,132px)}.outro-copy{font-size:.74rem;line-height:1.45}.outro-side{gap:.4rem}.share-btn{min-height:46px;font-size:.68rem}.share-status{font-size:.45rem}.reel-ch{padding:0 7px;gap:4px;font-size:.56rem;height:33px}.reel-foot-head{font-size:.44rem}.reel-meta{font-size:.42rem}}
 @media (prefers-reduced-motion:reduce){
   .track{transition:none!important}
-  .slide .eyebrow,#slide-cover .cover-scene,#slide-cover .ct-w,#slide-cover .cover-sub,#slide-cover .cover-meta span,#slide-cover .cover-cta,#slide-odometer .odo,#slide-odometer .odo-sub,#slide-odometer .od-panel,#slide-odometer .od-tool,#slide-firstprompt .term,.relay .tm,.relay-split,.relay-legend,.relay-track i,.proj-head,.proj-row,.rc,.hours-quiz .hbtn,#slide-corp .cal-panel,#slide-corp .corp-num,#slide-corp .corp-cap,#slide-corp .corp-toggle,#slide-corp .corp-foot,#slide-corp .corp-legend,.persona .verdict,.persona .psub,.pr-score,.pr-head,.pr-grid,.persona .stamp,.ny .big,.ny-day,.ny-note,.ny-days i,#slide-share .h2-serif,#slide-share .outro-body,#slide-share .reel-foot{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
+  .slide .eyebrow,#slide-cover .cover-scene,#slide-cover .cover-hey,#slide-cover .ct-w,#slide-cover .cover-sub,#slide-cover .cover-meta span,#slide-cover .cover-cta,#slide-odometer .odo,#slide-odometer .odo-sub,#slide-odometer .od-panel,#slide-odometer .od-tool,#slide-firstprompt .term,.relay .tm,.relay-split,.relay-legend,.relay-track i,.proj-head,.proj-row,.rc,.hours-quiz .hbtn,#slide-corp .cal-panel,#slide-corp .corp-num,#slide-corp .corp-cap,#slide-corp .corp-toggle,#slide-corp .corp-foot,#slide-corp .corp-legend,.persona .verdict,.persona .psub,.pr-score,.pr-head,.pr-grid,.persona .stamp,.ny .big,.ny-day,.ny-note,.ny-days i,#slide-share .h2-serif,#slide-share .outro-body,#slide-share .reel-foot{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
   #slide-price .pt-val,#slide-price .pt-buy-wrap,#slide-price .pt-foot{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
   #slide-price .pt-buy:active{transform:none}
   .hours-ask,.reveal-box,.tm,.twr-body,.reign-tag,.reign-bar,.mlab,.sky-read,#slide-chat .gc-win,#slide-chat .gc-row,#slide-chat .gc-sys,#slide-chat .gc-typing,#slide-chat .gc-note,#slide-iceberg .ice-top,#slide-iceberg .ice-mass,#slide-iceberg .ice-callout,#slide-iceberg .ice-label,#slide-iceberg .ice-scope{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}

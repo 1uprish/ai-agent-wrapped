@@ -17,9 +17,9 @@ LOCALE & CURRENCY
 - Never guess my country from my name, prompts or log contents. If I explicitly ask for a currency or USD only, honor that.
 - Rates in config/countries.json are approximate as of its `rates_as_of` date and are labeled approximate in the deck. If I give you a current rate or ask for currency precision, pass `--currency-rate` with that rate.
 
-LEADERBOARD NAME (optional)
-- Do not ask me questions before showing the deck. If I give a display name / handle, pass it as `--player-name "<handle>"` to collect_any.py (MCP: `player_name`). Never infer it from logs, prompts, file paths or my real identity.
-- It is stored as `player.name` in data/wrapped.json and only prefills the leaderboard score card / post form — never shown on the shared deck, clip or picture.
+DISPLAY NAME (optional, never block the deck for it)
+- If I gave a name or handle, use it. Otherwise detect my name locally: `git config user.name` (first name), or my OS full name (macOS `id -F`, Linux `getent passwd "$(whoami)"`, Windows `%USERNAME%`). Never infer it from logs, prompts, file paths or prompt contents. If none is found, skip it.
+- Pass it as `--player-name "<name>"` to collect_any.py (MCP: `player_name`). It is stored as `player.name`; the first name is shown on the cover, clip and picture (e.g. "hey, maya.") and prefills the leaderboard score card / post form.
 
 1. INSTALL
    python3 -m pip install -r requirements.txt
@@ -41,7 +41,7 @@ LEADERBOARD NAME (optional)
    - meta.tools / meta.tool_labels / meta.tool_colors — the tools that actually had token data and were included
    - meta.detected — tools found on disk with no local token counters (e.g. Cursor, GitHub Copilot)
    - meta.reader_errors — if non-empty, a built-in ledger failed to open; report that warning instead of silently treating the tool as unused
-   - player.name — optional leaderboard display name/handle (if I gave one); it should never appear in shared assets
+   - player.name — optional display name (first name shown on the cover, clip and picture; also prefills the leaderboard)
    - meta.personalization + totals.pricing — detected country, timezone, currency code/symbol/rate and whether it came from timezone, locale, manual flag or none (if source/default is wrong, re-run with --country XX)
    - totals.tokens, totals.sessions (token-bearing sessions), totals.active_days (token-bearing days), totals.active_months, totals.cost, totals.breakdown_known_tools, session_span, subagents, persona.traits
    Report these back to me briefly before/after rendering. Never hide a detected tool that was left out; tell me how to export and import it.
@@ -60,7 +60,7 @@ LEADERBOARD NAME (optional)
 7. REPORT BACK (short)
    - Total tokens, sessions, active days/months, list price value if shown (USD + local currency when configured)
    - Detected country + currency and how it was chosen (timezone / locale / override), so I can correct it
-   - Leaderboard display name if provided (saved as player.name)
+   - Display name used on the wrapped / leaderboard (saved as player.name)
    - Tools included, tools detected but not included (and the one-line import hint for each)
    - Cards rendered (and cards dropped because the data does not exist)
    - Any reader warnings (meta.reader_errors) or empty/missing ledgers

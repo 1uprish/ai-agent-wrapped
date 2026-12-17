@@ -631,7 +631,7 @@ def _pricing_from_settings(settings):
 
 
 def clean_player_name(value):
-    """Optional leaderboard display name/handle: trim, strip control chars, cap at 32 chars."""
+    """Optional display name: trim, strip control chars, cap at 32 chars."""
     if value is None:
         return None
     s = re.sub(r"[\x00-\x1f\x7f]+", " ", str(value))
@@ -1262,7 +1262,7 @@ def main():
     ap.add_argument("--no-probe", action="store_true", help="do not probe detected-but-unsupported tools")
     ap.add_argument("--no-builtins", action="store_true", help="skip built-in Claude Code / Codex / OpenCode readers (use with --import)")
     ap.add_argument("--price-per-million", type=float, default=DEFAULT_PRICE_PER_M, help="reference API price per 1M tokens for the Price Tag card (USD)")
-    ap.add_argument("--player-name", default=None, help="optional leaderboard display name/handle (stored as player.name for the score card; never used in shared assets)")
+    ap.add_argument("--player-name", default=None, help="optional display name (stored as player.name; first name shown on the wrapped cover/clip/picture and prefills the leaderboard)")
     ap.add_argument("--country", default=None, help="ISO country code to personalize currency (e.g. IN, DE, JP); auto-detected when omitted")
     ap.add_argument("--no-auto-currency", action="store_true", help="skip locale/timezone currency detection and stay USD-only")
     ap.add_argument("--currency-code", default=None, help="override local currency code, e.g. EUR")

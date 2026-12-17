@@ -160,6 +160,20 @@ def tool_fmt_parts(n):
     return 1, 0, ""
 
 
+def display_name(d):
+    """First name from player.name (trimmed, printable, single token) for the cover / reel / picture."""
+    raw = str(((d.get("player") or {}).get("name") or "")).strip()
+    if not raw:
+        return ""
+    raw = re.sub(r"[\x00-\x1f\x7f]+", " ", raw)
+    raw = re.sub(r"\s+", " ", raw).strip(" \t")
+    first = raw.split(" ")[0].strip(".,;:!?\"'()[]{}")
+    if not first:
+        return ""
+    first = first[:16]
+    return first[:1].upper() + first[1:]
+
+
 def slide(sid, title, template, view, cover=False):
     return {"id": sid, "title": title, "template": f"slides/{template}.html", "view": view, "cover": cover}
 
@@ -169,6 +183,7 @@ def build_cover(d, X):
     t = d["totals"]
     labels = [t["by_tool"][tid]["label"] for tid in tool_order(d)]
     return slide("slide-cover", "Cover", "cover", {
+        "name": display_name(d),
         "tokens_label": fmt_tok(t["tokens"]),
         "tool_phrase": "with" if len(labels) == 1 else "across",
         "tools_text": list_names(labels),
@@ -769,6 +784,7 @@ def leaderboard_api_base():
 def build_share(d, X):
     t, lb, bt = d["totals"], d["leaderboards"], d["totals"]["by_tool"]
     ids, year = tool_order(d), d["meta"]["year"]
+    dn = display_name(d)
     scenes = []
     st_vals = []
     if t.get("active_days"):
@@ -788,6 +804,7 @@ def build_share(d, X):
     div = 1e12 if unit == "T" else 1e9 if unit == "B" else 1e6 if unit == "M" else 1e3 if unit == "K" else 1
     dec = 2 if unit in ("T", "B", "K") else (1 if unit == "M" else 0)
     scenes.append({"kind": "intro", "label": "Intro", "chapter": "Intro", "data": {
+        "name": dn,
         "target": round(val / div, 2), "dec": dec, "unit": unit, "big": fmt_tok(val),
         "sub": f"{sessions_label(t['sessions'])} · {t['active_months']} active {plural(t['active_months'], 'month')}",
         "stats": st_vals[:3]}})
@@ -896,6 +913,7 @@ def build_share(d, X):
         rest_pct = sum(bt[x]["share_pct"] for x in rest)
         sum_tools.append({"name": f"+{len(rest)} more", "val": fmt_tok(sum(bt[x]["tokens"] for x in rest)), "pct": fmt_pct(rest_pct), "color": "#8a8da0", "share": rest_pct / 100.0})
     X["reel"]["summary"] = {
+        "name": dn,
         "money": money_usd, "local": money_local or "", "tagline": "worth of AI at API list prices.",
         "tokens": fmt_tok(t["tokens"]),
         "sub": f"{fmt_tok(t['tokens'])} tokens · {sessions_label(t['sessions'])} · {fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')}",

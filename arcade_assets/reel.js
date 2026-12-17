@@ -95,6 +95,7 @@
     intro: function(ctx, u, A, d){
       var L=REEL.L, R=REEL.R, FG=REEL.FG, PIX=REEL.PIX, MONO=REEL.MONO;
       ctx.globalAlpha = A; ctx.textAlign = 'left';
+      if(d.name){ var hs = fitPix(ctx, 'hey, ' + d.name + '.', 46, R - L, '400'); ctx.fillStyle = REEL.LIME; ctx.font = '400 ' + hs + 'px ' + PIX; ctx.fillText('hey, ' + d.name + '.', L - 4, 288); }
       ctx.font = '400 146px ' + PIX; ctx.fillStyle = FG; ctx.fillText('your year', L - 6, 470);
       var tg = ctx.createLinearGradient(L, 0, L + 560, 0); tg.addColorStop(0, REEL.VIOLET); tg.addColorStop(.55, '#ff6fb2'); tg.addColorStop(1, REEL.CYAN);
       ctx.fillStyle = tg; ctx.fillText('in AI.', L - 6, 634);
@@ -266,7 +267,7 @@
     // masthead
     ctx.fillStyle = REEL.LIME; ctx.fillRect(L, 88, 58, 6);
     ctx.fillStyle = hexA(FG, .6); ctx.font = '700 26px ' + MONO; tracked(ctx, 'AI AGENT WRAPPED · ' + META.year, L, 142, 2.2);
-    ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .46); ctx.font = '700 26px ' + MONO; ctx.fillText('YEAR IN REVIEW', R, 142); ctx.textAlign = 'left';
+    ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .46); ctx.font = '700 26px ' + MONO; ctx.fillText(S.name ? (String(S.name).toUpperCase() + "'S YEAR") : 'YEAR IN REVIEW', R, 142); ctx.textAlign = 'left';
     // flex hero: the list-price value of the year
     ctx.fillStyle = REEL.LIME; ctx.font = '700 31px ' + MONO; tracked(ctx, 'THIS YEAR I RAN', L, 306, 4.2);
     var ms = fitPix(ctx, S.money, 208, CW + 6, '400');
@@ -328,8 +329,8 @@
   var previewCanvas = byId('sharePreview');
   var chaptersEl = byId('reelChapters'), tabsEl = byId('shareTabs');
   var shareBtn = byId('shareBtn'), shareBtnLabel = byId('shareBtnLabel'), shareStatus = byId('shareStatus'), shareProg = byId('shareProgress'), shareProgFill = byId('shareProgressFill');
-  var CLIP_STATUS_DEFAULT = '1080×1920 · no prompts, names or titles';
-  var PICTURE_STATUS_DEFAULT = 'PNG 1080×1920 · no prompts, names or titles';
+  var CLIP_STATUS_DEFAULT = '1080×1920 · no prompts, projects or titles';
+  var PICTURE_STATUS_DEFAULT = 'PNG 1080×1920 · no prompts, projects or titles';
   var shareMode = 'clip';
   var previewReady = false, reelT = reduce ? 1.3 : 0.9, reelChapter = -1, reelPending = null, reelForceDraw = false, reelRecording = false, reelLast = null;
   var shareBusy = false, statusTimer = null;

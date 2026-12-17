@@ -212,15 +212,30 @@
       }
     }
     if(monthsEl) monthsEl.innerHTML = monthHtml.join('');
-    // streak band snapped to its week columns
+    // streak band snapped to its week columns (label is clamped inside the plot so it never bleeds past the panel)
     var band = byId('yipBand'), bandTag = byId('yipBandTag');
+    var bandRow = bandTag ? bandTag.parentElement : null;
+    function placeBandTag(){
+      if(!band || !bandTag || !bandRow) return;
+      var rowW = bandRow.clientWidth || 0; if(!rowW) return;
+      var rRect = bandRow.getBoundingClientRect(), bRect = band.getBoundingClientRect();
+      bandTag.style.left = '0px';
+      var tw = bandTag.offsetWidth || 0;
+      var center = (bRect.left - rRect.left) + bRect.width / 2;
+      var left = Math.max(0, Math.min(rowW - tw, center - tw / 2));
+      bandTag.style.left = Math.round(left) + 'px';
+      bandTag.style.transform = 'none';
+    }
     if(STREAK_S && STREAK_E && Y.streakDays >= 2){
       var sFirst = -1, sLast = -1;
       WEEKS.forEach(function(w){ if(w.streak){ if(sFirst < 0) sFirst = w.i; sLast = w.i; } });
       if(sFirst >= 0){
         var bl = (sFirst / W * 100).toFixed(3) + '%', bw = ((sLast - sFirst + 1) / W * 100).toFixed(3) + '%';
-        [band, bandTag].forEach(function(el){ if(el){ el.style.left = bl; el.style.width = bw; } });
-        if(bandTag) bandTag.textContent = Y.streakDays + ' days in a row';
+        if(band){ band.style.left = bl; band.style.width = bw; }
+        if(bandTag){ bandTag.style.width = 'auto'; bandTag.textContent = Y.streakDays + ' days in a row'; }
+        requestAnimationFrame(placeBandTag);
+        window.addEventListener('resize', placeBandTag);
+        if(document.fonts && document.fonts.ready){ document.fonts.ready.then(placeBandTag); }
       }
     } else {
       if(band) band.style.display = 'none';
