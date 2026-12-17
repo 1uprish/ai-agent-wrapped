@@ -343,8 +343,8 @@
   var previewCanvas = byId('sharePreview');
   var chaptersEl = byId('reelChapters'), tabsEl = byId('shareTabs');
   var shareBtn = byId('shareBtn'), shareBtnLabel = byId('shareBtnLabel'), shareStatus = byId('shareStatus'), shareProg = byId('shareProgress'), shareProgFill = byId('shareProgressFill');
-  var CLIP_STATUS_DEFAULT = '1080×1920 · no prompts, projects or titles';
-  var PICTURE_STATUS_DEFAULT = 'PNG 1080×1920 · no prompts, projects or titles';
+  var CLIP_STATUS_DEFAULT = '1080×1920 · no prompts or titles';
+  var PICTURE_STATUS_DEFAULT = 'PNG 1080×1920 · no prompts or titles';
   var shareMode = 'clip';
   var previewReady = false, reelT = reduce ? 1.3 : 0.9, reelChapter = -1, reelPending = null, reelForceDraw = false, reelRecording = false, reelLast = null;
   var shareBusy = false, statusTimer = null;
@@ -644,16 +644,16 @@
       var file = null; try{ file = new File([blob], name, {type:'image/png'}); }catch(e){}
       var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       if(canNative){
-        resetShareBtn(); setShareStatus('Opening share sheet — pick Instagram…');
+        resetShareBtn(); setShareStatus('Opening share sheet · pick Instagram…');
         navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:cap}).then(function(){
-          setShareStatus('Shared. Caption is copied for your post.'); notifyShared();
+          setShareStatus('Shared · caption + link copied.'); notifyShared();
           clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3400);
         }, function(err){
           if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
-          try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it to IG.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
+          try{ downloadBlob(blob, name); setShareStatus('Picture saved · caption + link copied.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
         });
       } else {
-        try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — post it to IG.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
+        try{ downloadBlob(blob, name); setShareStatus('Picture saved · caption + link copied.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
         resetShareBtn();
       }
     }
@@ -742,8 +742,9 @@
       var nativeOk = false;
       try{ var probe = new File([new Blob(['x'], {type:'image/png'})], 'probe.png', {type:'image/png'}); nativeOk = !!(navigator.canShare && navigator.canShare({files:[probe]})); }catch(err){}
       if(!nativeOk){
-        setShareStatus('Opening X — saving your Picture to attach…');
-        saveSocialPicture('x', function(ok){ setShareStatus(ok ? 'X opened — attach your saved Picture to the post.' : 'X opened — add your stats and hit Post.'); });
+        copyCaption(xShareText);
+        setShareStatus('Opening X · link ready · saving your Picture…');
+        saveSocialPicture('x', function(ok){ setShareStatus(ok ? 'X opened · link ready · Picture saved.' : 'X opened · add your stats and hit Post.'); });
         return;
       }
       e.preventDefault(); e.stopPropagation();
@@ -758,17 +759,17 @@
         if(!can){
           try{ downloadBlob(blob, fname); }catch(err){}
           try{ window.open(shareX.href, '_blank', 'noopener'); }catch(err){}
-          setShareStatus('Picture saved — attach it to your X post.');
+          setShareStatus('Picture saved · caption + link copied for X.');
           return;
         }
         setShareStatus('Opening share sheet — pick X to post Picture + link…');
         navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:xShareText}).then(function(){
-          setShareStatus('Shared. Link text is copied as backup.'); notifyShared();
+          setShareStatus('Shared · caption + link copied as backup.'); notifyShared();
         }, function(err){
           if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
           try{ downloadBlob(blob, fname); }catch(e2){}
           try{ window.open(shareX.href, '_blank', 'noopener'); }catch(e2){}
-          setShareStatus('Picture saved — attach it to your X post.');
+          setShareStatus('Picture saved · caption + link copied for X.');
         });
       });
     });
@@ -784,27 +785,34 @@
   (function(){
     var B = EXTRA.board; if(!B || !B.api || !B.payload) return;
     var btn = document.getElementById('boardBtn'), input = document.getElementById('boardName');
+    var row = document.getElementById('boardRow'), link = document.getElementById('boardLink'), rankEl = document.getElementById('boardRank');
+    var btnLabel = document.getElementById('boardBtnLabel');
     var statusEl = document.getElementById('shareStatus');
     function say(t){ if(statusEl) statusEl.textContent = t; }
     if(input && B.payload.name && !input.value) input.value = B.payload.name;
     if(!btn) return;
-    btn.addEventListener('click', function(){
+    function post(){
       var name = String((input && input.value) || B.payload.name || '').replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 32);
       if(!name){ say('Pick a handle to post to the board'); if(input) input.focus(); return; }
       if(btn.disabled) return;
-      btn.disabled = true; say('Posting to leaderboard…');
+      btn.disabled = true; if(btnLabel) btnLabel.textContent = 'Posting…'; say('Posting your score to the leaderboard…');
       var body = {name:name, tokens:B.payload.tokens, sessions:B.payload.sessions, active_days:B.payload.active_days, top_tool:B.payload.top_tool, top_model:B.payload.top_model, persona:B.payload.persona};
       fetch(String(B.api).replace(/\/$/, '') + '/api/score', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
         .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
         .then(function(res){
           if(!res.ok || !res.j || !res.j.ok){ throw new Error((res.j && res.j.error) || 'failed'); }
-          btn.textContent = '#' + res.j.rank + ' · Posted';
-          say('You are #' + res.j.rank + ' of ' + res.j.total + ' on the board · bragging rights only');
+          if(rankEl) rankEl.textContent = 'You\u2019re #' + res.j.rank;
+          if(row) row.hidden = true;
+          if(link) link.hidden = false;
+          say('Posted · #' + res.j.rank + ' of ' + res.j.total + ' on the board');
         })
         .catch(function(err){
-          btn.disabled = false;
-          say('Could not reach the board — ' + String((err && err.message) || 'offline').slice(0, 60));
+          btn.disabled = false; if(btnLabel) btnLabel.textContent = 'Post to board';
+          say('Could not reach the leaderboard · ' + String((err && err.message) || 'offline').slice(0, 28));
         });
-    });
+    }
+    btn.addEventListener('click', post);
+    if(input) input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); post(); } });
+    if(link) link.addEventListener('click', function(){ try{ document.dispatchEvent(new CustomEvent('wrapped:shared')); }catch(err){} });
   })();
 })();

@@ -936,6 +936,7 @@ def build_share(d, X):
     if board_api:
         bt0 = bt[ids[0]] if ids else {}
         board = {
+            "url": board_api.rstrip("/") + "/leaderboard",
             "name": str(((d.get("player") or {}).get("name") or "")).strip()[:32],
             "tokens": int(t.get("tokens") or 0),
             "sessions": int(t.get("sessions") or 0),
@@ -944,7 +945,7 @@ def build_share(d, X):
             "top_model": (tms[0]["name"] if tms else "unknown"),
             "persona": (traits[0]["short"] if traits else "Mystery"),
         }
-        X["board"] = {"api": board_api, "payload": board}
+        X["board"] = {"api": board_api, "payload": board, "url": board["url"]}
     return slide("slide-share", "Share your recap", "share", {
         "dur": dur_label, "dur_int": int(round(total_dur)), "meta_clip": f"0:{int(round(total_dur)):02d}",
         "chapters": chapter_labels,

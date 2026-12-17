@@ -79,7 +79,8 @@ class RenderTests(unittest.TestCase):
     def test_share_slide_has_x_and_instagram_share(self):
         page, ids = render_html(load_fixture("full_example"))
         self.assertIn("slide-share", ids)
-        for needle in ('id="shareX"', 'id="shareIG"', "twitter.com/intent/tweet", "instagram.com", '"x_text":"', '"ig_text":"', "Beat my score:", "#AIWrapped"):
+        for needle in ('id="shareX"', 'id="shareIG"', "twitter.com/intent/tweet", "instagram.com", '"x_text":"', '"ig_text":"', "Beat my score:", "#AIWrapped",
+                       "Share on Instagram", "share-board-link", 'id="boardLink"', "View leaderboard", "Post to board"):
             self.assertIn(needle, page)
 
     def test_full_example_keeps_dynamic_folios_and_aria(self):
