@@ -537,6 +537,33 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .ending-sub b{color:var(--ink);font-weight:600}
 .ending-cta{display:inline-flex;align-items:center;gap:7px;margin-top:20px;padding:8px 15px;border-radius:999px;border:1px solid rgba(216,255,62,.36);background:rgba(216,255,62,.07);font-family:var(--mono);font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--ink)}
 .ending-cta .cta-arrow{display:inline-block;color:var(--lime);animation:ctanudge 1.5s ease-in-out infinite}
+.ending-board{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(216,255,62,.075) 0%,rgba(10,12,21,.72) 100%);box-shadow:inset 0 0 0 1px rgba(216,255,62,.24),0 12px 30px rgba(0,0,0,.28);color:var(--ink);text-align:left;text-decoration:none;outline:none;cursor:pointer;transition:transform 140ms var(--ease-out),box-shadow 160ms ease,background-color 160ms ease}
+.ending-board:active{transform:scale(.985)}
+.ending-board:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.eb-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:rgba(216,255,62,.1);box-shadow:inset 0 0 0 1px rgba(216,255,62,.22);color:var(--lime)}
+.eb-ico svg{display:block;width:15px;height:15px;shape-rendering:crispEdges}
+.eb-txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.eb-k{font-family:var(--mono);font-size:.54rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.25;color:var(--lime)}
+.eb-sub{font-size:.72rem;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eb-go{flex:none;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;background:rgba(216,255,62,.12);box-shadow:inset 0 0 0 1px rgba(216,255,62,.32);color:var(--lime);font-family:var(--mono);font-size:.5rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background-color 160ms ease,color 160ms ease}
+@media (hover:hover) and (pointer:fine){
+  .ending-board:hover{box-shadow:inset 0 0 0 1px rgba(216,255,62,.56),0 14px 34px rgba(0,0,0,.34)}
+  .ending-board:hover .eb-go{background:var(--lime);color:#05060c}
+}
+@media (max-width:360px){
+  .ending-board{gap:8px;margin-top:12px;padding:8px 10px;border-radius:12px}
+  .eb-ico{width:26px;height:26px;border-radius:8px}
+  .eb-ico svg{width:13px;height:13px}
+  .eb-k{font-size:.46rem;letter-spacing:.08em}
+  .eb-sub{font-size:.64rem}
+  .eb-go{height:24px;padding:0 8px;font-size:.44rem;gap:3px}
+}
+@media (max-height:660px){
+  .ending-board{margin-top:10px;padding:8px 10px}
+}
+@media (max-height:590px){
+  .ending-board{margin-top:8px;padding:7px 9px}
+}
 #slide-ending .ending-scene{opacity:0;transform:translateY(14px) scale(.965);transition:opacity 360ms var(--ease-out),transform 500ms var(--ease-out)}
 #slide-ending.in .ending-scene{opacity:1;transform:none}
 #slide-ending .ending-title{opacity:0;transform:translateY(10px);transition:opacity 320ms var(--ease-out) 120ms,transform 400ms var(--ease-out) 120ms}
@@ -545,6 +572,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #slide-ending.in .ending-sub{opacity:1;transform:none}
 #slide-ending .ending-cta{opacity:0;transform:translateY(6px);transition:opacity 280ms var(--ease-out) 380ms,transform 320ms var(--ease-out) 380ms}
 #slide-ending.in .ending-cta{opacity:1;transform:none}
+#slide-ending .ending-board{opacity:0;transform:translateY(8px);transition:opacity 300ms var(--ease-out) 500ms,transform 340ms var(--ease-out) 500ms}
+#slide-ending.in .ending-board{opacity:1;transform:none}
 
 /* price tag entrance */
 #slide-price .pt-val{opacity:0;transform:translateY(10px);transition:opacity 300ms var(--ease-out),transform 360ms var(--ease-out)}
@@ -702,7 +731,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @media (max-width:360px){.outro-body{gap:11px}.reel-wrap{width:clamp(112px,36cqw,132px)}.outro-copy{font-size:.74rem;line-height:1.45}.outro-side{gap:.4rem}.share-btn{min-height:46px;font-size:.68rem}.share-status{font-size:.45rem}.reel-ch{padding:0 7px;gap:4px;font-size:.56rem;height:33px}.reel-foot-head{font-size:.44rem}.reel-meta{font-size:.42rem}}
 @media (prefers-reduced-motion:reduce){
   .track{transition:none!important}
-  .slide .eyebrow,#slide-cover .cover-scene,#slide-cover .cover-hey,#slide-cover .ct-w,#slide-cover .cover-sub,#slide-cover .cover-meta span,#slide-cover .cover-cta,#slide-ending .ending-scene,#slide-ending .ending-title,#slide-ending .ending-sub,#slide-ending .ending-cta,#slide-odometer .odo,#slide-odometer .odo-sub,#slide-odometer .od-panel,#slide-odometer .od-tool,#slide-firstprompt .term,.relay .tm,.relay-split,.relay-legend,.relay-track i,.proj-head,.proj-row,.rc,.hours-quiz .hbtn,#slide-corp .cal-panel,#slide-corp .corp-num,#slide-corp .corp-cap,#slide-corp .corp-toggle,#slide-corp .corp-foot,#slide-corp .corp-legend,.persona .verdict,.persona .psub,.pr-score,.pr-head,.pr-grid,.persona .stamp,#slide-share .h2-serif,#slide-share .outro-body,#slide-share .reel-foot{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
+  .slide .eyebrow,#slide-cover .cover-scene,#slide-cover .cover-hey,#slide-cover .ct-w,#slide-cover .cover-sub,#slide-cover .cover-meta span,#slide-cover .cover-cta,#slide-ending .ending-scene,#slide-ending .ending-title,#slide-ending .ending-sub,#slide-ending .ending-cta,#slide-ending .ending-board,#slide-odometer .odo,#slide-odometer .odo-sub,#slide-odometer .od-panel,#slide-odometer .od-tool,#slide-firstprompt .term,.relay .tm,.relay-split,.relay-legend,.relay-track i,.proj-head,.proj-row,.rc,.hours-quiz .hbtn,#slide-corp .cal-panel,#slide-corp .corp-num,#slide-corp .corp-cap,#slide-corp .corp-toggle,#slide-corp .corp-foot,#slide-corp .corp-legend,.persona .verdict,.persona .psub,.pr-score,.pr-head,.pr-grid,.persona .stamp,#slide-share .h2-serif,#slide-share .outro-body,#slide-share .reel-foot{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
   #slide-price .pt-val,#slide-price .pt-buy-wrap,#slide-price .pt-foot{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
   #slide-price .pt-buy:active{transform:none}
   .hours-ask,.reveal-box,.tm,.twr-body,.reign-tag,.reign-bar,.mlab,.sky-read,#slide-chat .gc-win,#slide-chat .gc-row,#slide-chat .gc-sys,#slide-chat .gc-typing,#slide-chat .gc-note,#slide-iceberg .ice-top,#slide-iceberg .ice-mass,#slide-iceberg .ice-callout,#slide-iceberg .ice-label,#slide-iceberg .ice-scope{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
@@ -720,6 +749,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   #slide-timemachine .tm-panel,#slide-timemachine .tm-tabs,#slide-timemachine .tm-fact{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
   #slide-timemachine .tm-tab:active{transform:none}
   #slide-cover .ct-cursor,#slide-cover .cta-arrow,#slide-ending .cta-arrow{animation:none!important}
+  .ending-board{transition:none!important}.ending-board:active{transform:none!important}
   #slide-cover .ct-cursor{opacity:1!important}
   #slide-chat .gc-dots3 i{animation:none!important;opacity:.7}
   .reel-dot,.share-btn.busy::before{animation:none!important;opacity:1}
@@ -1663,7 +1693,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="pr-top"><span class="pr-ico" id="prIco" style="--c:#9d8cff" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/></svg></span><span class="pr-count" id="prCount">01 / 07</span></div>
         <div class="pr-body" id="prSwap">
           <div class="verdict grad" id="prVerdict">The Delegator.</div>
-          <p class="psub" id="prSub"><built-in method copy of dict object at 0x1058c0040></p>
+          <p class="psub" id="prSub"><built-in method copy of dict object at 0x105941ec0></p>
           <div class="pr-score"><div class="pr-score-top"><span id="prLabel">DELEGATOR</span><b id="prPct">49.3%</b></div><div class="trait-bar"><i id="prBar" style="transform:scaleX(0.493)"></i></div></div>
         </div>
         <div class="pr-head"><span>All your sides · 7 personas</span><span>Tap to swap</span></div>
@@ -1687,6 +1717,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <h2 class="ending-title">that’s a wrap<span class="end-dot">.</span></h2>
         <p class="ending-sub"><b>2026</b> · 138.09B tokens · 1 agent</p>
         <div class="ending-cta" aria-hidden="true"><span>Share your year</span><span class="cta-arrow">→</span></div>
+        <a class="ending-board" id="endingBoard" href="https://ai-agent-wrapped.pages.dev/leaderboard" target="_blank" rel="noopener" aria-label="Open the Token Leaderboard — see how your year ranks">
+          <span class="eb-ico" aria-hidden="true"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="2" y="1" width="7" height="1"/><rect x="0" y="2" width="1" height="2"/><rect x="1" y="2" width="9" height="1"/><rect x="10" y="2" width="1" height="2"/><rect x="1" y="3" width="9" height="1"/><rect x="2" y="4" width="7" height="1"/><rect x="4" y="5" width="3" height="2"/><rect x="4" y="7" width="3" height="1"/><rect x="2" y="8" width="7" height="1"/><rect x="1" y="9" width="9" height="1"/></g></svg></span>
+          <span class="eb-txt"><span class="eb-k">The token leaderboard</span><span class="eb-sub">How does 138.09B tokens rank?</span></span>
+          <span class="eb-go">Open <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
       <span class="hint-pill">See you on the leaderboard</span></div>    </section>
     <section class="slide" id="slide-share" data-theme="lime" aria-roledescription="slide" aria-label="14 of 14: Share your recap">
@@ -3716,10 +3751,38 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
       if(subEl){
         subEnd = drawRich(ctx, domSegs(subEl, '400 33px ' + MONO, 'rgba(242,241,234,.62)', { boldFont: '700 33px ' + MONO, boldColor: FG }), 540, y + 14, CW - 10, { align: 'center', lineH: 46, maxLines: 2 });
       }
-      pill(ctx, 540, Math.min(1520, subEnd + 62), [
+      var ctaY = Math.min(1470, subEnd + 56);
+      pill(ctx, 540, ctaY, [
         { text: 'SHARE YOUR YEAR', color: 'rgba(242,241,234,.88)', font: '700 23px ' + MONO, sp: 3.0 },
         { text: '  →', color: key, font: '400 30px ' + PIX }
       ], { h: 64, pad: 34 });
+      /* leaderboard box (mirrors the slide's ending-board link) */
+      var boxY = ctaY + 64 + 34, boxH = 132;
+      var bgr = ctx.createLinearGradient(0, boxY, 0, boxY + boxH);
+      bgr.addColorStop(0, 'rgba(216,255,62,.075)'); bgr.addColorStop(1, 'rgba(10,12,21,.72)');
+      pathRound(ctx, L, boxY, CW, boxH, 26); ctx.fillStyle = bgr; ctx.fill();
+      ctx.strokeStyle = 'rgba(216,255,62,.24)'; ctx.lineWidth = 2; pathRound(ctx, L, boxY, CW, boxH, 26); ctx.stroke();
+      var icx = L + 28, icy = boxY + (boxH - 66) / 2;
+      pathRound(ctx, icx, icy, 66, 66, 18); ctx.fillStyle = 'rgba(216,255,62,.1)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(216,255,62,.22)'; ctx.lineWidth = 2; pathRound(ctx, icx, icy, 66, 66, 18); ctx.stroke();
+      /* pixel trophy */
+      var tr = [[2,1,7,1],[0,2,1,2],[1,2,9,1],[10,2,1,2],[1,3,9,1],[2,4,7,1],[4,5,3,2],[4,7,3,1],[2,8,7,1],[1,9,9,1]];
+      var tsc = 32 / 11, tx0 = icx + 33 - 16, ty0 = icy + 33 - 16;
+      ctx.fillStyle = key; tr.forEach(function(r){ ctx.fillRect(tx0 + r[0] * tsc, ty0 + r[1] * tsc, r[2] * tsc, r[3] * tsc); });
+      var tbx = icx + 66 + 26;
+      var ebK = (txt(slide, '.ending-board .eb-k') || 'The token leaderboard').toUpperCase();
+      ctx.textAlign = 'left'; ctx.fillStyle = key; ctx.font = '700 24px ' + MONO; trackedAt(ctx, ebK, tbx, boxY + 54, 2.2, 'left');
+      var subQ = txt(slide, '.ending-board .eb-sub') || ('How does ' + fmtTok(WRAPPED.totals.tokens) + ' tokens rank?');
+      var qs = fitSize(subQ, 32, CW - (tbx - L) - 156); ctx.fillStyle = 'rgba(242,241,234,.64)'; ctx.font = '400 ' + qs + 'px ' + PIX; ctx.fillText(subQ, tbx, boxY + 96);
+      /* open pill */
+      var goTxt = 'OPEN', goFont = '700 21px ' + MONO, goSp = 1.6;
+      ctx.font = goFont; var gw = trackedWidth(ctx, goTxt, goSp) + 24, arrW = 22, pw = gw + arrW + 44, ph2 = 46;
+      var gx = R - 28 - pw, gy = boxY + (boxH - ph2) / 2;
+      pathRound(ctx, gx, gy, pw, ph2, ph2 / 2); ctx.fillStyle = 'rgba(216,255,62,.12)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(216,255,62,.32)'; ctx.lineWidth = 2; pathRound(ctx, gx, gy, pw, ph2, ph2 / 2); ctx.stroke();
+      ctx.fillStyle = key; tracked(ctx, goTxt, gx + 22, gy + 30, goSp);
+      ctx.fillStyle = key; ctx.font = '400 26px ' + PIX; ctx.fillText('↗', gx + 22 + gw + 2, gy + 31);
+      ctx.textAlign = 'left';
       footer(ctx, "THAT'S A WRAP");
     }
 

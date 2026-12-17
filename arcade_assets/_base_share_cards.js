@@ -1283,10 +1283,38 @@
       if(subEl){
         subEnd = drawRich(ctx, domSegs(subEl, '400 33px ' + MONO, 'rgba(242,241,234,.62)', { boldFont: '700 33px ' + MONO, boldColor: FG }), 540, y + 14, CW - 10, { align: 'center', lineH: 46, maxLines: 2 });
       }
-      pill(ctx, 540, Math.min(1520, subEnd + 62), [
+      var ctaY = Math.min(1470, subEnd + 56);
+      pill(ctx, 540, ctaY, [
         { text: 'SHARE YOUR YEAR', color: 'rgba(242,241,234,.88)', font: '700 23px ' + MONO, sp: 3.0 },
         { text: '  →', color: key, font: '400 30px ' + PIX }
       ], { h: 64, pad: 34 });
+      /* leaderboard box (mirrors the slide's ending-board link) */
+      var boxY = ctaY + 64 + 34, boxH = 132;
+      var bgr = ctx.createLinearGradient(0, boxY, 0, boxY + boxH);
+      bgr.addColorStop(0, 'rgba(216,255,62,.075)'); bgr.addColorStop(1, 'rgba(10,12,21,.72)');
+      pathRound(ctx, L, boxY, CW, boxH, 26); ctx.fillStyle = bgr; ctx.fill();
+      ctx.strokeStyle = 'rgba(216,255,62,.24)'; ctx.lineWidth = 2; pathRound(ctx, L, boxY, CW, boxH, 26); ctx.stroke();
+      var icx = L + 28, icy = boxY + (boxH - 66) / 2;
+      pathRound(ctx, icx, icy, 66, 66, 18); ctx.fillStyle = 'rgba(216,255,62,.1)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(216,255,62,.22)'; ctx.lineWidth = 2; pathRound(ctx, icx, icy, 66, 66, 18); ctx.stroke();
+      /* pixel trophy */
+      var tr = [[2,1,7,1],[0,2,1,2],[1,2,9,1],[10,2,1,2],[1,3,9,1],[2,4,7,1],[4,5,3,2],[4,7,3,1],[2,8,7,1],[1,9,9,1]];
+      var tsc = 32 / 11, tx0 = icx + 33 - 16, ty0 = icy + 33 - 16;
+      ctx.fillStyle = key; tr.forEach(function(r){ ctx.fillRect(tx0 + r[0] * tsc, ty0 + r[1] * tsc, r[2] * tsc, r[3] * tsc); });
+      var tbx = icx + 66 + 26;
+      var ebK = (txt(slide, '.ending-board .eb-k') || 'The token leaderboard').toUpperCase();
+      ctx.textAlign = 'left'; ctx.fillStyle = key; ctx.font = '700 24px ' + MONO; trackedAt(ctx, ebK, tbx, boxY + 54, 2.2, 'left');
+      var subQ = txt(slide, '.ending-board .eb-sub') || ('How does ' + fmtTok(WRAPPED.totals.tokens) + ' tokens rank?');
+      var qs = fitSize(subQ, 32, CW - (tbx - L) - 156); ctx.fillStyle = 'rgba(242,241,234,.64)'; ctx.font = '400 ' + qs + 'px ' + PIX; ctx.fillText(subQ, tbx, boxY + 96);
+      /* open pill */
+      var goTxt = 'OPEN', goFont = '700 21px ' + MONO, goSp = 1.6;
+      ctx.font = goFont; var gw = trackedWidth(ctx, goTxt, goSp) + 24, arrW = 22, pw = gw + arrW + 44, ph2 = 46;
+      var gx = R - 28 - pw, gy = boxY + (boxH - ph2) / 2;
+      pathRound(ctx, gx, gy, pw, ph2, ph2 / 2); ctx.fillStyle = 'rgba(216,255,62,.12)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(216,255,62,.32)'; ctx.lineWidth = 2; pathRound(ctx, gx, gy, pw, ph2, ph2 / 2); ctx.stroke();
+      ctx.fillStyle = key; tracked(ctx, goTxt, gx + 22, gy + 30, goSp);
+      ctx.fillStyle = key; ctx.font = '400 26px ' + PIX; ctx.fillText('↗', gx + 22 + gw + 2, gy + 31);
+      ctx.textAlign = 'left';
       footer(ctx, "THAT'S A WRAP");
     }
 

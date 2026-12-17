@@ -754,11 +754,13 @@ def build_persona(d, X):
 def build_ending(d, X):
     t, year = d["totals"], d["meta"]["year"]
     n_tools = len(tool_order(d))
+    lb_base = (leaderboard_api_base() or "https://ai-agent-wrapped.pages.dev").rstrip("/")
     return slide("slide-ending", "That’s a wrap", "ending", {
         "year": year,
         "name": display_name(d),
         "tokens_label": fmt_tok(t["tokens"]),
         "tools_label": f"{n_tools} agent" + ("" if n_tools == 1 else "s"),
+        "lb_url": lb_base + "/leaderboard",
     })
 
 
