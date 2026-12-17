@@ -96,23 +96,21 @@ h1 .dot{color:var(--pink)}
 .viewport{width:100%;max-width:460px;min-width:0;margin-left:auto;border:1.5px solid var(--ink);background:var(--panel)}
 .vp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--paper);padding:8px 12px;font-family:var(--pixel);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
 .vp-bar span:last-child{color:#b9bac0}
-.vp-art{display:flex;align-items:center;justify-content:center;aspect-ratio:5/6;background:#05060c;overflow:hidden;text-decoration:none}
-.vp-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
-.vp-art iframe{flex:none;width:760px;height:880px;border:0;display:block;pointer-events:none;zoom:.58}
+.vp-art{position:relative;aspect-ratio:5/6;background:#05060c;overflow:hidden}
+.vp-art iframe{position:absolute;left:50%;top:50%;width:760px;height:880px;border:0;display:block;transform-origin:center center;pointer-events:auto}
+.vp-hit{display:none}
 .vp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1.5px solid var(--ink);padding:9px 12px;font-family:var(--pixel);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .vp-foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-@media (hover:hover) and (pointer:fine){.vp-art:hover .vp-foot a{text-decoration-thickness:2px}}
+@media (hover:hover) and (pointer:fine){.vp-art:hover ~ .vp-foot a{text-decoration-thickness:2px}}
 @media (max-width:900px){
   .hero{padding:52px 0 44px}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
   .hero-lead{max-width:560px}
   .viewport{margin:0 auto}
   .vp-art{aspect-ratio:4/5}
-  .vp-art iframe{zoom:.62}
+  .vp-art iframe{pointer-events:none}
+  .vp-hit{display:block;position:absolute;inset:0;z-index:3;text-decoration:none}
 }
-@media (max-width:560px){.vp-art iframe{zoom:.56}}
-@media (max-width:420px){.vp-art iframe{zoom:.50}}
-@media (max-width:360px){.vp-art iframe{zoom:.42}}
 
 /* prompt */
 .prompt-section{position:relative;padding:0 0 8px}
@@ -300,8 +298,10 @@ footer{margin-top:88px;border-top:1.5px solid var(--ink);padding:24px 0 34px}
       </div>
       <div class="viewport">
         <div class="vp-bar"><span>SAMPLE_DECK</span><span>01 / 16</span></div>
-        <a class="vp-art" href="builds/multitool.html" target="_blank" rel="noopener" aria-label="Open the deck in a new tab">
-<img src="assets/sample-deck-cover.jpg" width="900" height="630" alt="Sample deck cover — your year in AI, wrapped." decoding="async">        </a>
+        <div class="vp-art">
+          <iframe src="builds/hero-sample.html" title="Interactive sample AI Agent Wrapped deck"></iframe>
+          <a class="vp-hit" href="builds/multitool.html" target="_blank" rel="noopener" aria-label="Open the full sample deck in a new tab"></a>
+        </div>
         <div class="vp-foot"><span>16 cards · 1 clip · 1 picture</span><a href="builds/multitool.html" target="_blank" rel="noopener">Open deck <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
@@ -612,6 +612,22 @@ LEADERBOARD NAME (optional)
       });
     });
   }
+
+  // hero preview: fit the virtual 760x880 deck viewport into the frame with transform scale
+  (function(){
+    var art = document.querySelector('.vp-art'), frame = art && art.querySelector('iframe');
+    if(!art || !frame) return;
+    function fit(){
+      var w = art.clientWidth, h = art.clientHeight;
+      if(!w || !h) return;
+      var scale = Math.max(w / 760, h / 880);
+      frame.style.transform = 'translate(-50%,-50%) scale(' + scale.toFixed(4) + ')';
+    }
+    window.addEventListener('resize', fit, {passive:true});
+    if(window.ResizeObserver) new ResizeObserver(fit).observe(art);
+    fit();
+    frame.addEventListener('load', fit);
+  })();
 
   // subtle scroll reveal (content stays visible without JS or with reduced motion)
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));

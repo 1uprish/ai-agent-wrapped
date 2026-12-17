@@ -944,7 +944,7 @@ def render_empty(d, e):
     )
 
 
-def render(d, out_path=None):
+def render(d, out_path=None, lightweight=False):
     e = env()
     if not d["totals"].get("tokens"):
         page = render_empty(d, e)
@@ -955,13 +955,17 @@ def render(d, out_path=None):
     slides = [s for s in (fn(d, X) for fn in BUILDERS) if s]
     base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js"))
     runtime_js = base + "\n" + (ASSETS / "core_cards.js").read_text() + "\n" + (ASSETS / "reel.js").read_text()
-    music_js = (ASSETS / "music.js").read_text()
-    music_b64 = base64.b64encode((ASSETS / "interaction-music.m4a").read_bytes()).decode("ascii")
+    if lightweight:
+        music_js, music_src = "", ""
+    else:
+        music_js = (ASSETS / "music.js").read_text()
+        music_b64 = base64.b64encode((ASSETS / "interaction-music.m4a").read_bytes()).decode("ascii")
+        music_src = Markup("data:audio/mp4;base64," + music_b64)
     page = e.get_template("page.html").render(
         page_title=d["meta"]["title"] + " — Arcade",
         slides=slides, css=Markup((ASSETS / "arcade.css").read_text()),
         wrapped_json=Markup(js_json(d)), extra_json=Markup(js_json(X)), runtime_js=Markup(runtime_js),
-        music_js=Markup(music_js), music_src=Markup("data:audio/mp4;base64," + music_b64),
+        music_js=Markup(music_js), music_src=music_src,
     )
     if out_path:
         Path(out_path).write_text(page)
@@ -972,9 +976,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", default=str(ROOT / "data" / "wrapped.json"))
     ap.add_argument("--out", default=str(ROOT / "arcade-wrapped.html"))
+    ap.add_argument("--lightweight", action="store_true", help="omit the inlined music payload (used for the small embedded hero preview)")
     args = ap.parse_args()
     d = json.loads(Path(args.data).read_text())
-    page, ids = render(d, args.out)
+    page, ids = render(d, args.out, lightweight=args.lightweight)
     print(f"Wrote {args.out} — {len(ids)} slides" + (f": {', '.join(ids)}" if ids else " (empty-state page)"))
 
 

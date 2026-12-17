@@ -109,7 +109,8 @@ def render_site():
     return env().get_template("site/index.html").render(
         prompt=prompt, chars=f"{len(prompt):,}", font_css=font_css(), brand_svg=brand_svg(),
         deck_ready=deck_ready,
-        deck_src="arcade-wrapped.html" if deck_ready else "builds/multitool.html",
+        deck_preview="arcade-wrapped.html" if deck_ready else "builds/hero-sample.html",
+        deck_href="arcade-wrapped.html" if deck_ready else "builds/multitool.html",
         deck_label="YOUR_DECK" if deck_ready else "SAMPLE_DECK",
     )
 

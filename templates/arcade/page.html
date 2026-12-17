@@ -12,10 +12,10 @@
 </head>
 <body>
 <canvas id="bgStars" aria-hidden="true"></canvas>
-<audio id="bgMusic" loop preload="auto" src="{{ music_src }}"></audio>
+{% if music_src %}<audio id="bgMusic" loop preload="auto" src="{{ music_src }}"></audio>{% endif %}
 <main class="stage" id="stage" data-theme="dark">
   <div class="hud-top" aria-hidden="true" id="segs"></div>
-  <button class="music-btn on" id="musicBtn" type="button" aria-pressed="true" aria-label="Turn interaction music off"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-label">Music</span></button>
+  {% if music_src %}<button class="music-btn on" id="musicBtn" type="button" aria-pressed="true" aria-label="Turn interaction music off"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-label">Music</span></button>{% endif %}
   <div class="track" id="track">
 {% for slide in slides %}
 {% set v = slide.view %}
