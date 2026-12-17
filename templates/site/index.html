@@ -96,7 +96,8 @@ h1 .dot{color:var(--pink)}
 .viewport{width:100%;max-width:460px;min-width:0;margin-left:auto;border:1.5px solid var(--ink);background:var(--panel)}
 .vp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--paper);padding:8px 12px;font-family:var(--pixel);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
 .vp-bar span:last-child{color:#b9bac0}
-.vp-art{display:flex;align-items:center;justify-content:center;aspect-ratio:5/6;background:#070713;overflow:hidden;text-decoration:none}
+.vp-art{display:flex;align-items:center;justify-content:center;aspect-ratio:5/6;background:#05060c;overflow:hidden;text-decoration:none}
+.vp-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
 .vp-art iframe{flex:none;width:760px;height:880px;border:0;display:block;pointer-events:none;zoom:.58}
 .vp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1.5px solid var(--ink);padding:9px 12px;font-family:var(--pixel);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .vp-foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -301,7 +302,7 @@ footer{margin-top:88px;border-top:1.5px solid var(--ink);padding:24px 0 34px}
       <div class="viewport">
         <div class="vp-bar"><span>{{ deck_label }}</span><span>01 / 16</span></div>
         <a class="vp-art" href="{{ deck_src }}" target="_blank" rel="noopener" aria-label="Open the deck in a new tab">
-          <iframe src="{{ deck_src }}" title="{% if deck_ready %}Your AI Agent Wrapped deck{% else %}Sample AI Agent Wrapped deck{% endif %}" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          {% if deck_ready %}<iframe src="{{ deck_src }}" title="Your AI Agent Wrapped deck" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>{% else %}<img src="assets/sample-deck-cover.jpg" width="900" height="630" alt="Sample deck cover — your year in AI, wrapped." decoding="async">{% endif %}
         </a>
         <div class="vp-foot"><span>16 cards · 1 clip · 1 picture</span><a href="{{ deck_src }}" target="_blank" rel="noopener">Open deck <span aria-hidden="true">↗</span></a></div>
       </div>
