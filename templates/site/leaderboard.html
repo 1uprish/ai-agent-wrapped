@@ -45,14 +45,14 @@ button{font:inherit;color:inherit}
 .nav-in{height:60px;display:flex;align-items:center;gap:24px}
 .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:620;letter-spacing:-.02em;font-size:15px;white-space:nowrap}
 .brand svg{display:block;width:22px;height:22px;flex:none;background:var(--ink);padding:3px;border-radius:6px}
-.nav .prompt-link{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:560;font-size:13px;text-decoration:none;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease}
+.nav .prompt-link{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:560;font-size:13px;text-decoration:none;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease}
 @media (hover:hover) and (pointer:fine){.nav .prompt-link:hover{background:#2b2e36}}
 .nav .prompt-link:active{transform:scale(.97)}
 @media (max-width:380px){
   .wrap{width:calc(100% - 28px)}
   .brand{font-size:14px;gap:7px}
   .brand svg{width:20px;height:20px}
-  .nav .prompt-link{height:32px;padding:0 11px;font-size:12px}
+  .nav .prompt-link{height:36px;padding:0 12px;font-size:12px}
 }
 
 /* page */
@@ -63,7 +63,7 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .lb-lead{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:440px}
 .lb-meta{margin:8px 0 0;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .filters{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:11px;background:#f1f2f5;max-width:100%}
-.filter{height:31px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:540;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s var(--ease)}
+.filter{height:34px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:540;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s var(--ease)}
 .filter:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.filter:not(.sel):hover{color:var(--ink)}}
 .filter.sel{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,25,40,.12),0 0 0 1px rgba(20,25,40,.04)}
@@ -92,6 +92,7 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
   .board-top{padding:22px 18px 14px}
   .demo-note{padding:0 18px 10px}
   .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:12px}
+  .filter{height:36px}
   .podium{padding:22px 18px 0;gap:8px}
   .podium-col .ava-lg{width:46px;height:46px;border-radius:14px;margin-bottom:8px}
   .podium-col .ava-lg svg{width:30px;height:30px}
@@ -146,7 +147,7 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .rank-copy > p{font-size:14px;line-height:1.62;color:var(--muted);margin:10px 0 0;max-width:420px}
 .rank-copy > p code{font-family:var(--mono);font-size:.86em;color:#3a3f4b;background:#f1f2f5;padding:1px 5px;border-radius:5px}
 .drop-zone{margin-top:18px;display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:14px;border:1.5px dashed #cfd2da;background:#fbfbfd;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,transform .12s var(--ease)}
-.drop-zone:active{transform:scale(.995)}
+.drop-zone:active{transform:scale(.99)}
 .drop-zone.drag{background:#f3f9e3;border-color:#9bbf1f}
 @media (hover:hover) and (pointer:fine){.drop-zone:hover{background:#f7f7fa;border-color:#9ba1ae}}
 .drop-zone svg{width:20px;height:20px;color:var(--ink);flex:none}
@@ -222,7 +223,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
         <div class="board-top">
           <div>
             <h1 id="boardHeading">Who ran the tokens?</h1>
-            <p class="lb-lead">Tokens pushed through coding agents{% if board.year %} in {{ board.year }}{% endif %}. Bragging rights only.</p>
+            <p class="lb-lead">Tokens pushed through coding agents{% if board.year %} in {{ board.year }}{% endif %}.</p>
             <p class="lb-meta" id="lbMeta">{{ count }} player{{ '' if count == 1 else 's' }}{% if board.updated %} · Updated {{ board.updated }}{% endif %}</p>
           </div>
           <div class="filters" id="filters" role="group" aria-label="Filter leaderboard by top tool">
@@ -268,7 +269,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
       <section class="rank-wrap" id="rank" aria-labelledby="rankTitle">
         <div class="rank-card">
           <div class="rank-copy">
-            <h2 id="rankTitle">Drop your <code>wrapped.json</code>.</h2>
+            <h2 id="rankTitle">Drop your <code>wrapped.json</code></h2>
             <p>Parsed in your browser — only totals, tool and persona are read. Nothing is uploaded.</p>
             <div class="drop-zone" id="dropZone" tabindex="0" role="button">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 16v2.5A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5V16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
