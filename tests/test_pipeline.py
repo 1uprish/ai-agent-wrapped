@@ -193,11 +193,20 @@ class ShareTests(unittest.TestCase):
         sm = X["reel"]["summary"]
         self.assertEqual(len(sm["tiles"]), 6)
         self.assertEqual(len(sm["pages"]), 2)
-        self.assertEqual([p["id"] for p in sm["pages"]], ["where-it-went", "your-year-in-days"])
-        self.assertTrue(sm["pages"][0]["top_model"]["name"])
+        self.assertEqual([p["id"] for p in sm["pages"]], ["year-summary", "your-year-in-days"])
+        self.assertEqual(sm["pages"][0]["eyebrow"], "YEAR SUMMARY")
+        self.assertTrue(sm["pages"][0]["tokens"])
+        self.assertTrue(sm["pages"][0]["tools"])
+        p1_labels = [t["label"] for t in sm["pages"][0]["tiles"]]
+        for need in ("TOP MODEL", "PERSONA", "AT API LIST PRICE", "AGENTS USED", "THAT'S ABOUT", "LOGGED COST"):
+            self.assertIn(need, p1_labels)
         self.assertEqual(sm["pages"][1]["hero_unit"], "days active")
         self.assertTrue(sm["pages"][1]["hero_value"])
-        self.assertNotIn("TOP MODEL", [t["label"] for t in sm["pages"][1]["tiles"]])
+        p2_labels = [t["label"] for t in sm["pages"][1]["tiles"]]
+        for need in ("LONGEST STREAK", "PEAK MONTH", "BUSIEST DAY", "SESSIONS", "ACTIVE MONTHS"):
+            self.assertIn(need, p2_labels)
+        self.assertNotIn("TOP MODEL", p2_labels)
+        self.assertNotIn("PERSONA", p2_labels)
         self.assertEqual(len(v["card_chips"]), 6)
         # brag-first picture: list-price flex hero, basket flex and logged cost
         self.assertTrue(sm["money"].startswith("$"))
@@ -215,8 +224,12 @@ class ShareTests(unittest.TestCase):
         self.assertIn("Go on,", page)
         self.assertIn("brag a little.", page)
         self.assertIn("share-sheet", page)
-        self.assertIn('id="sharePager"', page)
-        self.assertIn("Where it went", page)
+        self.assertNotIn('id="sharePager"', page)
+        self.assertIn('id="shareArrows"', page)
+        self.assertIn('id="sharePgPrev"', page)
+        self.assertIn('id="sharePgNext"', page)
+        self.assertNotIn("Where it went", page)
+        self.assertIn("YEAR SUMMARY", page)
         self.assertIn("Your year in days", page)
         self.assertIn("no prompts, projects or titles", page)
         # the tray is just the segmented control + CTA + status; no chapter grid

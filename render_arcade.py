@@ -899,37 +899,14 @@ def build_share(d, X):
     site_host = re.sub(r"^https?://", "", leaderboard_api_base()).strip("/") or "ai-agent-wrapped.pages.dev"
     X["reel"] = {"scenes": scenes, "total": total_dur, "site": site_host}
 
-    # summary picture: a brag-first card — list-price flex hero, tool split, six highlight tiles, no project/session names
+    # summary pictures (two swipeable pages): page 1 is the whole-year summary, page 2 is the days calendar recap.
+    # No project names or session titles ever go into shared pictures.
     traits = (d.get("persona") or {}).get("traits") or []
-    tiles = []
     tms = lb.get("top_models") or []
     pm = lb.get("peak_month")
-    if tms:
-        tiles.append({"label": "TOP MODEL", "value": f"{tms[0]['name']} · {fmt_pct(tms[0]['share_pct'])}", "color": "#5fe3ff"})
-    if st.get("days", 0) >= 2:
-        tiles.append({"label": "LONGEST STREAK", "value": f"{st['days']} days", "color": "#ff8a5c"})
-    if pm:
-        tiles.append({"label": "PEAK MONTH", "value": f"{month_short(pm['month'])} · {fmt_tok(pm['tokens'])}", "color": "#d8ff3e"})
-    if traits:
-        tiles.append({"label": "PERSONA", "value": f"{traits[0]['short']} · {traits[0]['pct']}", "color": "#9d8cff"})
-    if basket_flex:
-        tiles.append({"label": "THAT'S ABOUT", "value": basket_flex, "color": basket_color})
-    if t.get("logged_cost_usd") is not None:
-        tiles.append({"label": "LOGGED COST", "value": fmt_usd(t["logged_cost_usd"]), "color": "#d8ff3e"})
     bd = lb.get("busiest_day")
-    fallbacks = []
-    if bd:
-        fallbacks.append({"label": "BUSIEST DAY", "value": f"{short_date(bd['date'])} · {fmt_tok(bd['tokens'])}", "color": "#ff5fb2"})
-    fallbacks.append({"label": "SESSIONS", "value": fmt_int(t["sessions"]), "color": "#f2f1ea"})
-    if t.get("active_days"):
-        fallbacks.append({"label": "ACTIVE DAYS", "value": f"{fmt_int(t['active_days'])} days", "color": "#f2f1ea"})
-    if (lb.get("model_count") or 0) > 0:
-        fallbacks.append({"label": "MODELS USED", "value": str(lb["model_count"]), "color": "#5fe3ff"})
-    for fbt in fallbacks:
-        if len(tiles) >= 6:
-            break
-        tiles.append(fbt)
-    tiles = tiles[:6]
+    span_hours = (d.get("session_span") or {}).get("hours_union")
+
     sum_tools = []
     for tid in ids[:3]:
         tl = bt[tid]
@@ -938,22 +915,77 @@ def build_share(d, X):
         rest = ids[3:]
         rest_pct = sum(bt[x]["share_pct"] for x in rest)
         sum_tools.append({"name": f"+{len(rest)} more", "val": fmt_tok(sum(bt[x]["tokens"] for x in rest)), "pct": fmt_pct(rest_pct), "color": "#8a8da0", "share": rest_pct / 100.0})
+
+    # page 1 — summary of the entire wrapped: tokens hero, tool split, six highlights across the deck
+    tiles = []
+    if tms:
+        tiles.append({"label": "TOP MODEL", "value": f"{tms[0]['name']} · {fmt_pct(tms[0]['share_pct'])}", "color": "#5fe3ff"})
+    if traits:
+        tiles.append({"label": "PERSONA", "value": f"{traits[0]['short']} · {traits[0]['pct']}", "color": "#9d8cff"})
+    tiles.append({"label": "AT API LIST PRICE", "value": money_usd, "color": "#d8ff3e"})
+    if ids:
+        tiles.append({"label": "AGENTS USED", "value": f"{len(ids)} {plural(len(ids), 'agent')}", "color": "#5fe3ff"})
+    if basket_flex:
+        tiles.append({"label": "THAT'S ABOUT", "value": basket_flex, "color": basket_color})
+    if t.get("logged_cost_usd") is not None:
+        tiles.append({"label": "LOGGED COST", "value": fmt_usd(t["logged_cost_usd"]), "color": "#ff8a5c"})
+    sum_fallbacks = []
+    if (lb.get("model_count") or 0) > 0:
+        sum_fallbacks.append({"label": "MODELS USED", "value": str(lb["model_count"]), "color": "#ff5fb2"})
+    if pm:
+        sum_fallbacks.append({"label": "PEAK MONTH", "value": f"{month_short(pm['month'])} · {fmt_tok(pm['tokens'])}", "color": "#d8ff3e"})
+    if st.get("days", 0) >= 2:
+        sum_fallbacks.append({"label": "LONGEST STREAK", "value": f"{st['days']} days", "color": "#ff8a5c"})
+    sum_fallbacks.append({"label": "SESSIONS", "value": fmt_int(t["sessions"]), "color": "#f2f1ea"})
+    for fbt in sum_fallbacks:
+        if len(tiles) >= 6:
+            break
+        tiles.append(fbt)
+    tiles = tiles[:6]
+
+    # page 2 — the days recap: active-days hero + day-specific highlights (no overlap with page 1 tiles)
+    day_tiles = []
+    if st.get("days", 0) >= 2:
+        day_tiles.append({"label": "LONGEST STREAK", "value": f"{st['days']} days", "color": "#ff8a5c"})
+    if pm:
+        day_tiles.append({"label": "PEAK MONTH", "value": f"{month_short(pm['month'])} · {fmt_tok(pm['tokens'])}", "color": "#d8ff3e"})
+    if bd:
+        day_tiles.append({"label": "BUSIEST DAY", "value": f"{short_date(bd['date'])} · {fmt_tok(bd['tokens'])}", "color": "#ff5fb2"})
+    day_tiles.append({"label": "SESSIONS", "value": fmt_int(t["sessions"]), "color": "#5fe3ff"})
+    day_tiles.append({"label": "ACTIVE MONTHS", "value": str(t["active_months"]), "color": "#f2f1ea"})
+    if span_hours:
+        day_tiles.append({"label": "ON THE CLOCK", "value": f"{fmt_int(round(float(span_hours)))} hrs", "color": "#9d8cff"})
+    day_fallbacks = []
+    if t.get("active_days"):
+        day_fallbacks.append({"label": "PER ACTIVE DAY", "value": fmt_tok(float(t["tokens"]) / float(t["active_days"])), "color": "#d8ff3e"})
+    if t.get("logged_cost_usd") is not None:
+        day_fallbacks.append({"label": "LOGGED COST", "value": fmt_usd(t["logged_cost_usd"]), "color": "#d8ff3e"})
+    if (lb.get("model_count") or 0) > 0:
+        day_fallbacks.append({"label": "MODELS USED", "value": str(lb["model_count"]), "color": "#5fe3ff"})
+    for fbt in day_fallbacks:
+        if len(day_tiles) >= 6:
+            break
+        day_tiles.append(fbt)
+    day_tiles = day_tiles[:6]
+
     sub_line = f"{fmt_tok(t['tokens'])} tokens · {sessions_label(t['sessions'])} · {fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')}"
-    page_tiles = [x for x in tiles if x["label"] != "TOP MODEL"][:6]
     summary_pages = [
         {
-            "id": "where-it-went", "page": 1, "theme": "lime", "key": "#d8ff3e",
-            "eyebrow": "WHERE IT WENT", "kicker": "THIS YEAR I RAN",
+            "id": "year-summary", "page": 1, "theme": "lime", "key": "#d8ff3e",
+            "eyebrow": "YEAR SUMMARY", "pager_label": "Year summary", "kicker": "YOUR YEAR, WRAPPED",
+            "tokens": fmt_tok(t["tokens"]), "tokens_unit": "tokens", "sub": sub_line,
+            "label": "WHERE YOUR TOKENS WENT", "tools": sum_tools,
+            "tiles": tiles,
+            # keep legacy fields for older clip/picture consumers
             "money": money_usd, "local": money_local or "", "tagline": "worth of AI at API list prices.",
-            "sub": sub_line, "label": "WHERE IT WENT", "tools": sum_tools,
             "top_model": ({"label": "TOP MODEL", "name": str(tms[0]["name"]), "pct": fmt_pct(tms[0]["share_pct"])} if tms else None),
         },
         {
             "id": "your-year-in-days", "page": 2, "theme": "lilac", "key": "#9d8cff",
-            "eyebrow": "YOUR YEAR IN DAYS", "kicker": "YOU SHOWED UP",
+            "eyebrow": "YOUR YEAR IN DAYS", "pager_label": "Your year in days", "kicker": "YOU SHOWED UP",
             "hero_value": (fmt_int(t["active_days"]) if t.get("active_days") else fmt_tok(t["tokens"])),
             "hero_unit": ((("day active" if int(t.get("active_days") or 0) == 1 else "days active") if t.get("active_days") else "tokens")),
-            "sub": sub_line, "label": "YOUR YEAR IN DAYS", "tiles": page_tiles,
+            "sub": sub_line, "label": "YOUR YEAR IN DAYS", "tiles": day_tiles,
         },
     ]
     X["reel"]["summary"] = {

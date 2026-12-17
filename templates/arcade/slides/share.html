@@ -5,10 +5,6 @@
       <div class="share-content">
         <div class="share-head">
           <p class="eyebrow"><span class="folio">{{ folio }}</span><span>That's a wrap</span></p>
-          <div class="share-pager" id="sharePager" role="group" aria-label="Choose Picture page" hidden>
-            <button type="button" class="sp-tab sel" data-page="0" aria-pressed="true">Where it went</button>
-            <button type="button" class="sp-tab" data-page="1" aria-pressed="false">Your year in days</button>
-          </div>
           <h2 class="h2-serif">Go on, <em>brag a little.</em></h2>
         </div>
         <div class="share-sheet" id="shareSheet">
@@ -27,4 +23,12 @@
           <div class="share-progress" id="shareProgress" hidden aria-hidden="true"><i id="shareProgressFill"></i></div>
           <p class="share-status" id="shareStatus" role="status" aria-live="polite">1080×1920 · no prompts, projects or titles</p>
         </div>
+      </div>
+      <div class="share-arrows" id="shareArrows" hidden>
+        <button type="button" class="sp-arrow sp-prev" id="sharePgPrev" data-dir="prev" aria-label="Previous picture page">
+          <svg viewBox="0 0 7 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="2" height="1"/><rect x="2" y="3" width="2" height="1"/><rect x="1" y="4" width="2" height="1"/><rect x="0" y="5" width="2" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="2" y="7" width="2" height="1"/><rect x="3" y="8" width="2" height="1"/><rect x="4" y="9" width="1" height="1"/></g></svg>
+        </button>
+        <button type="button" class="sp-arrow sp-next" id="sharePgNext" data-dir="next" aria-label="Next picture page">
+          <svg viewBox="0 0 7 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="2" y="1" width="1" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/><rect x="5" y="5" width="2" height="1"/><rect x="4" y="6" width="2" height="1"/><rect x="3" y="7" width="2" height="1"/><rect x="2" y="8" width="2" height="1"/><rect x="2" y="9" width="1" height="1"/></g></svg>
+        </button>
       </div>

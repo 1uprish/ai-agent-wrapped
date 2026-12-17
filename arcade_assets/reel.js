@@ -273,12 +273,12 @@
   function summaryPageObj(i){
     if(REEL_SUMMARY_PAGES[i]) return REEL_SUMMARY_PAGES[i];
     if(i === 0) return {
-      id: 'where-it-went', page: 1, theme: 'lime', key: REEL.LIME, eyebrow: 'WHERE IT WENT', kicker: 'THIS YEAR I RAN',
-      money: REEL_SUMMARY.money || '', local: REEL_SUMMARY.local || '', tagline: REEL_SUMMARY.tagline || 'worth of AI at API list prices.',
-      sub: REEL_SUMMARY.sub || '', label: 'WHERE IT WENT', tools: REEL_SUMMARY.tools || [], top_model: null
+      id: 'year-summary', page: 1, theme: 'lime', key: REEL.LIME, eyebrow: 'YEAR SUMMARY', pager_label: 'Year summary', kicker: 'YOUR YEAR, WRAPPED',
+      tokens: REEL_SUMMARY.tokens || '', tokens_unit: 'tokens', sub: REEL_SUMMARY.sub || '', label: 'WHERE YOUR TOKENS WENT',
+      tools: REEL_SUMMARY.tools || [], tiles: (REEL_SUMMARY.tiles || []).slice(0, 6)
     };
     return {
-      id: 'your-year-in-days', page: 2, theme: 'lilac', key: REEL.VIOLET, eyebrow: 'YOUR YEAR IN DAYS', kicker: 'YOU SHOWED UP',
+      id: 'your-year-in-days', page: 2, theme: 'lilac', key: REEL.VIOLET, eyebrow: 'YOUR YEAR IN DAYS', pager_label: 'Your year in days', kicker: 'YOU SHOWED UP',
       hero_value: String(META.year), hero_unit: 'tokens', sub: REEL_SUMMARY.sub || '', label: 'YOUR YEAR IN DAYS',
       tiles: (REEL_SUMMARY.tiles || []).slice(1)
     };
@@ -383,49 +383,43 @@
     drawSummaryBg(ctx, 'lime');
     ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     drawSummaryMasthead(ctx, key);
-    ctx.fillStyle = key; ctx.font = '700 30px ' + MONO; tracked(ctx, P.kicker || 'THIS YEAR I RAN', L, 300, 4.0);
-    var ms = fitPix(ctx, P.money || '', 196, CW + 8, '400');
-    ctx.fillStyle = key; ctx.font = '400 ' + ms + 'px ' + PIX; ctx.fillText(P.money || '', L - 8, 510);
-    var y = 600;
-    if(P.local){
-      var ls = fitPix(ctx, '≈ ' + P.local, 82, CW, '400');
-      ctx.fillStyle = hexA(FG, .94); ctx.font = '400 ' + ls + 'px ' + PIX; ctx.fillText('≈ ' + P.local, L - 4, y);
-      y += 58;
-    }
-    var tag = P.tagline || 'worth of AI at API list prices.';
-    var tg = fitPix(ctx, tag, 42, CW, '400');
-    ctx.fillStyle = hexA(FG, .8); ctx.font = '400 ' + tg + 'px ' + PIX; ctx.fillText(tag, L - 2, y);
+    ctx.fillStyle = key; ctx.font = '700 30px ' + MONO; tracked(ctx, P.kicker || 'YOUR YEAR, WRAPPED', L, 300, 4.0);
+    var tokens = P.tokens || REEL_SUMMARY.tokens || '';
+    var hs = fitPix(ctx, tokens, 216, CW + 8, '400');
+    ctx.fillStyle = key; ctx.font = '400 ' + hs + 'px ' + PIX; ctx.fillText(tokens, L - 8, 512);
+    ctx.fillStyle = FG; ctx.font = '400 56px ' + PIX; ctx.fillText(P.tokens_unit || 'tokens', L - 2, 586);
     var sub = P.sub || '', ss = 30; ctx.font = '400 ' + ss + 'px ' + MONO;
     while(ss > 20 && ctx.measureText(sub).width > CW){ ss -= 2; ctx.font = '400 ' + ss + 'px ' + MONO; }
-    ctx.fillStyle = hexA(FG, .62); ctx.fillText(sub, L, y + 66);
-    var divY = y + 112;
-    ctx.fillStyle = hexA(FG, .16); ctx.fillRect(L, divY, CW, 2);
-    ctx.fillStyle = hexA(FG, .6); ctx.font = '700 25px ' + MONO; tracked(ctx, P.label || 'WHERE IT WENT', L, divY + 62, 2.8);
-    var tools = P.tools || [], sumShare = 0;
+    ctx.fillStyle = hexA(FG, .62); ctx.fillText(sub, L, 652);
+    ctx.fillStyle = hexA(FG, .16); ctx.fillRect(L, 700, CW, 2);
+    ctx.fillStyle = hexA(FG, .6); ctx.font = '700 25px ' + MONO; tracked(ctx, P.label || 'WHERE YOUR TOKENS WENT', L, 760, 2.6);
+    var tools = (P.tools || []).slice(0, 4), sumShare = 0;
     tools.forEach(function(t){ sumShare += Math.max(0, t.share || 0); });
-    var barY = divY + 90, barH = 26, x = L;
+    var barY = 788, barH = 26, x = L;
     tools.forEach(function(t, i){
       var share = Math.max(0, t.share || 0) / (sumShare || 1);
       var w = i === tools.length - 1 ? Math.max(10, R - x) : Math.max(10, Math.round(CW * share));
       ctx.fillStyle = t.color; rounded(ctx, x, barY, Math.max(6, w - 5), barH, 8); ctx.fill(); x += w;
     });
-    var rowY = divY + 176;
+    var rowY = 872;
     tools.forEach(function(t){
       ctx.fillStyle = t.color; rounded(ctx, L, rowY - 26, 16, 16, 4); ctx.fill();
       ctx.fillStyle = FG; var ns = fitPix(ctx, t.name, 40, CW * .52, '400'); ctx.font = '400 ' + ns + 'px ' + PIX; ctx.fillText(t.name, L + 28, rowY);
       ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .92); ctx.font = '400 36px ' + PIX; ctx.fillText(t.val, R - 136, rowY);
       ctx.fillStyle = t.color; ctx.fillText(t.pct, R, rowY); ctx.textAlign = 'left';
-      rowY += 58;
+      rowY += 56;
     });
-    if(P.top_model){
-      var cardY = Math.max(rowY + 12, 1290), cardH = 164;
-      ctx.fillStyle = 'rgba(8,11,20,.74)'; rounded(ctx, L, cardY, CW, cardH, 26); ctx.fill();
-      ctx.strokeStyle = hexA(key, .38); ctx.lineWidth = 2; rounded(ctx, L, cardY, CW, cardH, 26); ctx.stroke();
-      ctx.fillStyle = key; rounded(ctx, L + 30, cardY + 34, 8, 30, 4); ctx.fill();
-      ctx.fillStyle = hexA(FG, .64); ctx.font = '700 25px ' + MONO; tracked(ctx, P.top_model.label || 'TOP MODEL', L + 54, cardY + 58, 2.6);
-      var nm = fitPix(ctx, P.top_model.name || '', 62, CW - 330, '400'); ctx.fillStyle = FG; ctx.font = '400 ' + nm + 'px ' + PIX; ctx.fillText(P.top_model.name || '', L + 28, cardY + 126);
-      ctx.textAlign = 'right'; var ps = fitPix(ctx, P.top_model.pct || '', 58, 190, '400'); ctx.fillStyle = key; ctx.font = '400 ' + ps + 'px ' + PIX; ctx.fillText(P.top_model.pct || '', R - 28, cardY + 126); ctx.textAlign = 'left';
-    }
+    var tiles = (P.tiles || []).slice(0, 6), gapX = 18, gapY = 16, colW = (CW - gapX) / 2, tileH = 150, startY = 1086;
+    tiles.forEach(function(t, i){
+      var col = i % 2, row = Math.floor(i / 2), tx = L + col * (colW + gapX), ty = startY + row * (tileH + gapY);
+      ctx.fillStyle = 'rgba(8,11,20,.76)'; rounded(ctx, tx, ty, colW, tileH, 24); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2; rounded(ctx, tx, ty, colW, tileH, 24); ctx.stroke();
+      ctx.fillStyle = t.color || key; rounded(ctx, tx + 24, ty + 24, 7, 22, 4); ctx.fill();
+      ctx.fillStyle = hexA(FG, .64); ctx.font = '700 24px ' + MONO; tracked(ctx, t.label, tx + 42, ty + 43, 2.1);
+      var val = String(t.value || ''), vs = 48; ctx.font = '400 ' + vs + 'px ' + PIX;
+      while(vs > 22 && ctx.measureText(val).width > colW - 48){ vs -= 2; ctx.font = '400 ' + vs + 'px ' + PIX; }
+      ctx.fillStyle = t.color || FG; ctx.fillText(val, tx + 24, ty + tileH - 26);
+    });
     drawSummaryFooter(ctx, 1);
   }
   function drawSummaryPage2(ctx, P){
@@ -463,7 +457,7 @@
 
   var shareSlide = byId('slide-share');
   var previewCanvas = byId('sharePreview');
-  var chaptersEl = byId('reelChapters'), tabsEl = byId('shareTabs'), pagerEl = byId('sharePager');
+  var chaptersEl = byId('reelChapters'), tabsEl = byId('shareTabs'), arrowsEl = byId('shareArrows'), prevPgBtn = byId('sharePgPrev'), nextPgBtn = byId('sharePgNext');
   var shareBtn = byId('shareBtn'), shareBtnLabel = byId('shareBtnLabel'), shareStatus = byId('shareStatus'), shareProg = byId('shareProgress'), shareProgFill = byId('shareProgressFill');
   var CLIP_STATUS_DEFAULT = '1080×1920 · no prompts or titles';
   var PICTURE_STATUS_DEFAULT = 'PNG 1080×1920 · no prompts or titles';
@@ -495,7 +489,7 @@
     var eb = shareSlide ? shareSlide.querySelector('.share-head .eyebrow') : null;
     var head = shareSlide ? shareSlide.querySelector('.share-head') : null;
     var sheet = byId('shareSheet');
-    var anchor = isPic ? ((pagerEl && !pagerEl.hidden) ? pagerEl : eb) : head;
+    var anchor = isPic ? eb : head;
     var anR = anchor ? anchor.getBoundingClientRect() : null, shR = sheet ? sheet.getBoundingClientRect() : null;
     var topCss = anR ? (anR.bottom - bgR.top + 8) : 70;
     var bottomCss = shR ? (shR.top - bgR.top - 10) : (bgR.height - 104);
@@ -522,6 +516,12 @@
     ctx.restore();
     ctx.fillStyle = 'rgba(5,6,12,.62)'; ctx.fillRect(0, 0, cw, ch);
     var rect = previewCard(); if(!rect) return;
+    if(arrowsEl && shareMode === 'picture'){
+      var bgR2 = previewCanvas.getBoundingClientRect(), sr = shareSlide ? shareSlide.getBoundingClientRect() : bgR2;
+      var cyCss = bgR2.top + ((rect.y + rect.h / 2) / previewCanvas.height) * bgR2.height - sr.top;
+      var arr = arrowsEl.querySelectorAll('.sp-arrow');
+      for(var ai = 0; ai < arr.length; ai++) arr[ai].style.top = Math.round(cyCss) + 'px';
+    }
     var X = rect.x, Y = rect.y, W = rect.w, H = rect.h, R = Math.min(24 * rect.scale, W * .075);
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 42 * rect.scale; ctx.shadowOffsetY = 20 * rect.scale;
@@ -547,23 +547,19 @@
     }
   }
   function defaultStatus(){ return shareMode === 'picture' ? PICTURE_STATUS_DEFAULT : CLIP_STATUS_DEFAULT; }
-  function summaryPageLabel(){ var p = summaryPageObj(sharePage); return p ? (p.eyebrow || 'Where it went') : 'Where it went'; }
+  function summaryPageLabel(){ var p = summaryPageObj(sharePage); return p ? (p.pager_label || p.eyebrow || 'Year summary') : 'Year summary'; }
   function syncPagerUi(){
-    if(!pagerEl) return;
-    var bs = pagerEl.querySelectorAll('.sp-tab');
-    for(var i = 0; i < bs.length; i++){
-      var on = parseInt(bs[i].getAttribute('data-page'), 10) === sharePage;
-      bs[i].classList.toggle('sel', on);
-      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-      bs[i].setAttribute('tabindex', on ? '0' : '-1');
-    }
+    var other = summaryPageObj((sharePage + 1) % 2);
+    var lbl = String((other && (other.pager_label || other.eyebrow)) || 'next page').toLowerCase();
+    if(prevPgBtn) prevPgBtn.setAttribute('aria-label', 'Previous picture page: ' + lbl);
+    if(nextPgBtn) nextPgBtn.setAttribute('aria-label', 'Next picture page: ' + lbl);
   }
   function updatePictureAria(){
     if(!previewCanvas) return;
     previewCanvas.setAttribute('aria-label', 'Summary picture, page ' + (sharePage + 1) + ' of 2 (' + summaryPageLabel() + ') of your ' + META.year + ' wrapped.');
   }
   function setSharePage(i){
-    i = Math.max(0, Math.min(1, i | 0));
+    i = ((i % 2) + 2) % 2;
     sharePage = i; syncPagerUi(); clearTimeout(statusTimer);
     if(shareMode === 'picture'){
       updatePictureAria();
@@ -588,7 +584,7 @@
     }
     clearTimeout(statusTimer);
     sizePreview();
-    if(pagerEl) pagerEl.hidden = mode !== 'picture';
+    if(arrowsEl) arrowsEl.hidden = mode !== 'picture';
     if(mode === 'picture'){
       if(changed) sharePage = 0;
       syncPagerUi();
@@ -656,21 +652,25 @@
     });
   }
 
-  if(pagerEl){
-    pagerEl.addEventListener('click', function(e){
+  function stepSharePage(dir){
+    if(shareBusy || reelRecording) return;
+    setSharePage((sharePage + (dir < 0 ? -1 : 1) + 2) % 2);
+  }
+  if(arrowsEl){
+    arrowsEl.addEventListener('click', function(e){
       e.stopPropagation();
-      if(shareBusy || reelRecording) return;
-      var b = e.target && e.target.closest ? e.target.closest('.sp-tab') : null;
+      var b = e.target && e.target.closest ? e.target.closest('.sp-arrow') : null;
       if(!b) return;
-      setSharePage(parseInt(b.getAttribute('data-page'), 10) || 0);
+      stepSharePage(b.getAttribute('data-dir') === 'prev' ? -1 : 1);
     });
-    pagerEl.addEventListener('keydown', function(e){
+    arrowsEl.addEventListener('keydown', function(e){
       if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
       e.preventDefault(); e.stopPropagation();
       if(shareBusy || reelRecording) return;
-      var next = e.key === 'Home' ? 0 : (e.key === 'End' ? 1 : (sharePage === 0 ? 1 : 0));
-      setSharePage(next);
-      var sel = pagerEl.querySelector('.sp-tab.sel'); if(sel) sel.focus();
+      if(e.key === 'Home') setSharePage(0);
+      else if(e.key === 'End') setSharePage(1);
+      else stepSharePage(e.key === 'ArrowLeft' ? -1 : 1);
+      var b = e.target && e.target.closest ? e.target.closest('.sp-arrow') : null; if(b) b.focus();
     });
   }
 
