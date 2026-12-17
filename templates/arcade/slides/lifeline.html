@@ -9,12 +9,12 @@
             <span>One bar = 1 week · {{ v.weeks }} weeks</span>
             <span><i class="yip-mskey"></i>milestone</span>
           </div>
-          <div class="yip-bandrow" aria-hidden="true"><span class="yip-band-tag" id="yipBandTag">{{ v.band_tag }}</span></div>
           <div class="yip-chart" id="yipChart" tabindex="0" role="group" aria-label="Weekly tokens for {{ year }}, one bar per week from {{ v.first }} to {{ v.last }}. Use left and right arrow keys to move by week.">
             <div class="yip-plot" id="yipPlot">
               <span class="yip-band" id="yipBand" aria-hidden="true"></span>
               <div class="yip-bars" id="yipBars" aria-hidden="true"></div>
               <i class="yip-cursor" id="yipCursor" aria-hidden="true"></i>
+              <span class="yip-streak-tip" id="yipStreakTip" aria-hidden="true"></span>
             </div>
             <div class="yip-months" id="yipMonths" aria-hidden="true"></div>
           </div>

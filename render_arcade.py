@@ -311,7 +311,6 @@ def build_lifeline(d, X):
     active_days = len(dates)
     return slide("slide-lifeline", "Days active", "lifeline", {
         "active_days": active_days, "day_word": plural(active_days, "day"), "span_days": span_days, "weeks": weeks,
-        "band_tag": f"{st['days']} days in a row" if st.get("days", 0) >= 2 else "",
         "first": short_date(dates[0]), "last": short_date(dates[-1]), "total_label": fmt_tok(d["totals"]["tokens"]),
     })
 

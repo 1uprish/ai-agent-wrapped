@@ -662,9 +662,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .yip-count b{color:var(--ink);font-weight:700}
 .yip-sub{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:.5rem;letter-spacing:.02em;color:var(--muted);margin-top:4px}
 .yip-mskey{display:inline-block;width:5px;height:5px;border-radius:1px;background:var(--ink);margin-right:7px;transform:rotate(45deg);vertical-align:1px;opacity:.8}
-.yip-bandrow{position:relative;height:19px;margin-top:9px}
-.yip-band-tag{position:absolute;top:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center;font-family:var(--mono);font-size:.5rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--lime);white-space:nowrap;z-index:1}
-.yip-chart{margin-top:0;outline:none}
+.yip-streak-tip{position:absolute;top:6px;left:0;z-index:4;padding:4px 8px;border-radius:7px;background:var(--lime);color:#05060c;font-family:var(--pixel);font-weight:400;font-size:.62rem;line-height:1;letter-spacing:.005em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.45);pointer-events:none;opacity:0;transform:translateY(4px) scale(.94);transform-origin:center top;transition:opacity 140ms ease,transform 160ms var(--ease-out)}
+.yip-streak-tip.show{opacity:1;transform:none}
+.yip-chart{margin-top:10px;outline:none}
 .yip-chart:focus-visible{outline:2px solid var(--lime);outline-offset:6px;border-radius:6px}
 .yip-plot{position:relative;height:clamp(154px,53cqw,226px);border-bottom:1px solid rgba(255,255,255,.16);background-image:linear-gradient(to top,rgba(255,255,255,.065) 1px,transparent 1px);background-size:100% 25%;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .yip-band{position:absolute;top:0;bottom:0;left:23.91%;width:34.78%;background:linear-gradient(180deg,rgba(216,255,62,.11),rgba(216,255,62,.025));box-shadow:inset 1px 0 0 rgba(216,255,62,.3),inset -1px 0 0 rgba(216,255,62,.3);border-radius:7px 7px 0 0;z-index:0}
@@ -693,11 +693,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* Year in Pixels entrance — the skyline grows left to right, then the annotations settle */
 #slide-lifeline .yip-panel{opacity:0;transform:translateY(8px);transition:opacity 280ms var(--ease-out),transform 320ms var(--ease-out)}
 #slide-lifeline.in .yip-panel{opacity:1;transform:none}
-#slide-lifeline .yip-band,#slide-lifeline .yip-bandrow,#slide-lifeline .yip-band-tag,#slide-lifeline .yip-months,#slide-lifeline .yip-cursor,#slide-lifeline .yip-read{opacity:0;transition:opacity 320ms var(--ease-out) 340ms}
-#slide-lifeline.in .yip-band,#slide-lifeline.in .yip-bandrow,#slide-lifeline.in .yip-band-tag,#slide-lifeline.in .yip-months,#slide-lifeline.in .yip-cursor,#slide-lifeline.in .yip-read{opacity:1}
+#slide-lifeline .yip-band,#slide-lifeline .yip-months,#slide-lifeline .yip-cursor,#slide-lifeline .yip-read{opacity:0;transition:opacity 320ms var(--ease-out) 340ms}
+#slide-lifeline.in .yip-band,#slide-lifeline.in .yip-months,#slide-lifeline.in .yip-cursor,#slide-lifeline.in .yip-read{opacity:1}
 #slide-lifeline .yip-read{transition-delay:420ms}
 
-@media (max-width:360px){.yip-panel{padding:11px 10px 10px}.yip-title{font-size:.52rem}.yip-count{font-size:.46rem}.yip-sub{font-size:.46rem}.yip-plot{height:clamp(128px,44cqw,158px)}.yip-bandrow{height:17px;margin-top:7px}.yip-band-tag{font-size:.46rem}.yip-read{margin-top:9px;padding-top:8px;min-height:0}.yip-date{font-size:.92rem}.yip-val{font-size:.46rem}.yip-val b{font-size:.78rem}.life-meta{font-size:.5rem}.life-event{font-size:.74rem}.wbar{width:calc(100% - 1.5px);border-radius:2px 2px 0 0}.wmile{width:4px;height:4px;margin-left:-2px;bottom:calc(var(--h) + 5px)}.yip-months{margin-top:7px}.yip-months span{font-size:.42rem}}
+@media (max-width:360px){.yip-panel{padding:11px 10px 10px}.yip-title{font-size:.52rem}.yip-count{font-size:.46rem}.yip-sub{font-size:.46rem}.yip-plot{height:clamp(128px,44cqw,158px)}.yip-chart{margin-top:8px}.yip-streak-tip{top:5px;padding:3px 7px;font-size:.56rem}.yip-read{margin-top:9px;padding-top:8px;min-height:0}.yip-date{font-size:.92rem}.yip-val{font-size:.46rem}.yip-val b{font-size:.78rem}.life-meta{font-size:.5rem}.life-event{font-size:.74rem}.wbar{width:calc(100% - 1.5px);border-radius:2px 2px 0 0}.wmile{width:4px;height:4px;margin-left:-2px;bottom:calc(var(--h) + 5px)}.yip-months{margin-top:7px}.yip-months span{font-size:.42rem}}
 @media (max-width:360px){.pr-badge{padding:6px 7px 7px}.pr-badge-name{font-size:.56rem}.pr-badge-pct{font-size:.44rem}.pr-head{font-size:.46rem}}
 @media (max-width:360px){.outro-body{gap:11px}.reel-wrap{width:clamp(112px,36cqw,132px)}.outro-copy{font-size:.74rem;line-height:1.45}.outro-side{gap:.4rem}.share-btn{min-height:46px;font-size:.68rem}.share-status{font-size:.45rem}.reel-ch{padding:0 7px;gap:4px;font-size:.56rem;height:33px}.reel-foot-head{font-size:.44rem}.reel-meta{font-size:.42rem}}
 @media (prefers-reduced-motion:reduce){
@@ -712,7 +712,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   #slide-corp .hc.sel i{box-shadow:0 0 0 2px var(--ink)!important}
   #slide-corp .corp-bar i{transition:none!important}
   #slide-corp .cal-grid{opacity:1!important;transition:none!important}
-  #slide-lifeline .yip-panel,#slide-lifeline .yip-bandrow,#slide-lifeline .yip-band,#slide-lifeline .yip-band-tag,#slide-lifeline .yip-months,#slide-lifeline .yip-cursor,#slide-lifeline .yip-read{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
+  #slide-lifeline .yip-panel,#slide-lifeline .yip-band,#slide-lifeline .yip-months,#slide-lifeline .yip-cursor,#slide-lifeline .yip-read{transform:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0ms!important}
+  .yip-streak-tip{transform:none!important;transition:opacity .15s ease!important}
   #slide-lifeline .wbar{transform:none!important;transition:none!important;filter:none!important}
   #slide-lifeline .wmile{transition:none!important;transform:rotate(45deg)!important}
   #slide-lifeline .wmile.on{transform:rotate(45deg) scale(1.5)!important}
@@ -1024,7 +1025,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .music-btn::before,.auto-btn::before{content:"";position:absolute;inset:-9px;border-radius:999px}
 
 /* Readable functional micro-labels (floor ~9px; body stays 12px+) */
-.hint,.od-head span:last-child,.od-name em,.gc-title,.gc-count,.gc-mtok span,.gc-mstat,.gc-who,.gc-sys,.gc-typing,.ice-k,.pt-k,.pt-math,.pt-rate,.pt-idx,.cal-sub,.cal-range,.cal-months,.cal-foot,.pr-count,.pr-head,.sky-head,.reign-tag,.mlab,.sky-legend,.sky-read-head,.yip-sub,.yip-band-tag,.yip-count,.yip-val,.life-meta,.share-status,.reel-meta,.reel-foot-head{font-size:.56rem}
+.hint,.od-head span:last-child,.od-name em,.gc-title,.gc-count,.gc-mtok span,.gc-mstat,.gc-who,.gc-sys,.gc-typing,.ice-k,.pt-k,.pt-math,.pt-rate,.pt-idx,.cal-sub,.cal-range,.cal-months,.cal-foot,.pr-count,.pr-head,.sky-head,.reign-tag,.mlab,.sky-legend,.sky-read-head,.yip-sub,.yip-count,.yip-val,.life-meta,.share-status,.reel-meta,.reel-foot-head{font-size:.56rem}
 .cal-days,.yip-months span,.pr-badge-pct,.share-tab span{font-size:.54rem}
 .tm-era,.tm-src,.card-chip{font-size:.58rem}
 .pt-foot,.corp-foot,.ice-scope{font-size:.6rem}
@@ -1313,12 +1314,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
             <span>One bar = 1 week · 49 weeks</span>
             <span><i class="yip-mskey"></i>milestone</span>
           </div>
-          <div class="yip-bandrow" aria-hidden="true"><span class="yip-band-tag" id="yipBandTag">13 days in a row</span></div>
           <div class="yip-chart" id="yipChart" tabindex="0" role="group" aria-label="Weekly tokens for , one bar per week from Jan 8 to Dec 10. Use left and right arrow keys to move by week.">
             <div class="yip-plot" id="yipPlot">
               <span class="yip-band" id="yipBand" aria-hidden="true"></span>
               <div class="yip-bars" id="yipBars" aria-hidden="true"></div>
               <i class="yip-cursor" id="yipCursor" aria-hidden="true"></i>
+              <span class="yip-streak-tip" id="yipStreakTip" aria-hidden="true"></span>
             </div>
             <div class="yip-months" id="yipMonths" aria-hidden="true"></div>
           </div>
@@ -1770,7 +1771,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="pr-top"><span class="pr-ico" id="prIco" style="--c:#9d8cff" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/></svg></span><span class="pr-count" id="prCount">01 / 07</span></div>
         <div class="pr-body" id="prSwap">
           <div class="verdict grad" id="prVerdict">The Delegator.</div>
-          <p class="psub" id="prSub"><built-in method copy of dict object at 0x109ffa040></p>
+          <p class="psub" id="prSub"><built-in method copy of dict object at 0x105f0acc0></p>
           <div class="pr-score"><div class="pr-score-top"><span id="prLabel">DELEGATOR</span><b id="prPct">20.8%</b></div><div class="trait-bar"><i id="prBar" style="transform:scaleX(0.208)"></i></div></div>
         </div>
         <div class="pr-head"><span>All your sides · 7 personas</span><span>Tap to swap</span></div>
@@ -3185,34 +3186,31 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
       }
     }
     if(monthsEl) monthsEl.innerHTML = monthHtml.join('');
-    // streak band snapped to its week columns (label is clamped inside the plot so it never bleeds past the panel)
-    var band = byId('yipBand'), bandTag = byId('yipBandTag');
-    var bandRow = bandTag ? bandTag.parentElement : null;
-    function placeBandTag(){
-      if(!band || !bandTag || !bandRow) return;
-      var rowW = bandRow.clientWidth || 0; if(!rowW) return;
-      var rRect = bandRow.getBoundingClientRect(), bRect = band.getBoundingClientRect();
-      bandTag.style.left = '0px';
-      var tw = bandTag.offsetWidth || 0;
-      var center = (bRect.left - rRect.left) + bRect.width / 2;
-      var left = Math.max(0, Math.min(rowW - tw, center - tw / 2));
-      bandTag.style.left = Math.round(left) + 'px';
-      bandTag.style.transform = 'none';
+    // streak band snapped to its week columns; the "N days" hint only shows while hovering the green weeks
+    var band = byId('yipBand'), streakTip = byId('yipStreakTip');
+    var hasStreak = !!(STREAK_S && STREAK_E && Y.streakDays >= 2);
+    function placeStreakTip(){
+      if(!streakTip || !band || !plot) return;
+      var pw = plot.clientWidth || 0; if(!pw) return;
+      var left = band.offsetLeft + band.offsetWidth / 2 - streakTip.offsetWidth / 2;
+      var maxL = Math.max(2, pw - streakTip.offsetWidth - 2);
+      streakTip.style.left = Math.round(Math.max(2, Math.min(maxL, left))) + 'px';
     }
-    if(STREAK_S && STREAK_E && Y.streakDays >= 2){
+    if(hasStreak){
       var sFirst = -1, sLast = -1;
       WEEKS.forEach(function(w){ if(w.streak){ if(sFirst < 0) sFirst = w.i; sLast = w.i; } });
       if(sFirst >= 0){
         var bl = (sFirst / W * 100).toFixed(3) + '%', bw = ((sLast - sFirst + 1) / W * 100).toFixed(3) + '%';
         if(band){ band.style.left = bl; band.style.width = bw; }
-        if(bandTag){ bandTag.style.width = 'auto'; bandTag.textContent = Y.streakDays + ' days in a row'; }
-        requestAnimationFrame(placeBandTag);
-        window.addEventListener('resize', placeBandTag);
-        if(document.fonts && document.fonts.ready){ document.fonts.ready.then(placeBandTag); }
-      }
-    } else {
+        if(streakTip){ streakTip.textContent = Y.streakDays + ' days'; }
+        requestAnimationFrame(placeStreakTip);
+        window.addEventListener('resize', placeStreakTip);
+        if(document.fonts && document.fonts.ready){ document.fonts.ready.then(placeStreakTip); }
+      } else { hasStreak = false; }
+    }
+    if(!hasStreak){
       if(band) band.style.display = 'none';
-      if(bandTag) bandTag.style.display = 'none';
+      if(streakTip) streakTip.style.display = 'none';
     }
     var peakIdx = 0; for(var p=0;p<W;p++){ if(WEEKS[p].tokens === MAXWEEK){ peakIdx = p; break; } }
     var curIdx = peakIdx;
@@ -3259,13 +3257,34 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
       var r = plot.getBoundingClientRect(); if(!r.width) return;
       selectWeek(Math.floor((x - r.left) / r.width * W));
     }
+    function onStreakWeek(x){
+      if(!hasStreak) return false;
+      var r = plot.getBoundingClientRect(); if(!r.width || !W) return false;
+      var i = Math.floor((x - r.left) / r.width * W);
+      if(i < 0) i = 0; else if(i >= W) i = W - 1;
+      return !!(WEEKS[i] && WEEKS[i].streak);
+    }
+    function showStreakTip(on){
+      if(!streakTip || !hasStreak) return;
+      streakTip.classList.toggle('show', !!on);
+    }
     plot.addEventListener('pointerdown', function(e){
       if(e.pointerType === 'mouse' && e.button !== 0) return;
       e.stopPropagation(); dragging = true; pickAt(e.clientX);
+      showStreakTip(onStreakWeek(e.clientX));
       try{ plot.setPointerCapture(e.pointerId); }catch(err){}
     });
-    plot.addEventListener('pointermove', function(e){ if(dragging) pickAt(e.clientX); });
-    function end(e){ dragging = false; try{ plot.releasePointerCapture(e.pointerId); }catch(err){} }
+    plot.addEventListener('pointermove', function(e){
+      if(dragging) pickAt(e.clientX);
+      showStreakTip(onStreakWeek(e.clientX));
+    });
+    plot.addEventListener('pointerleave', function(){ if(!dragging) showStreakTip(false); });
+    function end(e){
+      dragging = false; try{ plot.releasePointerCapture(e.pointerId); }catch(err){}
+      if(e.pointerType !== 'mouse'){ showStreakTip(false); return; }
+      var r = plot.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showStreakTip(false);
+    }
     plot.addEventListener('pointerup', end); plot.addEventListener('pointercancel', end);
     chart.addEventListener('click', function(e){ e.stopPropagation(); });
     chart.addEventListener('keydown', function(e){

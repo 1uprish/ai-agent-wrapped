@@ -103,6 +103,10 @@ class RenderTests(unittest.TestCase):
         self.assertIn("that’s a wrap", page)
         self.assertNotIn("starts in", page)
         self.assertNotIn("tm-truth", page)
+        self.assertIn('id="yipStreakTip"', page)
+        self.assertNotIn("yip-band-tag", page)
+        self.assertNotIn("yip-bandrow", page)
+        self.assertNotIn("days in a row", page)
 
     def test_minimal_single_tool_only_gets_supported_cards(self):
         sessions = [

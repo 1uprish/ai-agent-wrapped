@@ -212,34 +212,31 @@
       }
     }
     if(monthsEl) monthsEl.innerHTML = monthHtml.join('');
-    // streak band snapped to its week columns (label is clamped inside the plot so it never bleeds past the panel)
-    var band = byId('yipBand'), bandTag = byId('yipBandTag');
-    var bandRow = bandTag ? bandTag.parentElement : null;
-    function placeBandTag(){
-      if(!band || !bandTag || !bandRow) return;
-      var rowW = bandRow.clientWidth || 0; if(!rowW) return;
-      var rRect = bandRow.getBoundingClientRect(), bRect = band.getBoundingClientRect();
-      bandTag.style.left = '0px';
-      var tw = bandTag.offsetWidth || 0;
-      var center = (bRect.left - rRect.left) + bRect.width / 2;
-      var left = Math.max(0, Math.min(rowW - tw, center - tw / 2));
-      bandTag.style.left = Math.round(left) + 'px';
-      bandTag.style.transform = 'none';
+    // streak band snapped to its week columns; the "N days" hint only shows while hovering the green weeks
+    var band = byId('yipBand'), streakTip = byId('yipStreakTip');
+    var hasStreak = !!(STREAK_S && STREAK_E && Y.streakDays >= 2);
+    function placeStreakTip(){
+      if(!streakTip || !band || !plot) return;
+      var pw = plot.clientWidth || 0; if(!pw) return;
+      var left = band.offsetLeft + band.offsetWidth / 2 - streakTip.offsetWidth / 2;
+      var maxL = Math.max(2, pw - streakTip.offsetWidth - 2);
+      streakTip.style.left = Math.round(Math.max(2, Math.min(maxL, left))) + 'px';
     }
-    if(STREAK_S && STREAK_E && Y.streakDays >= 2){
+    if(hasStreak){
       var sFirst = -1, sLast = -1;
       WEEKS.forEach(function(w){ if(w.streak){ if(sFirst < 0) sFirst = w.i; sLast = w.i; } });
       if(sFirst >= 0){
         var bl = (sFirst / W * 100).toFixed(3) + '%', bw = ((sLast - sFirst + 1) / W * 100).toFixed(3) + '%';
         if(band){ band.style.left = bl; band.style.width = bw; }
-        if(bandTag){ bandTag.style.width = 'auto'; bandTag.textContent = Y.streakDays + ' days in a row'; }
-        requestAnimationFrame(placeBandTag);
-        window.addEventListener('resize', placeBandTag);
-        if(document.fonts && document.fonts.ready){ document.fonts.ready.then(placeBandTag); }
-      }
-    } else {
+        if(streakTip){ streakTip.textContent = Y.streakDays + ' days'; }
+        requestAnimationFrame(placeStreakTip);
+        window.addEventListener('resize', placeStreakTip);
+        if(document.fonts && document.fonts.ready){ document.fonts.ready.then(placeStreakTip); }
+      } else { hasStreak = false; }
+    }
+    if(!hasStreak){
       if(band) band.style.display = 'none';
-      if(bandTag) bandTag.style.display = 'none';
+      if(streakTip) streakTip.style.display = 'none';
     }
     var peakIdx = 0; for(var p=0;p<W;p++){ if(WEEKS[p].tokens === MAXWEEK){ peakIdx = p; break; } }
     var curIdx = peakIdx;
@@ -286,13 +283,34 @@
       var r = plot.getBoundingClientRect(); if(!r.width) return;
       selectWeek(Math.floor((x - r.left) / r.width * W));
     }
+    function onStreakWeek(x){
+      if(!hasStreak) return false;
+      var r = plot.getBoundingClientRect(); if(!r.width || !W) return false;
+      var i = Math.floor((x - r.left) / r.width * W);
+      if(i < 0) i = 0; else if(i >= W) i = W - 1;
+      return !!(WEEKS[i] && WEEKS[i].streak);
+    }
+    function showStreakTip(on){
+      if(!streakTip || !hasStreak) return;
+      streakTip.classList.toggle('show', !!on);
+    }
     plot.addEventListener('pointerdown', function(e){
       if(e.pointerType === 'mouse' && e.button !== 0) return;
       e.stopPropagation(); dragging = true; pickAt(e.clientX);
+      showStreakTip(onStreakWeek(e.clientX));
       try{ plot.setPointerCapture(e.pointerId); }catch(err){}
     });
-    plot.addEventListener('pointermove', function(e){ if(dragging) pickAt(e.clientX); });
-    function end(e){ dragging = false; try{ plot.releasePointerCapture(e.pointerId); }catch(err){} }
+    plot.addEventListener('pointermove', function(e){
+      if(dragging) pickAt(e.clientX);
+      showStreakTip(onStreakWeek(e.clientX));
+    });
+    plot.addEventListener('pointerleave', function(){ if(!dragging) showStreakTip(false); });
+    function end(e){
+      dragging = false; try{ plot.releasePointerCapture(e.pointerId); }catch(err){}
+      if(e.pointerType !== 'mouse'){ showStreakTip(false); return; }
+      var r = plot.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showStreakTip(false);
+    }
     plot.addEventListener('pointerup', end); plot.addEventListener('pointercancel', end);
     chart.addEventListener('click', function(e){ e.stopPropagation(); });
     chart.addEventListener('keydown', function(e){
