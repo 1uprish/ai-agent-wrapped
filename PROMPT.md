@@ -17,7 +17,7 @@ CONSENT FIRST (ask, wait, then act — never assume yes)
 
 BOOTSTRAP (after I say yes)
 - If collect_any.py is not in this folder, work from ~/.ai-agent-wrapped instead:
-  git clone --depth 1 https://github.com/1uprish/ai-agent-wrapped.git ~/.ai-agent-wrapped 2>/dev/null || git -C ~/.ai-agent-wrapped pull --ff-only
+  git clone --depth 1 https://github.com/1uprish/ai-agent-wrapped.git ~/.ai-agent-wrapped 2>/dev/null || (git -C ~/.ai-agent-wrapped fetch --depth 1 origin main && git -C ~/.ai-agent-wrapped reset --hard FETCH_HEAD)
   No git? Download https://github.com/1uprish/ai-agent-wrapped/archive/refs/heads/main.zip, unzip it to ~/.ai-agent-wrapped, and cd there.
 - cd ~/.ai-agent-wrapped (or stay put if collect_any.py is already here) and run every step below from that folder.
 - Do not ask me about folders, files or commands. Go straight to collecting after my consent.
