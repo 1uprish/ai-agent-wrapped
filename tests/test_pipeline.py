@@ -686,6 +686,11 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('data-client="cursor"', built)
         self.assertIn("js-copy-config", built)
         self.assertIn('rel="noopener"', built)
+        # Sample-deck preview is the 440x880 wrapped screen only (no side background).
+        self.assertIn("aspect-ratio:440/880", built)
+        self.assertIn("width:440px;height:880px", built)
+        self.assertIn("(w / 440).toFixed(4)", built)
+        self.assertNotIn("aspect-ratio:760/880", built)
 
     def test_site_is_self_contained_with_existing_local_links(self):
         built = (ROOT / "index.html").read_text()

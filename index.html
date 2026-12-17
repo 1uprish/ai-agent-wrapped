@@ -144,8 +144,8 @@ h1 .dot{font-style:normal;color:var(--pink)}
 .vp-bar{height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:560;color:var(--ink);background:#fff}
 .vp-bar a{display:inline-flex;align-items:center;height:44px;margin:-10px 0;padding-left:14px;font-weight:500;font-size:12.5px;color:var(--muted);text-decoration:none;transition:color .15s ease}
 @media (hover:hover) and (pointer:fine){.vp-bar a:hover{color:var(--ink)}}
-.vp-art{position:relative;aspect-ratio:760/880;background:#05060c;overflow:hidden}
-.vp-art iframe{position:absolute;left:50%;top:50%;width:760px;height:880px;border:0;display:block;transform-origin:center center;pointer-events:auto}
+.vp-art{position:relative;aspect-ratio:440/880;background:#05060c;overflow:hidden}
+.vp-art iframe{position:absolute;left:50%;top:50%;width:440px;height:880px;border:0;display:block;transform-origin:center center;pointer-events:auto}
 .vp-hit{display:none}
 .vp-hit:active{background:rgba(5,6,12,.18)}
 @media (max-width:920px){
@@ -760,14 +760,14 @@ DISPLAY NAME (optional, never block the deck for it)
     });
   })();
 
-  // preview: fit the 760x880 deck into its frame with a transform scale
+  // preview: fit the 440x880 deck screen into its frame with a transform scale (no side background)
   (function(){
     var art = document.querySelector('.vp-art'), frame = art && art.querySelector('iframe');
     if(!art || !frame) return;
     function fit(){
       var w = art.clientWidth;
       if(!w) return;
-      frame.style.transform = 'translate(-50%,-50%) scale(' + (w / 760).toFixed(4) + ')';
+      frame.style.transform = 'translate(-50%,-50%) scale(' + (w / 440).toFixed(4) + ')';
     }
     window.addEventListener('resize', fit, {passive:true});
     if(window.ResizeObserver) new ResizeObserver(fit).observe(art);
