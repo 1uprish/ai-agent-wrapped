@@ -1254,9 +1254,35 @@ def sync_days_export(data, out_path):
 
 
 # --------------------------------------------------------------------------- main
+def select_data_year(requested_year, imports, settings, probe, builtins, now=None):
+    """Build for the requested year, or default to the latest active year (so New Year runs never show an empty deck)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if requested_year is not None:
+        return build(requested_year, imports, settings, probe=probe, builtins=builtins), requested_year
+    year = now.year
+    data = build(year, imports, settings, probe=probe, builtins=builtins)
+    if not data["totals"]["tokens"]:
+        candidates = [year - 1, year - 2, year - 3]
+    elif now.month <= 2:
+        candidates = [year - 1]
+    else:
+        candidates = []
+    for cy in candidates:
+        cand = build(cy, imports, settings, probe=probe, builtins=builtins)
+        if not cand["totals"]["tokens"]:
+            continue
+        if data["totals"]["tokens"] and now.month <= 2 and cand["totals"]["tokens"] <= data["totals"]["tokens"]:
+            continue
+        data, year = cand, cy
+        break
+    if year != now.year:
+        data["meta"]["year_fallback_from"] = now.year
+    return data, year
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--year", type=int, default=dt.datetime.now(dt.timezone.utc).year)
+    ap.add_argument("--year", type=int, default=None, help="year to wrap (default: latest active year, starting from the current UTC year)")
     ap.add_argument("--out", default=str(ROOT / "data" / "wrapped.json"))
     ap.add_argument("--import", dest="imports", action="append", default=[], help="import JSON file or directory (repeatable)")
     ap.add_argument("--no-probe", action="store_true", help="do not probe detected-but-unsupported tools")
@@ -1289,13 +1315,16 @@ def main():
         settings = resolve_currency(settings)
     except ValueError as exc:
         ap.error(str(exc))
-    data = build(args.year, imports, settings, probe=not args.no_probe, builtins=not args.no_builtins)
+    now = dt.datetime.now(dt.timezone.utc)
+    data, wrapped_year = select_data_year(args.year, imports, settings, probe=not args.no_probe, builtins=not args.no_builtins, now=now)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     sync_days_export(data, out)
     t = data["totals"]
     print(f"Wrote {out}")
+    if wrapped_year != now.year and args.year is None:
+        print(f"  no/little activity in {now.year}; wrapped {wrapped_year} instead (pass --year {now.year} to force it)")
     if not t["tokens"]:
         print("  no token ledgers found" + (f"; detected: {', '.join(p['label'] for p in data['meta']['detected'])}" if data["meta"]["detected"] else ""))
         return

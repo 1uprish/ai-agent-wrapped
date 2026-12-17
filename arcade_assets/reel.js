@@ -2,6 +2,7 @@
   var REEL = { W:1080, H:1920, L:88, R:992, SCENE:2.0, FG:'#f2f1ea', BG:'#05060c', LIME:'#d8ff3e', VIOLET:'#9d8cff', CYAN:'#5fe3ff', EMBER:'#ff8a5c', PINK:'#ff5fb2', SUN:'#ffd24f',
     PIX:'"Geist Pixel","Courier New",monospace', MONO:'ui-monospace,Menlo,Consolas,monospace' };
   var REEL_D = EXTRA.reel, REEL_SCENES = REEL_D.scenes, REEL_SUMMARY = REEL_D.summary;
+  var REEL_SITE = REEL_D.site || 'ai-agent-wrapped.pages.dev';
   var REEL_TOTAL = REEL_SCENES.reduce(function(s, sc){ return s + sc.dur; }, 0);
   var REEL_TOTAL_LABEL = String(Math.round(REEL_TOTAL * 10) / 10);
   var REEL_DUR_LABEL = '0:' + (REEL_TOTAL < 10 ? '0' : '') + Math.round(REEL_TOTAL);
@@ -88,6 +89,10 @@
       var p = i < k ? 1 : (i === k ? clamp01(u / sc.dur) : 0);
       if(p > 0){ ctx.fillStyle = i === k ? REEL.LIME : hexA(REEL.FG, .62); rounded(ctx, x, y, Math.max(8, bw*p), 8, 4); ctx.fill(); }
     }
+    // share CTA + site URL so every clip points people back to the leaderboard
+    ctx.textAlign = 'left'; ctx.fillStyle = hexA(REEL.LIME, .8); ctx.font = '700 21px ' + MONO;
+    tracked(ctx, 'beat my score · ' + REEL_SITE, L, 1890, 2.0);
+    ctx.textAlign = 'right'; ctx.fillStyle = hexA(REEL.FG, .46); ctx.fillText('AI AGENT WRAPPED', R, 1890);
     ctx.textAlign = 'left';
   }
 
@@ -323,6 +328,11 @@
     ctx.fillStyle = hexA(FG, .14); ctx.fillRect(L, 1770, CW, 2);
     ctx.fillStyle = hexA(FG, .58); ctx.font = '700 24px ' + MONO; tracked(ctx, 'AI AGENT WRAPPED · ' + META.year, L, 1832, 2.2);
     ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .42); ctx.font = '400 24px ' + MONO; ctx.fillText('list-price estimate, not a bill', R, 1832); ctx.textAlign = 'left';
+    // share CTA + site URL
+    var ctaTxt = 'beat my score · ' + REEL_SITE;
+    ctx.fillStyle = hexA(REEL.LIME, .86); ctx.font = '700 23px ' + MONO;
+    var ctaW = trackedWidth(ctx, ctaTxt, 2.0);
+    tracked(ctx, ctaTxt, (REEL.W - ctaW) / 2, 1888, 2.0);
   }
 
   var shareSlide = byId('slide-share');

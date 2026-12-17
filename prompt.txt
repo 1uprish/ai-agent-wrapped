@@ -8,7 +8,7 @@ BOOTSTRAP (no questions — just do it)
 - Do not ask me about folders, files or commands. Go straight to my wrapped.
 
 FRESHNESS
-- Use the current year unless I tell you another year. Today's date is on my machine; default to `python3 collect_any.py --out data/wrapped.json` (it picks the current UTC year).
+- Use the current year unless I tell you another year. Default to `python3 collect_any.py --out data/wrapped.json`; if the current year has no activity (or it's Jan–Feb and last year was bigger), the collector automatically wraps the latest active year and notes `meta.year_fallback_from` — report which year was wrapped.
 - Work only from metadata: token counters, timestamps, model names, project paths and session titles. Never print prompts, message contents or secrets.
 
 LOCALE & CURRENCY

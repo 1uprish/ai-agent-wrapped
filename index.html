@@ -6,6 +6,18 @@
 <meta name="theme-color" content="#f5f4ef">
 <title>AI Agent Wrapped — your year in AI, wrapped.</title>
 <meta name="description" content="A local-first, 16-card year in review built from your coding-agent logs. Copy one prompt, paste it into one agent, get your deck, clip and share card. No uploads, no API keys.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Agent Wrapped">
+<meta property="og:title" content="AI Agent Wrapped — your year in AI, wrapped.">
+<meta property="og:description" content="A 16-card arcade recap built from the coding-agent logs already on your machine. One prompt. Clip, brag card and leaderboard included.">
+<meta property="og:url" content="https://ai-agent-wrapped.pages.dev/">
+<meta property="og:image" content="https://ai-agent-wrapped.pages.dev/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent Wrapped — your year in AI, wrapped.">
+<meta name="twitter:description" content="A 16-card arcade recap built from the coding-agent logs already on your machine. One prompt. Clip, brag card and leaderboard included.">
+<meta name="twitter:image" content="https://ai-agent-wrapped.pages.dev/assets/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111214'/%3E%3Cpath d='M8 2l1.5 4.5L14 8l-4.5 1.5L8 14 6.5 9.5 2 8l4.5-1.5z' fill='%23d8ff3e'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -313,7 +325,7 @@ footer{margin-top:88px;border-top:1.5px solid var(--ink);padding:24px 0 34px}
       <div class="prompt-card">
         <div class="prompt-top">
           <span class="agent-badge">Any agent</span>
-          <span class="prompt-file">prompt.txt · 7,512 chars</span>
+          <span class="prompt-file">prompt.txt · 7,655 chars</span>
         </div>
         <pre class="prompt-pre" id="promptText" tabindex="0" aria-label="The prompt to copy">Build my personal &#34;AI Agent Wrapped&#34; from the AI coding-agent logs on this machine. Use the real pipeline (do not invent numbers, do not rewrite the templates or UI, do not upload anything, and do not read prompts, message bodies, code or credentials).
 
@@ -325,7 +337,7 @@ BOOTSTRAP (no questions — just do it)
 - Do not ask me about folders, files or commands. Go straight to my wrapped.
 
 FRESHNESS
-- Use the current year unless I tell you another year. Today&#39;s date is on my machine; default to `python3 collect_any.py --out data/wrapped.json` (it picks the current UTC year).
+- Use the current year unless I tell you another year. Default to `python3 collect_any.py --out data/wrapped.json`; if the current year has no activity (or it&#39;s Jan–Feb and last year was bigger), the collector automatically wraps the latest active year and notes `meta.year_fallback_from` — report which year was wrapped.
 - Work only from metadata: token counters, timestamps, model names, project paths and session titles. Never print prompts, message contents or secrets.
 
 LOCALE &amp; CURRENCY

@@ -11,7 +11,7 @@ Local-first: no accounts, no API keys, no uploads. The optional leaderboard post
 1. Open the site (`index.html`, or your hosted copy) and click **Copy prompt**.
 2. Paste it into any coding agent on your machine. That agent fetches this project to `~/.ai-agent-wrapped` if it isn't already there, reads local ledgers, renders the deck and **opens `arcade-wrapped.html` in your browser** — your wrapped, right away.
 
-Then tap through the 16 cards and share from the final slide: **Clip** (12s vertical), **Picture** (1080×1920 PNG), or **Post to board** (when the hosted leaderboard is configured).
+Then tap through the 16 cards — or hit **Play / P** on the deck HUD to auto-advance the story — and share from the final slide: **Clip** (12s vertical), **Picture** (1080×1920 PNG), or **Post to board** (when the hosted leaderboard is configured). Shared clip/picture include the site URL and a “beat my score” line. If you run the prompt in January, the collector falls back to the latest year with activity instead of showing an empty new year.
 
 If someone runs a local copy of this site, `index.html` automatically swaps its sample-deck hero for **YOUR_DECK** after `python3 build_site.py` finds a generated `arcade-wrapped.html`.
 

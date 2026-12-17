@@ -871,7 +871,8 @@ def build_share(d, X):
         cursor += sc["dur"]
     total_dur = round(cursor, 2)
     dur_label = f"{int(total_dur) if float(total_dur).is_integer() else total_dur}"
-    X["reel"] = {"scenes": scenes, "total": total_dur}
+    site_host = re.sub(r"^https?://", "", leaderboard_api_base()).strip("/") or "ai-agent-wrapped.pages.dev"
+    X["reel"] = {"scenes": scenes, "total": total_dur, "site": site_host}
 
     # summary picture: a brag-first card — list-price flex hero, tool split, six highlight tiles, no project/session names
     traits = (d.get("persona") or {}).get("traits") or []

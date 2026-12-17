@@ -6,6 +6,7 @@
   if(reduceMq.addEventListener) reduceMq.addEventListener('change', function(e){ reduce = e.matches; });
   else if(reduceMq.addListener) reduceMq.addListener(function(e){ reduce = e.matches; });
   var idx = 0, themeTimer = null, suppressClick = false;
+  var autoBtn = document.getElementById('autoBtn'), auto = false, autoTimer = 0, AUTO_MS = 1250;
 
   // progress segments
   var segsWrap = document.getElementById('segs'), segEls = [];
@@ -42,6 +43,7 @@
     n = Math.max(0, Math.min(slides.length - 1, n));
     var changed = n !== idx;
     if(!changed && !opts.force) return;
+    if(auto && !opts.auto) setAuto(false);
     idx = n;
     if(themeTimer){ clearTimeout(themeTimer); themeTimer = null; }
     track.classList.remove('dragging'); stage.classList.remove('is-dragging');
@@ -57,11 +59,41 @@
     }
     enter(slides[idx]);
   }
+  function setAuto(on){
+    auto = !!on && slides.length > 1;
+    if(autoTimer){ clearTimeout(autoTimer); autoTimer = 0; }
+    if(autoBtn){
+      autoBtn.classList.toggle('on', auto);
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+      autoBtn.textContent = auto ? 'Pause' : 'Play';
+      autoBtn.setAttribute('aria-label', auto ? 'Pause story — stop auto-advance' : 'Play story — auto-advance through the slides');
+    }
+    if(auto) scheduleAuto();
+  }
+  function scheduleAuto(){
+    if(autoTimer){ clearTimeout(autoTimer); autoTimer = 0; }
+    if(!auto) return;
+    autoTimer = setTimeout(function(){
+      autoTimer = 0;
+      if(!auto) return;
+      if(idx >= slides.length - 1){ setAuto(false); return; }
+      go(idx + 1, {auto:true});
+      if(auto){ if(idx >= slides.length - 1) setAuto(false); else scheduleAuto(); }
+    }, AUTO_MS);
+  }
+  function toggleAuto(){
+    if(auto){ setAuto(false); return; }
+    if(idx >= slides.length - 1) go(0, {instant:true, auto:true});
+    setAuto(true);
+  }
+  if(autoBtn) autoBtn.addEventListener('click', function(e){ e.stopPropagation(); toggleAuto(); });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden && auto) setAuto(false); });
   prevBtn.addEventListener('click', function(){ if(idx > 0) go(idx - 1); });
   nextBtn.addEventListener('click', function(){ if(idx === slides.length - 1) go(0, {instant:true}); else go(idx + 1); });
   document.addEventListener('keydown', function(e){
     if(e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target, interactive = t && t.closest && t.closest('button,a,input,textarea,select,[role="button"]');
+    if((e.key === 'p' || e.key === 'P') && !(t && t.closest && t.closest('input,textarea,select,[contenteditable]'))){ e.preventDefault(); toggleAuto(); return; }
     if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !interactive)){
       e.preventDefault();
       if(idx < slides.length - 1) go(idx + 1, {instant:true}); else if(e.key === ' ') go(0, {instant:true});
@@ -79,6 +111,7 @@
     if(drag || pointerId !== null) return;
     if(e.pointerType === 'mouse' && e.button !== 0) return;
     if(e.target.closest && e.target.closest('button,a,input,select,textarea,[role="button"],.yip-grid')) return;
+    if(auto) setAuto(false);
     var width = stage.clientWidth || 1, startX = readTranslateX();
     pointerId = e.pointerId;
     drag = { startX:e.clientX, startY:e.clientY, lastX:e.clientX, lastT:performance.now(), axis:null, dx:0, vx:0, startTrackX:startX, width:width, anchor:Math.max(0, Math.min(slides.length - 1, Math.round(-startX / width))) };

@@ -376,6 +376,26 @@ class CollectorTests(unittest.TestCase):
         plain, _ = render_html(d2)
         self.assertNotIn('<p class="cover-hey">', plain)
 
+    def test_default_year_falls_back_to_latest_active_year(self):
+        import datetime as _dt
+        def fake_build(year, imports, settings, probe=True, builtins=True):
+            tok = 500 if year == 2026 else (80 if year == 2027 else 0)
+            return {"meta": {"year": year}, "totals": {"tokens": tok}}
+        with mock.patch.object(collect_any, "build", side_effect=fake_build):
+            # Jan 2027: current year has only a few days -> wrap 2026 instead
+            d, y = collect_any.select_data_year(None, [], {}, True, True, now=_dt.datetime(2027, 1, 15, tzinfo=_dt.timezone.utc))
+            self.assertEqual(y, 2026)
+            self.assertEqual(d["meta"]["year_fallback_from"], 2027)
+            # empty current year rolls back up to 3 years
+            def only_2024(year, imports, settings, probe=True, builtins=True):
+                return {"meta": {"year": year}, "totals": {"tokens": 900 if year == 2024 else 0}}
+            with mock.patch.object(collect_any, "build", side_effect=only_2024):
+                d2, y2 = collect_any.select_data_year(None, [], {}, True, True, now=_dt.datetime(2027, 6, 1, tzinfo=_dt.timezone.utc))
+                self.assertEqual((y2, d2["meta"]["year"]), (2024, 2024))
+            # explicit year is always honored
+            d3, y3 = collect_any.select_data_year(2027, [], {}, True, True, now=_dt.datetime(2027, 1, 15, tzinfo=_dt.timezone.utc))
+            self.assertEqual((y3, d3["totals"]["tokens"]), (2027, 80))
+
     def test_import_adapter_derives_capabilities(self):
 
         raw = {"tool": "acme", "label": "Acme", "sessions": [
