@@ -1,7 +1,0 @@
-      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>One more thing</span></p>
-      <div class="dc-mid ny">
-        <div class="big">{% if v.mode == 'future' %}Your {{ v.ny }} wrapped starts in <em>{{ v.days }} days.</em>{% elif v.mode == 'current' %}Your {{ v.ny }} wrapped starts in <em>{{ v.days }} {{ v.day_word }}.</em>{% else %}Your {{ v.ny }} wrapped is <em>already underway.</em>{% endif %}</div>
-        <div class="ny-days" id="nyDays"></div>
-        <div class="ny-day">{{ v.day_line }}</div>
-        <p class="ny-note">{{ v.note }}</p>
-      </div>

@@ -91,6 +91,10 @@ class RenderTests(unittest.TestCase):
         self.assertIn('<span class="folio">15</span>', page)
         self.assertEqual(page.count("<section class=\"slide\""), 16)
         self.assertIn("Replay · share", page)
+        self.assertNotIn('id="slide-hook"', page)
+        self.assertIn("that’s a wrap", page)
+        self.assertNotIn("starts in", page)
+        self.assertNotIn("tm-truth", page)
 
     def test_minimal_single_tool_only_gets_supported_cards(self):
         sessions = [
@@ -103,7 +107,7 @@ class RenderTests(unittest.TestCase):
             d = collect_any.build(2026, [str(p)], {}, probe=False, builtins=False)
         page, ids = render_html(d)
         self.assertEqual(ids, ["slide-cover", "slide-odometer", "slide-timemachine", "slide-firstprompt", "slide-lifeline",
-                               "slide-receipts", "slide-price", "slide-hook", "slide-share"])
+                               "slide-receipts", "slide-price", "slide-ending", "slide-share"])
         self.assertIn("Acme Agent", page)
         self.assertNotIn("Codex", page)
         self.assertNotIn("slide-chat", ids)
@@ -160,6 +164,12 @@ class ShareTests(unittest.TestCase):
         self.assertEqual(X["reel"]["total"], 12.0)
         sm = X["reel"]["summary"]
         self.assertEqual(len(sm["tiles"]), 6)
+        self.assertEqual(len(sm["pages"]), 2)
+        self.assertEqual([p["id"] for p in sm["pages"]], ["where-it-went", "your-year-in-days"])
+        self.assertTrue(sm["pages"][0]["top_model"]["name"])
+        self.assertEqual(sm["pages"][1]["hero_unit"], "days active")
+        self.assertTrue(sm["pages"][1]["hero_value"])
+        self.assertNotIn("TOP MODEL", [t["label"] for t in sm["pages"][1]["tiles"]])
         self.assertEqual(len(v["card_chips"]), 6)
         # brag-first picture: list-price flex hero, basket flex and logged cost
         self.assertTrue(sm["money"].startswith("$"))
@@ -177,6 +187,9 @@ class ShareTests(unittest.TestCase):
         self.assertIn("Go on,", page)
         self.assertIn("brag a little.", page)
         self.assertIn("share-sheet", page)
+        self.assertIn('id="sharePager"', page)
+        self.assertIn("Where it went", page)
+        self.assertIn("Your year in days", page)
         self.assertIn("no prompts, projects or titles", page)
         # the tray is just the segmented control + CTA + status; no chapter grid
         self.assertNotIn('id="reelChapters"', page)
@@ -619,7 +632,7 @@ class StructureTests(unittest.TestCase):
     def test_templates_exist_for_every_builder(self):
         templates = {p.stem for p in (ROOT / "templates" / "arcade" / "slides").glob("*.html")}
         expected = {"cover", "odometer", "timemachine", "firstprompt", "lifeline", "hours", "relay", "topprojects",
-                    "receipts", "chat", "iceberg", "price", "corp", "persona", "hook", "share"}
+                    "receipts", "chat", "iceberg", "price", "corp", "persona", "ending", "share"}
         self.assertEqual(templates, expected)
         self.assertTrue((ROOT / "templates" / "arcade" / "page.html").exists())
         self.assertTrue((ROOT / "templates" / "arcade" / "empty.html").exists())

@@ -1,7 +1,8 @@
   // ---------- cover — living pixel sunset (120×76 grid; ~16fps ambient loop, paused off-screen, static under reduced motion)
   (function(){
-    var cv = document.getElementById('sunset'); if(!cv) return;
-    var slide = document.getElementById('slide-cover');
+    ['sunset', 'endingSunset'].forEach(function(canvasId){
+    var cv = document.getElementById(canvasId); if(!cv) return;
+    var slide = document.getElementById(canvasId === 'sunset' ? 'slide-cover' : 'slide-ending');
     var ctx = cv.getContext('2d');
     var W = 120, H = 76, HOR = 54;              // water starts at row HOR
     cv.width = W; cv.height = H;
@@ -187,5 +188,5 @@
     if(mq.addEventListener) mq.addEventListener('change', function(e){ reduce = e.matches; stop(); if(reduce) draw(0, 1); else start(); });
     else if(mq.addListener) mq.addListener(function(e){ reduce = e.matches; stop(); if(reduce) draw(0, 1); else start(); });
     draw(0, reduce ? 1 : 0);
+    });
   })();
-

@@ -268,84 +268,207 @@
   }
 
 
-  // static summary picture (1080×1920) — the "Picture" option: a brag-first card
-  function drawSummaryReel(ctx){
-    var S = REEL_SUMMARY, L=REEL.L, R=REEL.R, CW=R-L, FG=REEL.FG, PIX=REEL.PIX, MONO=REEL.MONO;
-    drawReelBackdrop(ctx, 1.3);
-    ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    // masthead
-    ctx.fillStyle = REEL.LIME; ctx.fillRect(L, 88, 58, 6);
-    ctx.fillStyle = hexA(FG, .6); ctx.font = '700 26px ' + MONO; tracked(ctx, 'AI AGENT WRAPPED · ' + META.year, L, 142, 2.2);
-    ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .46); ctx.font = '700 26px ' + MONO; ctx.fillText(S.name ? (String(S.name).toUpperCase() + "'S YEAR") : 'YEAR IN REVIEW', R, 142); ctx.textAlign = 'left';
-    // flex hero: the list-price value of the year
-    ctx.fillStyle = REEL.LIME; ctx.font = '700 31px ' + MONO; tracked(ctx, 'THIS YEAR I RAN', L, 306, 4.2);
-    var ms = fitPix(ctx, S.money, 208, CW + 6, '400');
-    ctx.fillStyle = REEL.LIME; ctx.font = '400 ' + ms + 'px ' + PIX; ctx.fillText(S.money, L - 8, 548);
-    if(S.local){
-      var ls = fitPix(ctx, '≈ ' + S.local, 92, CW, '400');
-      ctx.fillStyle = FG; ctx.font = '400 ' + ls + 'px ' + PIX; ctx.fillText('≈ ' + S.local, L - 4, 654);
-      var ts = fitPix(ctx, 'worth of AI at API list prices.', 50, CW, '400');
-      ctx.fillStyle = hexA(FG, .86); ctx.font = '400 ' + ts + 'px ' + PIX; ctx.fillText('worth of AI at API list prices.', L - 2, 730);
-    } else {
-      ctx.fillStyle = FG; ctx.font = '400 92px ' + PIX; ctx.fillText('worth of AI.', L - 4, 654);
-      ctx.fillStyle = hexA(FG, .62); ctx.font = '400 32px ' + MONO; ctx.fillText('at API list prices.', L, 714);
+  // static summary pictures (1080×1920) — the "Picture" option: two brag-first story pages
+  var REEL_SUMMARY_PAGES = (REEL_SUMMARY && REEL_SUMMARY.pages) || [];
+  function summaryPageObj(i){
+    if(REEL_SUMMARY_PAGES[i]) return REEL_SUMMARY_PAGES[i];
+    if(i === 0) return {
+      id: 'where-it-went', page: 1, theme: 'lime', key: REEL.LIME, eyebrow: 'WHERE IT WENT', kicker: 'THIS YEAR I RAN',
+      money: REEL_SUMMARY.money || '', local: REEL_SUMMARY.local || '', tagline: REEL_SUMMARY.tagline || 'worth of AI at API list prices.',
+      sub: REEL_SUMMARY.sub || '', label: 'WHERE IT WENT', tools: REEL_SUMMARY.tools || [], top_model: null
+    };
+    return {
+      id: 'your-year-in-days', page: 2, theme: 'lilac', key: REEL.VIOLET, eyebrow: 'YOUR YEAR IN DAYS', kicker: 'YOU SHOWED UP',
+      hero_value: String(META.year), hero_unit: 'tokens', sub: REEL_SUMMARY.sub || '', label: 'YOUR YEAR IN DAYS',
+      tiles: (REEL_SUMMARY.tiles || []).slice(1)
+    };
+  }
+  function drawSummaryBg(ctx, theme){
+    var W = REEL.W, H = REEL.H, lilac = theme === 'lilac', x, y;
+    ctx.save(); ctx.globalAlpha = 1;
+    ctx.fillStyle = REEL.BG; ctx.fillRect(0, 0, W, H);
+    var cx0 = lilac ? W * .16 : W * .84;
+    var g = ctx.createRadialGradient(cx0, 0, 0, cx0, 0, H * .5);
+    g.addColorStop(0, lilac ? 'rgba(95,227,255,.26)' : 'rgba(157,140,255,.34)');
+    g.addColorStop(1, 'rgba(157,140,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var cx1 = lilac ? W * .88 : W * .12;
+    var g2 = ctx.createRadialGradient(cx1, H * .14, 0, cx1, H * .14, H * .42);
+    g2.addColorStop(0, lilac ? 'rgba(255,138,92,.2)' : 'rgba(216,255,62,.17)');
+    g2.addColorStop(1, 'rgba(216,255,62,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    // pixel landscape in the bottom band (keeps the middle clear for text)
+    var cell = 20, cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+    var sceneTop = 63, horizon = 80;
+    var sky = lilac ? ['#070a20','#0c1134','#14194e','#1f276e','#2f3a92','#4650b2','#645fd0','#8a72e2','#b48be9','#d9a7e4']
+                    : ['#0b0720','#140e38','#21124e','#351863','#522078','#792782','#a83386','#d44684','#f46072','#ff8863','#ffb068'];
+    var water = lilac ? ['#1c1d55','#151648','#101139','#0a0b29','#07081c','#05060c']
+                      : ['#3b1668','#2b1050','#1e0c3b','#130829','#0a0519','#05060c'];
+    var sunCols = lilac ? ['#f4ffad','#b5e4fb','#a1bcf8','#7e69f0','#a85597']
+                        : ['#f4ffad','#e2ff62','#d8ff3e','#ffd24f','#ff9f62','#ff5fb2'];
+    var sunCx = lilac ? 16 : 39, sunR = 6, sunFy = horizon - 4;
+    var seed = lilac ? 2.9 : 1.4;
+    function put(cx, cy, c){
+      if(cx < 0 || cx >= cols || cy < sceneTop || cy >= rows) return;
+      ctx.fillStyle = c; ctx.fillRect(cx * cell, cy * cell, cell + 1, cell + 1);
     }
-    var ss = 30, sub = S.sub || '';
-    ctx.font = '400 ' + ss + 'px ' + MONO;
+    for(y = sceneTop; y < rows; y++){
+      if(y < horizon){
+        var tSky = (y - sceneTop) / (horizon - sceneTop), ci = Math.min(sky.length - 1, Math.floor(Math.pow(tSky, 1.28) * sky.length));
+        for(x = 0; x < cols; x++) put(x, y, sky[ci]);
+      } else {
+        var wi = Math.min(water.length - 1, Math.floor((y - horizon) / (rows - horizon) * water.length));
+        for(x = 0; x < cols; x++) put(x, y, water[wi]);
+      }
+    }
+    for(var si = 0; si < 26; si++){
+      var sx = (si * 17 + 3) % cols, sy = sceneTop + ((si * 11 + 5) % (horizon - sceneTop - 6));
+      if(si % 3 === 0) put(sx, sy, lilac ? '#b5e4fb' : '#ffd0a0');
+    }
+    // the little pixel sun with two gap rows
+    for(y = Math.max(sceneTop, sunFy - sunR); y < horizon; y++){
+      for(x = sunCx - sunR; x <= sunCx + sunR; x++){
+        var dx = x - sunCx, dy = y - sunFy;
+        if(dx * dx + dy * dy > sunR * sunR) continue;
+        if((y === horizon - 3 || y === horizon - 5) && Math.abs(dx) < sunR - 1) continue;
+        var sc = sunCols[Math.min(sunCols.length - 1, Math.floor((y - (sunFy - sunR)) / (sunR * 2) * sunCols.length))];
+        put(x, y, sc);
+      }
+    }
+    // mountain ridges over the sun's lower edge
+    for(x = 0; x < cols; x++){
+      var bh = 2 + Math.round(2.4 * Math.abs(Math.sin(x * .31 + seed)) + 1.2 * Math.abs(Math.sin(x * .77 + seed * 2.1)));
+      for(y = horizon - bh; y < horizon; y++) put(x, y, lilac ? '#10123a' : '#1a0c38');
+      var fh = 1 + Math.round(1.6 * Math.abs(Math.sin(x * .53 + seed * 1.7)));
+      for(y = horizon - fh; y < horizon; y++) put(x, y, lilac ? '#0b0d28' : '#100826');
+    }
+    // sun reflection shimmering down the water
+    for(y = horizon; y < rows - 1; y++){
+      var rr = y - horizon, w = Math.max(1, Math.round((sunR + 1) * (1 - rr / (rows - horizon)) * (.7 + .3 * Math.sin(rr * 1.3 + seed))));
+      for(x = sunCx - w; x <= sunCx + w; x++){
+        if((x + rr * 2 + Math.floor(seed)) % 4 === 0) continue;
+        var rc = sunCols[Math.min(sunCols.length - 1, Math.floor(rr / (rows - horizon) * sunCols.length + 1))];
+        put(x, y, rc);
+      }
+    }
+    for(x = 0; x < cols; x += 5) put(x, horizon, lilac ? '#a1bcf8' : '#ffd0a0');
+    // soft fade from ground into the top edge of the art
+    var fade = ctx.createLinearGradient(0, sceneTop * cell - 20, 0, sceneTop * cell + 200);
+    fade.addColorStop(0, 'rgba(5,6,12,1)'); fade.addColorStop(.32, 'rgba(5,6,12,.92)'); fade.addColorStop(1, 'rgba(5,6,12,0)');
+    ctx.fillStyle = fade; ctx.fillRect(0, sceneTop * cell - 20, W, 230);
+    ctx.restore();
+  }
+  function drawSummaryMasthead(ctx, key){
+    var L = REEL.L, R = REEL.R, FG = REEL.FG, MONO = REEL.MONO;
+    ctx.fillStyle = key; ctx.fillRect(L, 88, 58, 6);
+    ctx.fillStyle = hexA(FG, .62); ctx.font = '700 25px ' + MONO; tracked(ctx, 'AI AGENT WRAPPED · ' + META.year, L, 142, 2.2);
+    ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .5); ctx.font = '700 25px ' + MONO;
+    ctx.fillText(REEL_SUMMARY.name ? (String(REEL_SUMMARY.name).toUpperCase() + "'S YEAR") : 'YEAR IN REVIEW', R, 142);
+    ctx.textAlign = 'left';
+  }
+  function drawSummaryFooter(ctx, pageNo){
+    var L = REEL.L, R = REEL.R, CW = R - L, FG = REEL.FG, MONO = REEL.MONO;
+    ctx.fillStyle = 'rgba(5,6,12,.54)'; ctx.fillRect(0, 1730, REEL.W, 190);
+    ctx.fillStyle = hexA(FG, .18); ctx.fillRect(L, 1752, CW, 2);
+    ctx.fillStyle = hexA(FG, .62); ctx.font = '700 23px ' + MONO; tracked(ctx, 'AI AGENT WRAPPED · ' + META.year, L, 1806, 2.2);
+    ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .5); ctx.font = '700 23px ' + MONO; ctx.fillText('PAGE ' + pageNo + ' / 2', R, 1806); ctx.textAlign = 'left';
+    var ctaTxt = 'beat my score · ' + REEL_SITE;
+    ctx.fillStyle = hexA(REEL.LIME, .9); ctx.font = '700 23px ' + MONO;
+    var ctaW = trackedWidth(ctx, ctaTxt, 2.0);
+    tracked(ctx, ctaTxt, (REEL.W - ctaW) / 2, 1872, 2.0);
+  }
+  function drawSummaryPage1(ctx, P){
+    var L = REEL.L, R = REEL.R, CW = R - L, FG = REEL.FG, PIX = REEL.PIX, MONO = REEL.MONO;
+    var key = P.key || REEL.LIME;
+    drawSummaryBg(ctx, 'lime');
+    ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    drawSummaryMasthead(ctx, key);
+    ctx.fillStyle = key; ctx.font = '700 30px ' + MONO; tracked(ctx, P.kicker || 'THIS YEAR I RAN', L, 300, 4.0);
+    var ms = fitPix(ctx, P.money || '', 196, CW + 8, '400');
+    ctx.fillStyle = key; ctx.font = '400 ' + ms + 'px ' + PIX; ctx.fillText(P.money || '', L - 8, 510);
+    var y = 600;
+    if(P.local){
+      var ls = fitPix(ctx, '≈ ' + P.local, 82, CW, '400');
+      ctx.fillStyle = hexA(FG, .94); ctx.font = '400 ' + ls + 'px ' + PIX; ctx.fillText('≈ ' + P.local, L - 4, y);
+      y += 58;
+    }
+    var tag = P.tagline || 'worth of AI at API list prices.';
+    var tg = fitPix(ctx, tag, 42, CW, '400');
+    ctx.fillStyle = hexA(FG, .8); ctx.font = '400 ' + tg + 'px ' + PIX; ctx.fillText(tag, L - 2, y);
+    var sub = P.sub || '', ss = 30; ctx.font = '400 ' + ss + 'px ' + MONO;
     while(ss > 20 && ctx.measureText(sub).width > CW){ ss -= 2; ctx.font = '400 ' + ss + 'px ' + MONO; }
-    ctx.fillStyle = hexA(FG, .64); ctx.fillText(sub, L, 792);
-    ctx.fillStyle = hexA(FG, .14); ctx.fillRect(L, 836, CW, 2);
-    // where it went
-    ctx.fillStyle = hexA(FG, .58); ctx.font = '700 25px ' + MONO; tracked(ctx, 'WHERE IT WENT', L, 896, 2.8);
-    var tools = S.tools || [], sumShare = 0;
+    ctx.fillStyle = hexA(FG, .62); ctx.fillText(sub, L, y + 66);
+    var divY = y + 112;
+    ctx.fillStyle = hexA(FG, .16); ctx.fillRect(L, divY, CW, 2);
+    ctx.fillStyle = hexA(FG, .6); ctx.font = '700 25px ' + MONO; tracked(ctx, P.label || 'WHERE IT WENT', L, divY + 62, 2.8);
+    var tools = P.tools || [], sumShare = 0;
     tools.forEach(function(t){ sumShare += Math.max(0, t.share || 0); });
-    var barY = 924, barH = 24, x = L;
+    var barY = divY + 90, barH = 26, x = L;
     tools.forEach(function(t, i){
       var share = Math.max(0, t.share || 0) / (sumShare || 1);
       var w = i === tools.length - 1 ? Math.max(10, R - x) : Math.max(10, Math.round(CW * share));
-      ctx.fillStyle = t.color; rounded(ctx, x, barY, Math.max(5, w - 4), barH, 8); ctx.fill();
-      x += w;
+      ctx.fillStyle = t.color; rounded(ctx, x, barY, Math.max(6, w - 5), barH, 8); ctx.fill(); x += w;
     });
-    var rowY = 1010;
+    var rowY = divY + 176;
     tools.forEach(function(t){
-      ctx.fillStyle = t.color; rounded(ctx, L, rowY - 24, 15, 15, 4); ctx.fill();
-      ctx.fillStyle = FG; var ns = fitPix(ctx, t.name, 38, CW * 0.5, '400'); ctx.font = '400 ' + ns + 'px ' + PIX; ctx.fillText(t.name, L + 26, rowY);
-      ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .92); ctx.font = '400 34px ' + PIX; ctx.fillText(t.val, R - 140, rowY);
+      ctx.fillStyle = t.color; rounded(ctx, L, rowY - 26, 16, 16, 4); ctx.fill();
+      ctx.fillStyle = FG; var ns = fitPix(ctx, t.name, 40, CW * .52, '400'); ctx.font = '400 ' + ns + 'px ' + PIX; ctx.fillText(t.name, L + 28, rowY);
+      ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .92); ctx.font = '400 36px ' + PIX; ctx.fillText(t.val, R - 136, rowY);
       ctx.fillStyle = t.color; ctx.fillText(t.pct, R, rowY); ctx.textAlign = 'left';
-      rowY += 54;
+      rowY += 58;
     });
-    var ruleY = Math.max(rowY + 12, 1186);
-    ctx.fillStyle = hexA(FG, .14); ctx.fillRect(L, ruleY, CW, 2);
-    // highlight tiles as cards
-    var tiles = (S.tiles || []).slice(0, 6), gapX = 16, gapY = 12, colW = (CW - gapX) / 2, tileH = 140, rowH = tileH + gapY, startY = ruleY + 30;
+    if(P.top_model){
+      var cardY = Math.max(rowY + 12, 1290), cardH = 164;
+      ctx.fillStyle = 'rgba(8,11,20,.74)'; rounded(ctx, L, cardY, CW, cardH, 26); ctx.fill();
+      ctx.strokeStyle = hexA(key, .38); ctx.lineWidth = 2; rounded(ctx, L, cardY, CW, cardH, 26); ctx.stroke();
+      ctx.fillStyle = key; rounded(ctx, L + 30, cardY + 34, 8, 30, 4); ctx.fill();
+      ctx.fillStyle = hexA(FG, .64); ctx.font = '700 25px ' + MONO; tracked(ctx, P.top_model.label || 'TOP MODEL', L + 54, cardY + 58, 2.6);
+      var nm = fitPix(ctx, P.top_model.name || '', 62, CW - 330, '400'); ctx.fillStyle = FG; ctx.font = '400 ' + nm + 'px ' + PIX; ctx.fillText(P.top_model.name || '', L + 28, cardY + 126);
+      ctx.textAlign = 'right'; var ps = fitPix(ctx, P.top_model.pct || '', 58, 190, '400'); ctx.fillStyle = key; ctx.font = '400 ' + ps + 'px ' + PIX; ctx.fillText(P.top_model.pct || '', R - 28, cardY + 126); ctx.textAlign = 'left';
+    }
+    drawSummaryFooter(ctx, 1);
+  }
+  function drawSummaryPage2(ctx, P){
+    var L = REEL.L, R = REEL.R, CW = R - L, FG = REEL.FG, PIX = REEL.PIX, MONO = REEL.MONO;
+    var key = P.key || REEL.VIOLET;
+    drawSummaryBg(ctx, 'lilac');
+    ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    drawSummaryMasthead(ctx, key);
+    ctx.fillStyle = key; ctx.font = '700 30px ' + MONO; tracked(ctx, P.kicker || 'YOU SHOWED UP', L, 300, 4.0);
+    var hv = String(P.hero_value || '0'), hs = fitPix(ctx, hv, 220, CW + 6, '400');
+    ctx.fillStyle = key; ctx.font = '400 ' + hs + 'px ' + PIX; ctx.fillText(hv, L - 8, 510);
+    var unit = P.hero_unit || 'days active', us = fitPix(ctx, unit, 56, CW, '400');
+    ctx.fillStyle = FG; ctx.font = '400 ' + us + 'px ' + PIX; ctx.fillText(unit, L - 2, 598);
+    var sub = P.sub || '', ss = 30; ctx.font = '400 ' + ss + 'px ' + MONO;
+    while(ss > 20 && ctx.measureText(sub).width > CW){ ss -= 2; ctx.font = '400 ' + ss + 'px ' + MONO; }
+    ctx.fillStyle = hexA(FG, .62); ctx.fillText(sub, L, 672);
+    ctx.fillStyle = hexA(FG, .16); ctx.fillRect(L, 724, CW, 2);
+    var tiles = (P.tiles || []).slice(0, 6), gapX = 18, gapY = 16, colW = (CW - gapX) / 2, tileH = 158, startY = 782;
     tiles.forEach(function(t, i){
-      var col = i % 2, row = Math.floor(i / 2), tx = L + col * (colW + gapX), ty = startY + row * rowH;
-      ctx.fillStyle = 'rgba(255,255,255,.045)'; rounded(ctx, tx, ty, colW, tileH, 20); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.11)'; ctx.lineWidth = 2; rounded(ctx, tx, ty, colW, tileH, 20); ctx.stroke();
-      ctx.fillStyle = t.color || REEL.LIME; rounded(ctx, tx + 22, ty + 25, 6, 21, 3); ctx.fill();
-      ctx.fillStyle = hexA(FG, .6); ctx.font = '700 25px ' + MONO; tracked(ctx, t.label, tx + 40, ty + 45, 2.2);
-      var val = String(t.value), vs = 54; ctx.font = '400 ' + vs + 'px ' + PIX;
-      while(vs > 24 && ctx.measureText(val).width > colW - 44){ vs -= 2; ctx.font = '400 ' + vs + 'px ' + PIX; }
-      ctx.fillStyle = t.color || FG; ctx.fillText(val, tx + 22, ty + tileH - 30);
+      var col = i % 2, row = Math.floor(i / 2), tx = L + col * (colW + gapX), ty = startY + row * (tileH + gapY);
+      ctx.fillStyle = 'rgba(8,11,20,.74)'; rounded(ctx, tx, ty, colW, tileH, 24); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2; rounded(ctx, tx, ty, colW, tileH, 24); ctx.stroke();
+      ctx.fillStyle = t.color || key; rounded(ctx, tx + 24, ty + 27, 7, 22, 4); ctx.fill();
+      ctx.fillStyle = hexA(FG, .64); ctx.font = '700 24px ' + MONO; tracked(ctx, t.label, tx + 42, ty + 46, 2.1);
+      var val = String(t.value || ''), vs = 52; ctx.font = '400 ' + vs + 'px ' + PIX;
+      while(vs > 24 && ctx.measureText(val).width > colW - 48){ vs -= 2; ctx.font = '400 ' + vs + 'px ' + PIX; }
+      ctx.fillStyle = t.color || FG; ctx.fillText(val, tx + 24, ty + tileH - 30);
     });
-    // footer
-    ctx.fillStyle = hexA(FG, .14); ctx.fillRect(L, 1770, CW, 2);
-    ctx.fillStyle = hexA(FG, .58); ctx.font = '700 24px ' + MONO; tracked(ctx, 'AI AGENT WRAPPED · ' + META.year, L, 1832, 2.2);
-    ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .42); ctx.font = '400 24px ' + MONO; ctx.fillText('list-price estimate, not a bill', R, 1832); ctx.textAlign = 'left';
-    // share CTA + site URL
-    var ctaTxt = 'beat my score · ' + REEL_SITE;
-    ctx.fillStyle = hexA(REEL.LIME, .86); ctx.font = '700 23px ' + MONO;
-    var ctaW = trackedWidth(ctx, ctaTxt, 2.0);
-    tracked(ctx, ctaTxt, (REEL.W - ctaW) / 2, 1888, 2.0);
+    drawSummaryFooter(ctx, 2);
+  }
+  function drawSummaryReel(ctx){
+    var page = summaryPageObj(sharePage || 0);
+    if(page.theme === 'lilac') drawSummaryPage2(ctx, page); else drawSummaryPage1(ctx, page);
   }
 
   var shareSlide = byId('slide-share');
   var previewCanvas = byId('sharePreview');
-  var chaptersEl = byId('reelChapters'), tabsEl = byId('shareTabs');
+  var chaptersEl = byId('reelChapters'), tabsEl = byId('shareTabs'), pagerEl = byId('sharePager');
   var shareBtn = byId('shareBtn'), shareBtnLabel = byId('shareBtnLabel'), shareStatus = byId('shareStatus'), shareProg = byId('shareProgress'), shareProgFill = byId('shareProgressFill');
   var CLIP_STATUS_DEFAULT = '1080×1920 · no prompts or titles';
   var PICTURE_STATUS_DEFAULT = 'PNG 1080×1920 · no prompts or titles';
   var shareMode = 'clip';
+  var sharePage = 0;
   var previewReady = false, reelT = reduce ? 1.3 : 0.9, reelChapter = -1, reelPending = null, reelForceDraw = false, reelRecording = false, reelLast = null;
   var shareBusy = false, statusTimer = null;
   function notifyRecording(on){ try{ document.dispatchEvent(new CustomEvent('wrapped:recording', {detail:!!on})); }catch(e){} }
@@ -372,7 +495,7 @@
     var eb = shareSlide ? shareSlide.querySelector('.share-head .eyebrow') : null;
     var head = shareSlide ? shareSlide.querySelector('.share-head') : null;
     var sheet = byId('shareSheet');
-    var anchor = isPic ? eb : head;
+    var anchor = isPic ? ((pagerEl && !pagerEl.hidden) ? pagerEl : eb) : head;
     var anR = anchor ? anchor.getBoundingClientRect() : null, shR = sheet ? sheet.getBoundingClientRect() : null;
     var topCss = anR ? (anR.bottom - bgR.top + 8) : 70;
     var bottomCss = shR ? (shR.top - bgR.top - 10) : (bgR.height - 104);
@@ -424,6 +547,31 @@
     }
   }
   function defaultStatus(){ return shareMode === 'picture' ? PICTURE_STATUS_DEFAULT : CLIP_STATUS_DEFAULT; }
+  function summaryPageLabel(){ var p = summaryPageObj(sharePage); return p ? (p.eyebrow || 'Where it went') : 'Where it went'; }
+  function syncPagerUi(){
+    if(!pagerEl) return;
+    var bs = pagerEl.querySelectorAll('.sp-tab');
+    for(var i = 0; i < bs.length; i++){
+      var on = parseInt(bs[i].getAttribute('data-page'), 10) === sharePage;
+      bs[i].classList.toggle('sel', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      bs[i].setAttribute('tabindex', on ? '0' : '-1');
+    }
+  }
+  function updatePictureAria(){
+    if(!previewCanvas) return;
+    previewCanvas.setAttribute('aria-label', 'Summary picture, page ' + (sharePage + 1) + ' of 2 (' + summaryPageLabel() + ') of your ' + META.year + ' wrapped.');
+  }
+  function setSharePage(i){
+    i = Math.max(0, Math.min(1, i | 0));
+    sharePage = i; syncPagerUi(); clearTimeout(statusTimer);
+    if(shareMode === 'picture'){
+      updatePictureAria();
+      if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
+      setShareStatus(PICTURE_STATUS_DEFAULT);
+      drawPreviewAt(0);
+    }
+  }
   function applyShareMode(mode){
     if(mode !== 'picture') mode = 'clip';
     var changed = previewReady && mode !== shareMode;
@@ -440,9 +588,12 @@
     }
     clearTimeout(statusTimer);
     sizePreview();
+    if(pagerEl) pagerEl.hidden = mode !== 'picture';
     if(mode === 'picture'){
-      if(previewCanvas) previewCanvas.setAttribute('aria-label', 'Summary picture of your ' + META.year + ' wrapped: ' + REEL_SUMMARY.money + ' worth of AI at API list prices, ' + REEL_SUMMARY.tools.length + ' tool rows and ' + REEL_SUMMARY.tiles.length + ' highlights.');
-      if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — PNG summary card');
+      if(changed) sharePage = 0;
+      syncPagerUi();
+      updatePictureAria();
+      if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
       setShareStatus(PICTURE_STATUS_DEFAULT);
       reelPending = null;
       drawPreviewAt(0);
@@ -505,6 +656,24 @@
     });
   }
 
+  if(pagerEl){
+    pagerEl.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(shareBusy || reelRecording) return;
+      var b = e.target && e.target.closest ? e.target.closest('.sp-tab') : null;
+      if(!b) return;
+      setSharePage(parseInt(b.getAttribute('data-page'), 10) || 0);
+    });
+    pagerEl.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+      e.preventDefault(); e.stopPropagation();
+      if(shareBusy || reelRecording) return;
+      var next = e.key === 'Home' ? 0 : (e.key === 'End' ? 1 : (sharePage === 0 ? 1 : 0));
+      setSharePage(next);
+      var sel = pagerEl.querySelector('.sp-tab.sel'); if(sel) sel.focus();
+    });
+  }
+
   function pickRecorderMime(){
     if(typeof MediaRecorder === 'undefined' || typeof HTMLCanvasElement.prototype.captureStream === 'undefined') return null;
     var types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1.4d002a', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
@@ -517,6 +686,7 @@
     setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
   }
   function setShareStatus(txt){ if(shareStatus) shareStatus.textContent = txt; }
+  function summaryFile(stage){ var p = summaryPageObj(sharePage); return 'ai-agent-wrapped-' + META.year + '-' + ((p && p.id) || 'picture') + (stage ? '-' + stage : '') + '.png'; }
   function resetShareBtn(){
     shareBusy = false;
     notifyRecording(false);
@@ -578,7 +748,7 @@
     try{ drawSummaryReel(ctx); }catch(e){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
     function finish(blob){
       if(!blob){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
-      var name = 'ai-agent-wrapped-' + META.year + '.png';
+      var name = summaryFile('');
       var file = null; try{ file = new File([blob], name, {type:'image/png'}); }catch(e){}
       var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       if(canNative){
@@ -619,7 +789,7 @@
   function saveSocialPicture(prefix, done){
     makeSummaryBlob(function(blob){
       if(!blob){ done && done(false); return; }
-      try{ downloadBlob(blob, 'ai-agent-wrapped-' + META.year + '-' + prefix + '.png'); done && done(true); }
+      try{ downloadBlob(blob, summaryFile(prefix)); done && done(true); }
       catch(e){ done && done(false); }
     });
   }
@@ -640,7 +810,7 @@
     try{ drawSummaryReel(ctx); }catch(e){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
     function finish(blob){
       if(!blob){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
-      var name = 'ai-agent-wrapped-' + META.year + '-instagram.png';
+      var name = summaryFile('instagram');
       var file = null; try{ file = new File([blob], name, {type:'image/png'}); }catch(e){}
       var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       if(canNative){
@@ -753,7 +923,7 @@
       makeSummaryBlob(function(blob){
         shareBusy = false;
         if(!blob){ setShareStatus('Could not make the picture.'); return; }
-        var fname = 'ai-agent-wrapped-' + META.year + '-x.png';
+        var fname = summaryFile('x');
         var file = null; try{ file = new File([blob], fname, {type:'image/png'}); }catch(err){}
         var can = false; try{ can = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(err){}
         if(!can){

@@ -16,6 +16,9 @@
 <main class="stage" id="stage" data-theme="dark">
   <div class="hud-top" aria-hidden="true" id="segs"></div>
   <div class="hud-tools">
+    <button class="share-slide-btn" id="shareSlideBtn" type="button" aria-label="Share this page — download PNG" title="Share this page">
+      <svg class="ssb-ico" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="5" y="1" width="1" height="6"/><rect x="3" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="2"/><rect x="8" y="4" width="1" height="2"/><rect x="1" y="6" width="2" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="1" y="7" width="9" height="2"/><rect x="2" y="9" width="7" height="1"/></g></svg>
+    </button>
     <button class="auto-btn" id="autoBtn" type="button" aria-pressed="false" aria-label="Play story — auto-advance through the slides">Play</button>
     {% if music_b64 %}<button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Turn interaction music on"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-label">Music</span></button>{% endif %}
   </div>
@@ -23,11 +26,13 @@
 {% for slide in slides %}
 {% set v = slide.view %}
 {% set folio = "%02d"|format(loop.index0) %}
-    <section class="slide" id="{{ slide.id }}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ slides|length }}: {{ slide.title }}">
+    <section class="slide" id="{{ slide.id }}" data-theme="{{ slide.theme }}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ slides|length }}: {{ slide.title }}">
+{% if slide.field %}<canvas class="slide-field" data-kind="{{ slide.field }}" aria-hidden="true"></canvas>{% endif %}
 {% if slide.cover %}{% include slide.template %}{% else %}<div class="slide-inner">{% include slide.template %}</div>{% endif %}
     </section>
 {% endfor %}
   </div>
+  <p class="card-toast" id="cardToast" role="status" aria-live="polite"></p>
   <div class="hud-bottom">
     <button class="nav-btn ghost" id="prevBtn" type="button" aria-label="Back — previous slide">
       <svg class="nav-ico" viewBox="0 0 7 7" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="2" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="2" height="1"/><rect x="2" y="5" width="1" height="1"/></svg><span>Back</span>

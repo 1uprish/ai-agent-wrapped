@@ -113,8 +113,8 @@ Every builder in `render_arcade.py` is covered by tests. `tests/test_pipeline.py
 | Price Tag | tokens, reference price, logged cost, auto/optional currency | `totals.tokens`, `totals.pricing`, `totals.cost` |
 | Subagent Calendar | subagent daily counts/tokens + peak day/month | `subagents` |
 | Persona | supported traits (subagents, days, streak, cache, models, weekend, night, projects) | `persona.traits` |
-| Hook | year | `meta.year` |
-| Share (clip + picture) | totals, leaderboards, persona, pricing (local currency when non-USD), basket config | `totals.*`, `leaderboards.*`, `persona.*`, `config/arcade.json`, `config/countries.json` |
+| Ending | year, total tokens, display name, tool count | `meta.year`, `totals.tokens`, `player.name`, `totals.by_tool` |
+| Share (clip + two picture pages) | totals, leaderboards, persona, pricing (local currency when non-USD), basket config | `totals.*`, `leaderboards.*`, `persona.*`, `config/arcade.json`, `config/countries.json` |
 
 Fields intentionally **not** invented or required: lines of code, commits, prompt text, session titles in shared assets. A card whose data is missing is dropped or falls back automatically (for example, no cache split → no Iceberg card; one tool → no Group Chat; no logged cost → no Logged Cost tile; tiny value → basket fallback).
 

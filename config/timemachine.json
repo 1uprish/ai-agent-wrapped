@@ -52,15 +52,10 @@
     "g3_cmp_pct": "about {g3_pct:.0f}% of that training run",
     "g3_cmp_tiny": "a sliver ({g3_pct:.2f}%) of that training run"
   },
-  "truth": "truth",
-  "truth_key": "The part most people never think about",
-  "truth_body_ge1": "<b>A token isn't a word</b> — it's about ¾ of one. Your {total} tokens is roughly <b>{words} words</b>: about <span class=\"hl\">{years} years</span> of nonstop reading for one person. Your agents did it in one year.",
-  "truth_body_lt1": "<b>A token isn't a word</b> — it's about ¾ of one. Your {total} tokens is roughly <b>{words} words</b>: about <span class=\"hl\">{years} years</span> of nonstop reading for one person — a good start.",
   "tokens_per_word_factor": 0.75,
   "word2vec_words": 100000000000,
   "alphago_positions_tokens": 29400000,
   "gpt3_training_tokens": 300000000000,
   "gpt3_price_per_m": 60,
-  "gpt4_price_per_m": 30,
-  "reading_words_per_minute": 250
+  "gpt4_price_per_m": 30
 }

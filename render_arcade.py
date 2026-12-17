@@ -174,8 +174,24 @@ def display_name(d):
     return first[:1].upper() + first[1:]
 
 
+THEME_BY_TEMPLATE = {
+    "cover": "lime", "odometer": "lime", "timemachine": "lime",
+    "firstprompt": "lilac", "lifeline": "lilac", "hours": "lilac", "relay": "lilac", "topprojects": "lilac",
+    "receipts": "coral", "chat": "coral", "iceberg": "coral", "price": "coral",
+    "corp": "lime", "persona": "lime", "ending": "lime", "share": "lime",
+}
+FIELD_BY_TEMPLATE = {
+    "odometer": "rings", "timemachine": "fan", "firstprompt": "arcs", "lifeline": "rings",
+    "hours": "portal", "relay": "blobs", "topprojects": "fan", "receipts": "arcs", "chat": "blobs",
+    "iceberg": "rings", "price": "fan", "corp": "blobs", "persona": "portal",
+}
+
+
 def slide(sid, title, template, view, cover=False):
-    return {"id": sid, "title": title, "template": f"slides/{template}.html", "view": view, "cover": cover}
+    return {
+        "id": sid, "title": title, "template": f"slides/{template}.html", "view": view, "cover": cover,
+        "theme": THEME_BY_TEMPLATE.get(template, "lime"), "field": FIELD_BY_TEMPLATE.get(template, ""),
+    }
 
 
 # --------------------------------------------------------------------------- card view builders
@@ -260,21 +276,9 @@ def build_timemachine(d, X):
             default_fact = item
     if default_fact is None:
         default_fact = facts[TM_CFG["facts"][0]["year"]]
-    years_read = words / (TM_CFG["reading_words_per_minute"] * 60 * 24 * 365)
-    if years_read >= 100:
-        years_txt = f"{int(round(years_read / 10.0) * 10):,}"
-    elif years_read >= 10:
-        years_txt = f"{int(round(years_read))}"
-    elif years_read >= 1:
-        years_txt = f"{years_read:.0f}"
-    else:
-        years_txt = f"{years_read:.1f}"
-    truth_key = "truth_body_ge1" if years_read >= 1 else "truth_body_lt1"
-    truth_body = TM_CFG[truth_key].format(total=ctx["total"], words=ctx["words"], years=years_txt)
     X["tm"] = {"facts": facts}
     return slide("slide-timemachine", "A very fun fact", "timemachine", {
         "total": ctx["total"], "tabs": tabs, "default_fact": default_fact,
-        "truth_kicker": TM_CFG["truth_key"], "truth_body": Markup(truth_body),
     })
 
 
@@ -748,19 +752,15 @@ def build_persona(d, X):
     return slide("slide-persona", traits[0]["name"].rstrip("."), "persona", {"first": first, "traits": trs, "persona_word": plural(len(trs), "persona")})
 
 
-def build_hook(d, X):
-    year, ny = d["meta"]["year"], d["meta"]["year"] + 1
-    today = dt.date.today()
-    target = dt.date(ny, 1, 1)
-    days = (target - today).days
-    ahead = (dt.date(ny + 1, 1, 1) - target).days
-    if today.year < year:
-        mode, day_line, note = "future", f"JAN 1, {ny} · {ahead} DAYS AHEAD", "See you then."
-    elif today.year == year:
-        mode, day_line, note = "current", f"JAN 1, {ny} · {ahead} DAYS AHEAD", "See you then."
-    else:
-        mode, day_line, note = "past", f"JAN 1, {ny} · GO", f"Catch up on {year} first."
-    return slide("slide-hook", str(ny), "hook", {"mode": mode, "ny": ny, "days": max(0, days), "day_word": plural(max(0, days), "day"), "day_line": day_line, "note": note})
+def build_ending(d, X):
+    t, year = d["totals"], d["meta"]["year"]
+    n_tools = len(tool_order(d))
+    return slide("slide-ending", "That’s a wrap", "ending", {
+        "year": year,
+        "name": display_name(d),
+        "tokens_label": fmt_tok(t["tokens"]),
+        "tools_label": f"{n_tools} agent" + ("" if n_tools == 1 else "s"),
+    })
 
 
 def persona_reel_data(tr, traits, year):
@@ -913,12 +913,30 @@ def build_share(d, X):
         rest = ids[3:]
         rest_pct = sum(bt[x]["share_pct"] for x in rest)
         sum_tools.append({"name": f"+{len(rest)} more", "val": fmt_tok(sum(bt[x]["tokens"] for x in rest)), "pct": fmt_pct(rest_pct), "color": "#8a8da0", "share": rest_pct / 100.0})
+    sub_line = f"{fmt_tok(t['tokens'])} tokens · {sessions_label(t['sessions'])} · {fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')}"
+    page_tiles = [x for x in tiles if x["label"] != "TOP MODEL"][:6]
+    summary_pages = [
+        {
+            "id": "where-it-went", "page": 1, "theme": "lime", "key": "#d8ff3e",
+            "eyebrow": "WHERE IT WENT", "kicker": "THIS YEAR I RAN",
+            "money": money_usd, "local": money_local or "", "tagline": "worth of AI at API list prices.",
+            "sub": sub_line, "label": "WHERE IT WENT", "tools": sum_tools,
+            "top_model": ({"label": "TOP MODEL", "name": str(tms[0]["name"]), "pct": fmt_pct(tms[0]["share_pct"])} if tms else None),
+        },
+        {
+            "id": "your-year-in-days", "page": 2, "theme": "lilac", "key": "#9d8cff",
+            "eyebrow": "YOUR YEAR IN DAYS", "kicker": "YOU SHOWED UP",
+            "hero_value": (fmt_int(t["active_days"]) if t.get("active_days") else fmt_tok(t["tokens"])),
+            "hero_unit": ((("day active" if int(t.get("active_days") or 0) == 1 else "days active") if t.get("active_days") else "tokens")),
+            "sub": sub_line, "label": "YOUR YEAR IN DAYS", "tiles": page_tiles,
+        },
+    ]
     X["reel"]["summary"] = {
         "name": dn,
         "money": money_usd, "local": money_local or "", "tagline": "worth of AI at API list prices.",
         "tokens": fmt_tok(t["tokens"]),
-        "sub": f"{fmt_tok(t['tokens'])} tokens · {sessions_label(t['sessions'])} · {fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')}",
-        "tools": sum_tools, "tiles": tiles,
+        "sub": sub_line,
+        "tools": sum_tools, "tiles": tiles, "pages": summary_pages,
     }
     tool_names = list_names([bt[i]["label"] for i in ids[:3]]) if ids else "coding agents"
     if len(ids) > 3:
@@ -955,7 +973,7 @@ def build_share(d, X):
     })
 
 BUILDERS = [build_cover, build_odometer, build_timemachine, build_firstprompt, build_lifeline, build_hours, build_relay,
-            build_topprojects, build_receipts, build_chat, build_iceberg, build_price, build_corp, build_persona, build_hook, build_share]
+            build_topprojects, build_receipts, build_chat, build_iceberg, build_price, build_corp, build_persona, build_ending, build_share]
 
 
 # --------------------------------------------------------------------------- render
@@ -980,7 +998,7 @@ def render(d, out_path=None, lightweight=False):
         return page, []
     X = {"icons": ICONS["ICONS"], "avatars": ICONS["AVATARS"]}
     slides = [s for s in (fn(d, X) for fn in BUILDERS) if s]
-    base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js"))
+    base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js", "_base_fields.js", "_base_share_cards.js"))
     runtime_js = base + "\n" + (ASSETS / "core_cards.js").read_text() + "\n" + (ASSETS / "reel.js").read_text()
     if lightweight:
         music_js, music_b64 = "", ""
