@@ -2,6 +2,8 @@
 
 **Your year in AI, wrapped.** A 16-card pixel-arcade year-in-review built from the coding-agent logs already on your machine — then a 12-second clip and a brag card for the group chat.
 
+**Live site:** https://ai-agent-wrapped.pages.dev (also mirrored at https://1uprish.github.io/ai-agent-wrapped/ without the live board API).
+
 Local-first: no accounts, no API keys, no uploads. The optional leaderboard posts only the public score card you choose to submit.
 
 ## The flow (two steps)

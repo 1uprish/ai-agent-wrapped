@@ -1,5 +1,9 @@
 # Deploy the site + live leaderboard (all free, ~10 minutes)
 
+**Current deployment:** Cloudflare Pages project `ai-agent-wrapped` at https://ai-agent-wrapped.pages.dev, KV namespace `wrapped-board` (id `9effc824b39246ad8a49ef68e4e7b7f4`) bound as `BOARD`. Static mirror: https://1uprish.github.io/ai-agent-wrapped/.
+
+> Direct-upload note: when deploying a worker built with `wrangler pages functions build functions --outdir dist`, rename the emitted worker file to `dist/_worker.js` before `wrangler pages deploy dist --project-name ai-agent-wrapped --branch main`. Bind KV in the Pages project settings (variable `BOARD`) and redeploy.
+
 The public site is plain static files (`index.html`, `leaderboard.html`, `builds/`, docs) plus two tiny serverless functions in `functions/api/` for the **Hall of Tokens** leaderboard. We use **Cloudflare Pages + Workers KV** because it is free, needs no extra database account, and auto-detects `functions/` in this repo. Any static host works for the page itself; only the leaderboard needs the functions.
 
 ## 1. Static site (works anywhere)
