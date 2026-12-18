@@ -59,13 +59,13 @@ DISPLAY NAME (optional, never block the deck for it)
    - player.name — optional display name (first name shown on the cover, clip and picture; also prefills the leaderboard)
    - meta.personalization + totals.pricing — detected country, timezone, currency code/symbol/rate and whether it came from timezone, locale, manual flag or none (if source/default is wrong, re-run with --country XX)
    - totals.tokens, totals.sessions (token-bearing sessions), totals.active_days (token-bearing days), totals.active_months, totals.cost, totals.breakdown_known_tools, session_span, subagents, persona.traits
-   Report these back to me briefly. Never hide a detected tool that was left out; mention it — if a tool is missing data, ask about starter imports before building:
-   - If meta.detected lists a tool with no token data (e.g. Cursor, GitHub Copilot) or an import would fill missing cost/cache cards, ask ONE question now:
-     Question: "I found <tool labels> on disk without local token counters. Want starter import files before I build your wrapped? Paste your usage export into them and I'll rebuild."
+   Report these back to me briefly. Never hide a detected tool that was left out; if a tool is missing data, offer starter imports as a quick yes/no and then keep going — never end your turn waiting for exports or for me to type "continue".
+   - If meta.detected lists a tool with no token data (e.g. Cursor, GitHub Copilot) or an import would fill missing cost/cache cards, ask ONE quick question now:
+     Question: "I found <tool labels> on disk without local token counters. I can place starter import files in data/imports/ so you can paste usage exports later — place them before building?"
      Options: "Yes, place the starter files" / "No, build with what I have".
-   - If I answer Yes: run `python3 collect_any.py --write-import-templates`, tell me the file paths it wrote, and STOP; do not render yet. Wait for me to paste my exports and tell you to continue, then re-run collect + cover this step again before asking to build.
+   - If I answer Yes: run `python3 collect_any.py --write-import-templates`, mention the file paths it wrote, and continue immediately with the current data to the pre-build checkpoint below. Do NOT stop, do NOT wait for me to paste exports, and do NOT ask me to type "continue". If I later fill the templates and ask for a rebuild, re-run collect + render then.
    - If I answer No or nothing is missing: continue to the pre-build checkpoint below.
-   - If your agent has no question UI: skip the popup and note the missing tools in the pre-build summary instead.
+   - If your agent has no question UI: skip the popup and note the missing tools (and any starter template paths worth creating) in the pre-build summary instead, then continue.
 
 5. CONFIRM BEFORE BUILDING (never render until I say yes)
    - After collecting (and any import loop above), show me the coverage summary: year wrapped, total tokens, sessions, active days/months, tools included, tools detected but not included, display name, country + currency and how it was chosen, and any reader warnings. Never hide a tool that was left out.
@@ -94,7 +94,7 @@ DISPLAY NAME (optional, never block the deck for it)
    - Cards rendered (and cards dropped because the data does not exist)
    - Any reader warnings (meta.reader_errors) or empty/missing ledgers
    - ALWAYS include a clickable link to arcade-wrapped.html in your final reply (markdown link to the absolute file path, e.g. `[Open your wrapped](file:///Users/you/.ai-agent-wrapped/arcade-wrapped.html)`), plus the plain absolute path — even if you already opened it. People should be able to click the link in chat to open it straight in Chrome / their real browser, not only inside the agent app (index.html hero now opens YOUR_DECK directly).
-   - If I asked for starter import templates: the template paths it wrote (imports only unlock more cards after the sessions carry real fields). Otherwise omit any unlock list.
+   - If starter import templates were written: their paths (imports only unlock more cards after the sessions carry real fields). Otherwise omit this line.
 ```
 
 ---
