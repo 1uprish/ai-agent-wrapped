@@ -5291,7 +5291,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     sharePage = i; syncPagerUi(); clearTimeout(statusTimer);
     if(shareMode === 'picture'){
       updatePictureAria();
-      if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
+      if(shareBtn) shareBtn.setAttribute('aria-label', (prefersNativeShare() ? 'Share' : 'Download') + ' picture — ' + summaryPageLabel() + ' PNG summary card');
       if(shareDlBtn) shareDlBtn.setAttribute('aria-label', 'Download ' + summaryPageLabel() + ' as PNG');
       setShareStatus(defaultStatus());
       drawPreviewAt(0);
@@ -5321,18 +5321,18 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if(changed) sharePage = 0;
       syncPagerUi();
       updatePictureAria();
-      if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
+      if(shareBtn) shareBtn.setAttribute('aria-label', (prefersNativeShare() ? 'Share' : 'Download') + ' picture — ' + summaryPageLabel() + ' PNG summary card');
       if(shareDlBtn) shareDlBtn.setAttribute('aria-label', 'Download ' + summaryPageLabel() + ' as PNG');
       setShareStatus(defaultStatus());
       reelPending = null;
       drawPreviewAt(0);
     } else {
       if(previewCanvas) previewCanvas.setAttribute('aria-label', 'Live preview of your ' + REEL_TOTAL_LABEL + '-second recap clip.');
-      if(shareBtn) shareBtn.setAttribute('aria-label', 'Share clip — ' + REEL_TOTAL_LABEL + '-second recap video');
+      if(shareBtn) shareBtn.setAttribute('aria-label', (prefersNativeShare() ? 'Share' : 'Download') + ' clip — ' + REEL_TOTAL_LABEL + '-second recap video');
       setShareStatus(CLIP_STATUS_DEFAULT);
       reelForceDraw = true;
     }
-    if(shareBtnLabel && !shareBusy) shareBtnLabel.textContent = mode === 'picture' ? 'Share picture' : 'Share clip';
+    if(shareBtnLabel && !shareBusy) shareBtnLabel.textContent = shareBtnText(mode);
     if(changed){
       try{ document.dispatchEvent(new CustomEvent('wrapped:mode', {detail:{mode:mode}})); }catch(err){}
       if(!reduce && previewCanvas && previewCanvas.animate){
@@ -5430,17 +5430,26 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if(shareDlBtn){ shareDlBtn.disabled = false; shareDlBtn.classList.remove('busy'); }
     if(!shareBtn) return;
     shareBtn.disabled = false; shareBtn.classList.remove('busy'); shareBtn.removeAttribute('aria-busy');
-    if(shareBtnLabel) shareBtnLabel.textContent = shareMode === 'picture' ? 'Share picture' : 'Share clip';
+    if(shareBtnLabel) shareBtnLabel.textContent = shareBtnText(shareMode);
     if(shareProg) shareProg.hidden = true;
     if(shareProgFill) shareProgFill.style.transform = 'scaleX(0)';
   }
+  function prefersNativeShare(){
+    try{
+      var ua = navigator.userAgent || '';
+      if(/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+      if(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(hover: none)').matches) return true;
+    }catch(e){}
+    return false;
+  }
+  function shareBtnText(mode){ return (prefersNativeShare() ? 'Share ' : 'Download ') + (mode === 'picture' ? 'picture' : 'clip'); }
   function deliverVideo(blob, mime){
     var isMp4 = /mp4/i.test(mime || ''), ext = isMp4 ? 'mp4' : 'webm';
     var cleanType = (mime || 'video/webm').split(';')[0] || 'video/webm';
     var name = 'ai-agent-wrapped-' + META.year + '.' + ext, file = null;
     try{ file = new File([blob], name, {type: cleanType}); }catch(e){}
     var canNative = false;
-    try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
+    try{ canNative = !!(prefersNativeShare() && file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
     if(canNative){
       resetShareBtn(); setShareStatus('Opening share sheet…');
       navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:REEL_CAPTION}).then(function(){
@@ -5464,7 +5473,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if(!blob){ resetShareBtn(); setShareStatus('Could not make the clip.'); return; }
       var name = 'ai-agent-wrapped-' + META.year + '-frame.png';
       var file = null; try{ file = new File([blob], name, {type:'image/png'}); }catch(e){}
-      var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
+      var canNative = false; try{ canNative = !!(prefersNativeShare() && file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       if(canNative){
         resetShareBtn(); setShareStatus('Opening share sheet…');
         navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:REEL_CAPTION}).then(function(){ setShareStatus('Shared.'); notifyShared(); }, function(err){ if(!err || err.name !== 'AbortError'){ downloadBlob(blob, name); setShareStatus('Frame saved to your downloads.'); notifyShared(); } else setShareStatus(defaultStatus()); });
@@ -5488,7 +5497,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if(!blob){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
       var name = summaryFile('');
       var file = null; try{ file = new File([blob], name, {type:'image/png'}); }catch(e){}
-      var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
+      var canNative = false; try{ canNative = !!(prefersNativeShare() && file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
       if(canNative){
         resetShareBtn(); setShareStatus('Opening share sheet…');
         navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:REEL_CAPTION}).then(function(){
