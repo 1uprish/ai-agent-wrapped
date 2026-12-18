@@ -91,6 +91,10 @@ class RenderTests(unittest.TestCase):
         self.assertLess(block.index('id="shareX"'), block.index('id="shareIG"'))
         self.assertNotIn("share-socials", page)
         self.assertNotIn("share-board", page)
+        # clip recording mixes the bundled music bed into the saved video
+        self.assertIn("prepareClipMusic", page)
+        self.assertIn("stream.addTrack(musicObj.track)", page)
+        self.assertIn("window.__wrappedMusicSrc", page)
         self.assertNotIn('id="shareBoard"', page)
         # Post to board now lives on the ending slide, not the last (share) slide.
         end_a = page.index('id="slide-ending"')

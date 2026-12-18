@@ -1809,7 +1809,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="pr-top"><span class="pr-ico" id="prIco" style="--c:#9d8cff" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/></svg></span><span class="pr-count" id="prCount">01 / 07</span></div>
         <div class="pr-body" id="prSwap">
           <div class="verdict grad" id="prVerdict">The Delegator.</div>
-          <p class="psub" id="prSub"><built-in method copy of dict object at 0x10548ab80></p>
+          <p class="psub" id="prSub"><built-in method copy of dict object at 0x1032f6c00></p>
           <div class="pr-score"><div class="pr-score-top"><span id="prLabel">DELEGATOR</span><b id="prPct">20.8%</b></div><div class="trait-bar"><i id="prBar" style="transform:scaleX(0.208)"></i></div></div>
         </div>
         <div class="pr-head"><span>All your sides · 7 personas</span><span>Tap to swap</span></div>
@@ -5486,67 +5486,157 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
     }
     if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
   }
+  var clipMusicCtx = null, clipMusicBuf = null, clipMusicPromise = null, clipMusicFail = false;
+  function clipMusicSource(){
+    try{ if(window.__wrappedMusicSrc) return window.__wrappedMusicSrc; }catch(e){}
+    var audio = document.getElementById('bgMusic');
+    if(audio && audio.src && /^data:/.test(audio.src)) return audio.src;
+    var dataEl = document.getElementById('musicData');
+    if(dataEl){ var b = (dataEl.textContent || '').replace(/\s+/g, ''); if(b) return 'data:audio/mp4;base64,' + b; }
+    return '';
+  }
+  function base64ToArrayBuffer(b64){
+    var bin = atob(b64), len = bin.length, bytes = new Uint8Array(len);
+    for(var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+  function primeClipMusic(){
+    if(clipMusicCtx || clipMusicFail) { if(clipMusicCtx && clipMusicCtx.state === 'suspended'){ try{ clipMusicCtx.resume(); }catch(e){} } return; }
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx){ clipMusicFail = true; return; }
+    try{ clipMusicCtx = new Ctx(); }catch(e){ clipMusicCtx = null; clipMusicFail = true; return; }
+    try{ if(clipMusicCtx.state === 'suspended' && clipMusicCtx.resume) clipMusicCtx.resume().catch(function(){}); }catch(e){}
+    var src = clipMusicSource(); if(!src){ clipMusicFail = true; return; }
+    var comma = src.indexOf(','); if(comma < 0){ clipMusicFail = true; return; }
+    var buf;
+    try{ buf = base64ToArrayBuffer(src.slice(comma + 1)); }catch(e){ clipMusicFail = true; return; }
+    var settled = false;
+    clipMusicPromise = new Promise(function(resolve){
+      function done(decoded){ if(settled) return; settled = true; clipMusicBuf = decoded || null; if(!decoded) clipMusicFail = true; resolve(decoded || null); }
+      var guard = setTimeout(function(){ done(null); }, 3200);
+      try{
+        var p = clipMusicCtx.decodeAudioData(buf, function(decoded){ clearTimeout(guard); done(decoded); }, function(){ clearTimeout(guard); done(null); });
+        if(p && p.then) p.then(function(decoded){ clearTimeout(guard); done(decoded); }, function(){ clearTimeout(guard); done(null); });
+      }catch(e){ clearTimeout(guard); done(null); }
+    });
+  }
+  function prepareClipMusic(done){
+    primeClipMusic();
+    var ac = clipMusicCtx;
+    if(!ac || clipMusicFail){ done(null); return; }
+    function build(decoded){
+      if(!decoded || !ac){ done(null); return; }
+      try{
+        var dest = ac.createMediaStreamDestination();
+        var source = ac.createBufferSource(); source.buffer = decoded; source.loop = true;
+        var gain = ac.createGain(); gain.gain.value = 0.85;
+        source.connect(gain); gain.connect(dest);
+        var track = dest.stream.getAudioTracks()[0] || null;
+        if(!track){ done(null); return; }
+        done({
+          track: track,
+          start: function(){
+            function go(){
+              try{
+                var t0 = ac.currentTime + 0.06, now = ac.currentTime;
+                gain.gain.cancelScheduledValues(now);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.85, t0 + 0.25);
+                gain.gain.setValueAtTime(0.85, t0 + Math.max(0.3, REEL_TOTAL - 0.75));
+                gain.gain.exponentialRampToValueAtTime(0.0001, t0 + REEL_TOTAL + 0.02);
+                source.start(t0);
+              }catch(e){}
+            }
+            try{
+              if(ac.state === 'suspended' && ac.resume){ ac.resume().then(go, go); return; }
+            }catch(e){}
+            go();
+          },
+          stop: function(){ try{ source.stop(); }catch(e){} }
+        });
+      }catch(e){ done(null); }
+    }
+    if(clipMusicBuf) build(clipMusicBuf);
+    else if(clipMusicPromise) clipMusicPromise.then(build, function(){ done(null); });
+    else done(null);
+  }
   function startShare(){
     if(shareBusy) return;
     clearTimeout(statusTimer);
     var mime = pickRecorderMime();
     if(mime === null){ shareStill(); return; }
-    shareBusy = true; reelRecording = true; setTabsDisabled(true); notifyRecording(true);
-    if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
-    if(shareBtnLabel) shareBtnLabel.textContent = 'Recording 0:00';
-    if(shareProg) shareProg.hidden = false;
-    if(shareProgFill) shareProgFill.style.transform = 'scaleX(0)';
-    setShareStatus('Recording your ' + REEL_TOTAL_LABEL + '-second clip…');
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
     var ctx = c.getContext('2d');
-    var stream, rec, chunks = [], t0 = 0, stopped = false, timer = 0;
+    if(!ctx){ setShareStatus('Sharing is not supported here.'); return; }
+    shareBusy = true; reelRecording = true; setTabsDisabled(true); notifyRecording(true);
+    if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
+    if(shareBtnLabel) shareBtnLabel.textContent = 'Starting…';
+    if(shareProg) shareProg.hidden = false;
+    if(shareProgFill) shareProgFill.style.transform = 'scaleX(0)';
+    setShareStatus('Preparing your clip…');
+    var stream, rec, chunks = [], t0 = 0, stopped = false, timer = 0, musicObj = null;
     function abort(){
       if(stopped) return; stopped = true; reelRecording = false;
       if(timer){ clearInterval(timer); timer = 0; }
+      if(musicObj){ try{ musicObj.stop(); }catch(e){} musicObj = null; }
       try{ if(stream) stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e){}
       resetShareBtn(); setShareStatus('Could not record here. Try again.');
     }
-    try{
-      drawReel(ctx, 0);
-      stream = c.captureStream(30);
-      try{ rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 6000000}); }
-      catch(e1){ rec = new MediaRecorder(stream); }
-    }catch(e2){ abort(); return; }
-    rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
-    rec.onerror = function(){ abort(); };
-    rec.onstop = function(){
-      if(stopped) return; stopped = true; reelRecording = false;
-      if(timer){ clearInterval(timer); timer = 0; }
-      try{ stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e){}
-      var type = rec.mimeType || mime || 'video/webm';
-      var blob = new Blob(chunks, {type: type});
-      if(!blob.size){ resetShareBtn(); setShareStatus('Could not record here. Try again.'); return; }
-      deliverVideo(blob, type);
-    };
-    t0 = performance.now();
-    try{ rec.start(120); }catch(e3){ abort(); return; }
-    function tick(){
+    function begin(){
       if(stopped) return;
-      var el = (performance.now() - t0) / 1000;
-      var t = Math.min(REEL_TOTAL - 0.001, el);
-      drawReel(ctx, t);
-      drawPreviewAt(t); setReelChapter(sceneAt(t));
-      reelT = t;
-      var p = clamp01(el / REEL_TOTAL);
-      if(shareProgFill) shareProgFill.style.transform = 'scaleX(' + p.toFixed(3) + ')';
-      var sec = Math.min(REEL_TOTAL, Math.floor(el));
-      if(shareBtnLabel) shareBtnLabel.textContent = 'Recording 0:' + (sec < 10 ? '0' : '') + sec;
-      if(el >= REEL_TOTAL + 0.14){
+      try{
+        drawReel(ctx, 0);
+        stream = c.captureStream(30);
+        if(musicObj && musicObj.track){ try{ stream.addTrack(musicObj.track); }catch(e){} }
+        try{ rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 6000000}); }
+        catch(e1){ rec = new MediaRecorder(stream); }
+      }catch(e2){ abort(); return; }
+      rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+      rec.onerror = function(){ abort(); };
+      rec.onstop = function(){
+        if(stopped) return; stopped = true; reelRecording = false;
         if(timer){ clearInterval(timer); timer = 0; }
-        drawReel(ctx, REEL_TOTAL - 0.001);
-        setTimeout(function(){ try{ if(rec.state !== 'inactive') rec.stop(); }catch(e){ abort(); } }, 90);
+        if(musicObj){ try{ musicObj.stop(); }catch(e){} musicObj = null; }
+        try{ stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e){}
+        var type = rec.mimeType || mime || 'video/webm';
+        var blob = new Blob(chunks, {type: type});
+        if(!blob.size){ resetShareBtn(); setShareStatus('Could not record here. Try again.'); return; }
+        deliverVideo(blob, type);
+      };
+      t0 = performance.now();
+      if(shareBtnLabel) shareBtnLabel.textContent = 'Recording 0:00';
+      setShareStatus(musicObj ? 'Recording your clip with music…' : 'Recording your 12-second clip…');
+      try{ rec.start(120); }catch(e3){ abort(); return; }
+      if(musicObj){ try{ musicObj.start(); }catch(e){} }
+      function tick(){
+        if(stopped) return;
+        var el = (performance.now() - t0) / 1000;
+        var t = Math.min(REEL_TOTAL - 0.001, el);
+        drawReel(ctx, t);
+        drawPreviewAt(t); setReelChapter(sceneAt(t));
+        reelT = t;
+        var p = clamp01(el / REEL_TOTAL);
+        if(shareProgFill) shareProgFill.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+        var sec = Math.min(REEL_TOTAL, Math.floor(el));
+        if(shareBtnLabel) shareBtnLabel.textContent = 'Recording 0:' + (sec < 10 ? '0' : '') + sec;
+        if(el >= REEL_TOTAL + 0.14){
+          if(timer){ clearInterval(timer); timer = 0; }
+          drawReel(ctx, REEL_TOTAL - 0.001);
+          setTimeout(function(){ try{ if(rec.state !== 'inactive') rec.stop(); }catch(e){ abort(); } }, 90);
+        }
       }
+      timer = setInterval(tick, 33); tick();
     }
-    timer = setInterval(tick, 33); tick();
+    prepareClipMusic(function(music){
+      if(stopped){ if(music){ try{ music.stop(); }catch(e){} } return; }
+      musicObj = music;
+      begin();
+    });
   }
   if(shareBtn) shareBtn.addEventListener('click', function(e){
     e.stopPropagation();
     if(shareBusy) return;
+    if(shareMode === 'clip') primeClipMusic();
     if(document.fonts && document.fonts.ready && document.fonts.load){
       shareBusy = true; shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true');
       if(shareBtnLabel) shareBtnLabel.textContent = 'Starting…';

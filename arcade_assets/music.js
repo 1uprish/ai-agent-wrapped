@@ -10,6 +10,7 @@
     var b64 = (dataEl.textContent || '').replace(/\s+/g, '');
     if(!b64) return false;
     audio.src = 'data:audio/mp4;base64,' + b64;
+    try{ window.__wrappedMusicSrc = audio.src; }catch(e){}
     try{ audio.load(); }catch(e){}
     audioLoaded = true;
     try{ dataEl.parentNode.removeChild(dataEl); dataEl = null; }catch(e){}
@@ -187,7 +188,7 @@
     if(document.hidden){ stopMusic(); }
     else if(enabled && started && !ducked){ startMusic(); }
   });
-  // while a clip is recording, sound ducks out (the exported MP4 is silent by design)
+  // while a clip is recording, live sound ducks out (the exported clip gets its own music bed mixed in)
   document.addEventListener('wrapped:recording', function(e){
     ducked = !!(e && e.detail);
     if(ducked){ stopMusic(); }
