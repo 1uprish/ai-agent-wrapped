@@ -1091,7 +1091,7 @@ def render(d, out_path=None, lightweight=False):
         return page, []
     X = {"icons": ICONS["ICONS"], "avatars": ICONS["AVATARS"]}
     slides = [s for s in (fn(d, X) for fn in BUILDERS) if s]
-    base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js", "_base_fields.js", "_base_receipts.js", "_base_podium.js", "_base_share_cards.js"))
+    base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js", "_base_fields.js", "_base_receipts.js", "_base_podium.js", "_base_mp4_muxer.js", "_base_share_cards.js"))
     runtime_js = base + "\n" + (ASSETS / "core_cards.js").read_text() + "\n" + (ASSETS / "reel.js").read_text()
     if lightweight:
         music_js, music_b64 = "", ""

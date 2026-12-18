@@ -144,10 +144,15 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn(">Instagram</span>", block)
         self.assertNotIn("share-socials", page)
         self.assertNotIn("share-board", page)
-        # clip recording mixes the bundled music bed into the saved video
-        self.assertIn("prepareClipMusic", page)
-        self.assertIn("stream.addTrack(musicObj.track)", page)
+        # clip export encodes H.264 + AAC-LC (X-compatible) via WebCodecs + mp4-muxer, falling back to silent video-only MediaRecorder
+        self.assertIn("probeWebCodecsClip", page)
+        self.assertIn("loadClipMusicBuffer", page)
+        self.assertIn("Mp4Muxer", page)
+        self.assertIn("mp4a.40.2", page)
+        self.assertIn("addAudioChunk", page)
+        self.assertIn("addVideoChunk", page)
         self.assertIn("window.__wrappedMusicSrc", page)
+        self.assertNotIn("stream.addTrack(musicObj.track)", page)
         self.assertNotIn('id="shareBoard"', page)
         # Post to board now lives on the ending slide, not the last (share) slide.
         end_a = page.index('id="slide-ending"')

@@ -701,7 +701,7 @@
 
   function pickRecorderMime(){
     if(typeof MediaRecorder === 'undefined' || typeof HTMLCanvasElement.prototype.captureStream === 'undefined') return null;
-    var types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1.4d002a', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    var types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1.4d002a', 'video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
     for(var i=0;i<types.length;i++){ try{ if(MediaRecorder.isTypeSupported(types[i])) return types[i]; }catch(e){} }
     return '';
   }
@@ -835,7 +835,8 @@
     if(clipMusicCtx || clipMusicFail) { if(clipMusicCtx && clipMusicCtx.state === 'suspended'){ try{ clipMusicCtx.resume(); }catch(e){} } return; }
     var Ctx = window.AudioContext || window.webkitAudioContext;
     if(!Ctx){ clipMusicFail = true; return; }
-    try{ clipMusicCtx = new Ctx(); }catch(e){ clipMusicCtx = null; clipMusicFail = true; return; }
+    try{ clipMusicCtx = new Ctx({ sampleRate: 44100 }); }
+    catch(e){ try{ clipMusicCtx = new Ctx(); }catch(e2){ clipMusicCtx = null; clipMusicFail = true; return; } }
     try{ if(clipMusicCtx.state === 'suspended' && clipMusicCtx.resume) clipMusicCtx.resume().catch(function(){}); }catch(e){}
     var src = clipMusicSource(); if(!src){ clipMusicFail = true; return; }
     var comma = src.indexOf(','); if(comma < 0){ clipMusicFail = true; return; }
@@ -851,51 +852,30 @@
       }catch(e){ clearTimeout(guard); done(null); }
     });
   }
-  function prepareClipMusic(done){
+  function loadClipMusicBuffer(done){
     primeClipMusic();
-    var ac = clipMusicCtx;
-    if(!ac || clipMusicFail){ done(null); return; }
-    function build(decoded){
-      if(!decoded || !ac){ done(null); return; }
-      try{
-        var dest = ac.createMediaStreamDestination();
-        var source = ac.createBufferSource(); source.buffer = decoded; source.loop = true;
-        var gain = ac.createGain(); gain.gain.value = 0.85;
-        source.connect(gain); gain.connect(dest);
-        var track = dest.stream.getAudioTracks()[0] || null;
-        if(!track){ done(null); return; }
-        done({
-          track: track,
-          start: function(){
-            function go(){
-              try{
-                var t0 = ac.currentTime + 0.06, now = ac.currentTime;
-                gain.gain.cancelScheduledValues(now);
-                gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.exponentialRampToValueAtTime(0.85, t0 + 0.25);
-                gain.gain.setValueAtTime(0.85, t0 + Math.max(0.3, REEL_TOTAL - 0.75));
-                gain.gain.exponentialRampToValueAtTime(0.0001, t0 + REEL_TOTAL + 0.02);
-                source.start(t0);
-              }catch(e){}
-            }
-            try{
-              if(ac.state === 'suspended' && ac.resume){ ac.resume().then(go, go); return; }
-            }catch(e){}
-            go();
-          },
-          stop: function(){ try{ source.stop(); }catch(e){} }
-        });
-      }catch(e){ done(null); }
-    }
-    if(clipMusicBuf) build(clipMusicBuf);
-    else if(clipMusicPromise) clipMusicPromise.then(build, function(){ done(null); });
+    if(clipMusicBuf){ done(clipMusicBuf); return; }
+    if(!clipMusicCtx || clipMusicFail){ done(null); return; }
+    if(clipMusicPromise) clipMusicPromise.then(function(b){ done(b || null); }, function(){ done(null); });
     else done(null);
+  }
+  function probeWebCodecsClip(done){
+    if(!window.VideoEncoder || !window.VideoFrame || typeof Mp4Muxer === 'undefined' || !Mp4Muxer.Muxer || !Mp4Muxer.ArrayBufferTarget || typeof VideoEncoder.isConfigSupported !== 'function'){ done(null); return; }
+    var codecs = ['avc1.640028', 'avc1.4d0028', 'avc1.420028'];
+    var idx = 0;
+    function next(){
+      if(idx >= codecs.length){ done(null); return; }
+      var codec = codecs[idx++];
+      var cfg = { codec: codec, width: REEL.W, height: REEL.H, bitrate: 5000000, framerate: 30 };
+      var p;
+      try{ p = Promise.resolve(VideoEncoder.isConfigSupported(cfg)); }catch(e){ next(); return; }
+      p.then(function(res){ if(res && res.supported) done({ codec: codec, bitrate: 5000000 }); else next(); }, function(){ next(); });
+    }
+    next();
   }
   function startShare(){
     if(shareBusy) return;
     clearTimeout(statusTimer);
-    var mime = pickRecorderMime();
-    if(mime === null){ shareStill(); return; }
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
     var ctx = c.getContext('2d');
     if(!ctx){ setShareStatus('Sharing is not supported here.'); return; }
@@ -905,40 +885,134 @@
     if(shareProg) shareProg.hidden = false;
     if(shareProgFill) shareProgFill.style.transform = 'scaleX(0)';
     setShareStatus('Preparing your clip…');
-    var stream, rec, chunks = [], t0 = 0, stopped = false, timer = 0, musicObj = null;
+    var stopped = false;
     function abort(){
       if(stopped) return; stopped = true; reelRecording = false;
-      if(timer){ clearInterval(timer); timer = 0; }
-      if(musicObj){ try{ musicObj.stop(); }catch(e){} musicObj = null; }
-      try{ if(stream) stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e){}
       resetShareBtn(); setShareStatus('Could not record here. Try again.');
     }
-    function begin(){
-      if(stopped) return;
+    function runWebCodecs(vcfg){
+      (async function(){
+        try{
+          var audioBuf = await new Promise(function(res){ loadClipMusicBuffer(function(b){ res(b || null); }); });
+          var audioCfg = null;
+          if(audioBuf && window.AudioEncoder && window.AudioData){
+            var rawSr = Math.round(audioBuf.sampleRate) || 44100, tries = [rawSr, 48000, 44100], seen = {};
+            for(var ti = 0; ti < tries.length; ti++){
+              var csr = tries[ti]; if(!csr || seen[csr]) continue; seen[csr] = 1;
+              var ares = null;
+              try{ ares = await AudioEncoder.isConfigSupported({ codec: 'mp4a.40.2', sampleRate: csr, numberOfChannels: 2, bitrate: 128000 }); }catch(e){ ares = null; }
+              if(ares && ares.supported){ audioCfg = { sampleRate: csr }; break; }
+            }
+          }
+          var opts = { target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: 'avc', width: REEL.W, height: REEL.H, frameRate: 30 }, fastStart: 'in-memory' };
+          if(audioCfg) opts.audio = { codec: 'aac', numberOfChannels: 2, sampleRate: audioCfg.sampleRate };
+          var muxer = new Mp4Muxer.Muxer(opts);
+          var encError = null;
+          var venc = new VideoEncoder({
+            output: function(chunk, meta){ muxer.addVideoChunk(chunk, meta); },
+            error: function(e){ encError = e || new Error('video encoder failed'); }
+          });
+          venc.configure({ codec: vcfg.codec, width: REEL.W, height: REEL.H, bitrate: vcfg.bitrate || 5000000, framerate: 30 });
+          var aenc = null;
+          if(audioCfg && audioBuf){
+            try{
+              aenc = new AudioEncoder({
+                output: function(chunk, meta){ muxer.addAudioChunk(chunk, meta); },
+                error: function(e){ encError = e || new Error('audio encoder failed'); }
+              });
+              aenc.configure({ codec: 'mp4a.40.2', sampleRate: audioCfg.sampleRate, numberOfChannels: 2, bitrate: 128000 });
+            }catch(e){ aenc = null; }
+          }
+          var withAudio = !!aenc;
+          if(withAudio && audioBuf){
+            var sr2 = audioCfg.sampleRate;
+            var srcCh = audioBuf.numberOfChannels || 1;
+            var left = audioBuf.getChannelData(0);
+            var right = srcCh > 1 ? audioBuf.getChannelData(1) : left;
+            var srcLen = audioBuf.length, ratio = audioBuf.sampleRate / sr2, totalSamples = Math.ceil(REEL_TOTAL * sr2), chunkSamples = Math.max(1024, Math.floor(sr2 / 4));
+            for(var pos = 0; pos < totalSamples; pos += chunkSamples){
+              var n = Math.min(chunkSamples, totalSamples - pos);
+              var data = new Float32Array(n * 2);
+              for(var j = 0; j < n; j++){
+                var rawPos = (pos + j) * ratio;
+                var i0 = Math.floor(rawPos) % srcLen, i1 = (i0 + 1) % srcLen, frac = rawPos - Math.floor(rawPos);
+                var lv = left[i0] + (left[i1] - left[i0]) * frac;
+                var rv = right[i0] + (right[i1] - right[i0]) * frac;
+                var sec = (pos + j) / sr2;
+                var g = 0.85;
+                if(sec < 0.25) g = Math.max(0.0001, 0.85 * (sec / 0.25));
+                else if(sec > REEL_TOTAL - 0.75) g = Math.max(0.0001, 0.85 * Math.max(0, (REEL_TOTAL - sec) / 0.75));
+                data[j] = lv * g;
+                data[n + j] = rv * g;
+              }
+              var ad = new AudioData({ format: 'f32-planar', sampleRate: sr2, numberOfFrames: n, numberOfChannels: 2, data: data, timestamp: Math.round(pos / sr2 * 1000000) });
+              aenc.encode(ad); ad.close();
+              if(encError) throw encError;
+              if((pos / chunkSamples) % 8 === 0) await new Promise(function(r){ setTimeout(r, 0); });
+            }
+            await aenc.flush();
+            try{ aenc.close(); }catch(e){}
+          }
+          var fps = 30, frameCount = Math.max(1, Math.round(REEL_TOTAL * fps));
+          setShareStatus(withAudio ? 'Recording your clip with music…' : 'Recording your 12-second clip…');
+          for(var i = 0; i < frameCount; i++){
+            if(stopped) return;
+            drawReel(ctx, Math.min(REEL_TOTAL - 0.001, i / fps));
+            var vf = new VideoFrame(c, { timestamp: Math.round(i * 1000000 / fps), duration: Math.round(1000000 / fps) });
+            venc.encode(vf, { keyFrame: i === 0 || i % 60 === 0 });
+            vf.close();
+            if(encError) throw encError;
+            if(venc.encodeQueueSize > 8){
+              await new Promise(function(r){ var done = false; function go(){ if(done) return; done = true; try{ venc.removeEventListener('dequeue', go); }catch(e){} r(); } try{ venc.addEventListener('dequeue', go); }catch(e){} setTimeout(go, 40); });
+            }
+            if(i % 2 === 0 || i === frameCount - 1){
+              if(shareProgFill) shareProgFill.style.transform = 'scaleX(' + Math.min(1, (i + 1) / frameCount).toFixed(3) + ')';
+              if(shareBtnLabel) shareBtnLabel.textContent = 'Rendering ' + Math.round((i + 1) / frameCount * 100) + '%';
+              await new Promise(function(r){ setTimeout(r, 0); });
+            }
+          }
+          await venc.flush();
+          try{ venc.close(); }catch(e){}
+          if(encError) throw encError;
+          muxer.finalize();
+          var buffer = muxer.target.buffer;
+          if(!buffer || !buffer.byteLength) throw new Error('empty clip');
+          var type = 'video/mp4;codecs=' + vcfg.codec + (withAudio ? ',mp4a.40.2' : '');
+          stopped = true; reelRecording = false;
+          deliverVideo(new Blob([buffer], { type: type }), type);
+        }catch(err){
+          if(stopped) return;
+          abort();
+        }
+      })();
+    }
+    function runFallback(){
+      var chosen = pickRecorderMime();
+      if(!chosen){ stopped = true; reelRecording = false; resetShareBtn(); shareStill(); return; }
+      var stream = null, rec = null, chunks = [], t0 = 0, timer = 0;
       try{
         drawReel(ctx, 0);
         stream = c.captureStream(30);
-        if(musicObj && musicObj.track){ try{ stream.addTrack(musicObj.track); }catch(e){} }
-        try{ rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 6000000}); }
-        catch(e1){ rec = new MediaRecorder(stream); }
-      }catch(e2){ abort(); return; }
+        rec = new MediaRecorder(stream, { mimeType: chosen, videoBitsPerSecond: 6000000 });
+      }catch(e){
+        try{ if(stream) stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e2){}
+        abort(); return;
+      }
       rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
       rec.onerror = function(){ abort(); };
       rec.onstop = function(){
         if(stopped) return; stopped = true; reelRecording = false;
         if(timer){ clearInterval(timer); timer = 0; }
-        if(musicObj){ try{ musicObj.stop(); }catch(e){} musicObj = null; }
-        try{ stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e){}
-        var type = rec.mimeType || mime || 'video/webm';
-        var blob = new Blob(chunks, {type: type});
+        try{ if(stream) stream.getTracks().forEach(function(tr){ tr.stop(); }); }catch(e){}
+        var type = rec.mimeType || chosen || 'video/mp4';
+        var blob = new Blob(chunks, { type: type });
         if(!blob.size){ resetShareBtn(); setShareStatus('Could not record here. Try again.'); return; }
         deliverVideo(blob, type);
       };
       t0 = performance.now();
       if(shareBtnLabel) shareBtnLabel.textContent = 'Recording 0:00';
-      setShareStatus(musicObj ? 'Recording your clip with music…' : 'Recording your 12-second clip…');
-      try{ rec.start(120); }catch(e3){ abort(); return; }
-      if(musicObj){ try{ musicObj.start(); }catch(e){} }
+      setShareStatus('Recording your 12-second clip…');
+      try{ rec.start(120); }catch(e){ abort(); return; }
       function tick(){
         if(stopped) return;
         var el = (performance.now() - t0) / 1000;
@@ -958,10 +1032,9 @@
       }
       timer = setInterval(tick, 33); tick();
     }
-    prepareClipMusic(function(music){
-      if(stopped){ if(music){ try{ music.stop(); }catch(e){} } return; }
-      musicObj = music;
-      begin();
+    probeWebCodecsClip(function(vcfg){
+      if(stopped) return;
+      if(vcfg) runWebCodecs(vcfg); else runFallback();
     });
   }
   if(shareDlBtn) shareDlBtn.addEventListener('click', function(e){
