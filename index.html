@@ -423,7 +423,7 @@ DISPLAY NAME (optional, never block the deck for it)
    python3 -m unittest discover -s tests -v
    Confirm the tests pass and that the printed slide count is &gt;= 1. Do not fake missing cards. If a tool was dropped, the slide count simply reflects the cards this person&#39;s data supports.
    If you can open a browser, load index.html (its hero now embeds YOUR_DECK) and open arcade-wrapped.html full-page. Sweep all slides at 390x700 and 320x568, confirm no horizontal/vertical overflow and no console errors, try the Clip and Picture tabs (framed WYSIWYG previews) and interactive cards including keyboard controls. If you start a local HTTP server or any background process for browser checks, stop/kill it before you finish — leave no background shells running. Optionally run Lighthouse on the Share slide: accessibility and best practices should be 100.
-   When done, open arcade-wrapped.html in my browser so I see my wrapped immediately — `open arcade-wrapped.html` on macOS, `xdg-open arcade-wrapped.html` on Linux, or your browser tool. Do not make me hunt for the file.
+   When done, open arcade-wrapped.html in my real external browser (not an in-app preview) so I see my wrapped immediately — prefer Chrome: `open -a &#34;Google Chrome&#34; arcade-wrapped.html` on macOS (fallback `open arcade-wrapped.html`), `google-chrome arcade-wrapped.html` or `xdg-open arcade-wrapped.html` on Linux, `start chrome arcade-wrapped.html` or `start arcade-wrapped.html` on Windows. Do not use your in-app browser/tool preview as the handoff; only use a browser tool for testing if needed. Do not make me hunt for the file.
 
 8. REPORT BACK (short)
    - Total tokens, sessions, active days/months, list price value if shown (USD + local currency when configured)
@@ -432,7 +432,7 @@ DISPLAY NAME (optional, never block the deck for it)
    - Tools included and tools detected but not included (mention them, never hide them)
    - Cards rendered (and cards dropped because the data does not exist)
    - Any reader warnings (meta.reader_errors) or empty/missing ledgers
-   - Path to arcade-wrapped.html (index.html hero now opens YOUR_DECK directly)
+   - ALWAYS include a clickable link to arcade-wrapped.html in your final reply (markdown link to the absolute file path, e.g. `[Open your wrapped](file:///Users/you/.ai-agent-wrapped/arcade-wrapped.html)`), plus the plain absolute path — even if you already opened it. People should be able to click the link in chat to open it straight in Chrome / their real browser, not only inside the agent app (index.html hero now opens YOUR_DECK directly).
    - If I asked for starter import templates: the template paths it wrote (imports only unlock more cards after the sessions carry real fields). Otherwise omit any unlock list.</pre>
           </div>
           <div class="prompt-foot">
