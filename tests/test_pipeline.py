@@ -79,7 +79,7 @@ class RenderTests(unittest.TestCase):
     def test_share_slide_has_x_and_instagram_share(self):
         page, ids = render_html(load_fixture("full_example"))
         self.assertIn("slide-share", ids)
-        for needle in ('id="shareX"', 'id="shareIG"', "twitter.com/intent/tweet", "instagram.com", '"x_text":"', '"ig_text":"', "Beat my score:", "#AIWrapped",
+        for needle in ('id="shareX"', 'id="shareIG"', 'id="shareDownload"', "twitter.com/intent/tweet", "instagram.com", '"x_text":"', '"ig_text":"', "Beat my score:", "#AIWrapped",
                        "Share on Instagram", 'id="boardLink"', "View leaderboard", "Post to board"):
             self.assertIn(needle, page)
         # Row 2 of the share sheet: primary action, X and Instagram share one row; mode toggle is row 1.

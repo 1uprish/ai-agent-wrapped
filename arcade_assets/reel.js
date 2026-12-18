@@ -459,7 +459,7 @@
   var shareSlide = byId('slide-share');
   var previewCanvas = byId('sharePreview');
   var chaptersEl = byId('reelChapters'), tabsEl = byId('shareTabs'), arrowsEl = byId('shareArrows'), prevPgBtn = byId('sharePgPrev'), nextPgBtn = byId('sharePgNext');
-  var shareBtn = byId('shareBtn'), shareBtnLabel = byId('shareBtnLabel'), shareStatus = byId('shareStatus'), shareProg = byId('shareProgress'), shareProgFill = byId('shareProgressFill');
+  var shareBtn = byId('shareBtn'), shareBtnLabel = byId('shareBtnLabel'), shareStatus = byId('shareStatus'), shareProg = byId('shareProgress'), shareProgFill = byId('shareProgressFill'), shareDlBtn = byId('shareDownload');
   var CLIP_STATUS_DEFAULT = '1080×1920 · no prompts or titles';
   var PICTURE_STATUS_DEFAULT = 'PNG 1080×1920 · no prompts or titles';
   var shareMode = 'clip';
@@ -571,6 +571,7 @@
     if(shareMode === 'picture'){
       updatePictureAria();
       if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
+      if(shareDlBtn) shareDlBtn.setAttribute('aria-label', 'Download ' + summaryPageLabel() + ' as PNG');
       setShareStatus(defaultStatus());
       drawPreviewAt(0);
       if(changed && !reduce && previewCanvas && previewCanvas.animate){
@@ -600,6 +601,7 @@
       syncPagerUi();
       updatePictureAria();
       if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
+      if(shareDlBtn) shareDlBtn.setAttribute('aria-label', 'Download ' + summaryPageLabel() + ' as PNG');
       setShareStatus(defaultStatus());
       reelPending = null;
       drawPreviewAt(0);
@@ -704,6 +706,7 @@
     shareBusy = false;
     notifyRecording(false);
     setTabsDisabled(false);
+    if(shareDlBtn){ shareDlBtn.disabled = false; shareDlBtn.classList.remove('busy'); }
     if(!shareBtn) return;
     shareBtn.disabled = false; shareBtn.classList.remove('busy'); shareBtn.removeAttribute('aria-busy');
     if(shareBtnLabel) shareBtnLabel.textContent = shareMode === 'picture' ? 'Share picture' : 'Share clip';
@@ -756,6 +759,7 @@
     if(!ctx){ setShareStatus('Sharing is not supported here.'); return; }
     shareBusy = true; setTabsDisabled(true);
     if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
+    if(shareDlBtn) shareDlBtn.disabled = true;
     if(shareBtnLabel) shareBtnLabel.textContent = 'Preparing…';
     setShareStatus('Rendering your summary picture…');
     try{ drawSummaryReel(ctx); }catch(e){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
@@ -818,6 +822,23 @@
       catch(e){ done && done(false); }
     });
   }
+  function downloadPicture(){
+    if(shareBusy) return;
+    clearTimeout(statusTimer);
+    shareBusy = true; setTabsDisabled(true);
+    if(shareBtn) shareBtn.disabled = true;
+    if(shareDlBtn){ shareDlBtn.disabled = true; shareDlBtn.classList.add('busy'); }
+    setShareStatus('Saving your Picture…');
+    makeSummaryBlob(function(blob){
+      resetShareBtn();
+      if(!blob){ setShareStatus('Could not make the picture.'); return; }
+      try{
+        downloadBlob(blob, summaryFile(''));
+        setShareStatus('Picture saved to your downloads.');
+        clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3200);
+      }catch(e){ setShareStatus('Download was blocked here.'); }
+    });
+  }
   function shareInstagram(){
     if(shareBusy) return;
     clearTimeout(statusTimer);
@@ -827,6 +848,7 @@
     if(!nativeOk){ try{ window.open('https://www.instagram.com/', '_blank', 'noopener'); }catch(e){} }
     shareBusy = true; setTabsDisabled(true);
     if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
+    if(shareDlBtn) shareDlBtn.disabled = true;
     setShareStatus('Making your Instagram card…');
     copyCaption(cap);
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
@@ -1001,6 +1023,10 @@
       begin();
     });
   }
+  if(shareDlBtn) shareDlBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    downloadPicture();
+  });
   if(shareBtn) shareBtn.addEventListener('click', function(e){
     e.stopPropagation();
     if(shareBusy) return;

@@ -882,6 +882,18 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 }
 @media (prefers-reduced-motion:reduce){#slide-share .sp-arrow{transition:none!important}#slide-share .sp-arrow:active{transform:translateY(-50%)!important}}
 
+#slide-share .share-download{display:none;align-items:center;justify-content:center;gap:7px;width:100%;height:44px;padding:0 12px;border:0;border-radius:13px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--ink);font-family:var(--pixel);font-weight:400;font-size:.64rem;line-height:1;letter-spacing:.005em;white-space:nowrap;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
+#slide-share.share-picture .share-download{display:inline-flex}
+#slide-share .share-download .sd-ico{display:block;width:12px;height:12px;flex:none;fill:currentColor;shape-rendering:crispEdges}
+#slide-share .share-download:active:not(:disabled){transform:scale(.985)}
+#slide-share .share-download:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#slide-share .share-download:disabled{opacity:.5;cursor:progress}
+@media (hover:hover) and (pointer:fine){#slide-share .share-download:hover:not(:disabled){background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(216,255,62,.45);color:var(--lime)}}
+@media (max-width:360px){
+  #slide-share .share-download{height:40px;padding:0 10px;gap:5px;border-radius:11px;font-size:.56rem}
+  #slide-share .share-download .sd-ico{width:10px;height:10px}
+}
+@media (prefers-reduced-motion:reduce){#slide-share .share-download{transition:none!important}#slide-share .share-download:active:not(:disabled){transform:none!important}}
 #slide-share .share-social{display:none;flex:1 1 0;align-items:center;justify-content:center;align-self:stretch;gap:5px;min-width:0;padding:0 8px;border-radius:15px;background:rgba(255,255,255,.085);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--ink);font-family:var(--pixel);font-weight:400;font-size:.6rem;line-height:1;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;outline:none;transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
 #slide-share.share-picture .share-social{display:inline-flex}
 #slide-share .share-social .ss-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -1701,7 +1713,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div class="pr-top"><span class="pr-ico" id="prIco" style="--c:#9d8cff" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/></svg></span><span class="pr-count" id="prCount">01 / 07</span></div>
         <div class="pr-body" id="prSwap">
           <div class="verdict grad" id="prVerdict">The Delegator.</div>
-          <p class="psub" id="prSub"><built-in method copy of dict object at 0x102b0b000></p>
+          <p class="psub" id="prSub"><built-in method copy of dict object at 0x103a42d40></p>
           <div class="pr-score"><div class="pr-score-top"><span id="prLabel">DELEGATOR</span><b id="prPct">49.3%</b></div><div class="trait-bar"><i id="prBar" style="transform:scaleX(0.493)"></i></div></div>
         </div>
         <div class="pr-head"><span>All your sides · 7 personas</span><span>Tap to swap</span></div>
@@ -1770,6 +1782,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
             <a id="shareX" class="share-social x-cta" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" aria-label="Share on X" title="Opens X with your caption and link, and prepares your current wrapped Picture to attach"><span class="ss-mark" aria-hidden="true"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="0" y="0" width="2" height="1"/><rect x="9" y="0" width="2" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="8" y="1" width="3" height="1"/><rect x="1" y="2" width="3" height="1"/><rect x="7" y="2" width="3" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="6" y="3" width="3" height="1"/><rect x="3" y="4" width="5" height="1"/><rect x="4" y="5" width="3" height="1"/><rect x="3" y="6" width="5" height="1"/><rect x="2" y="7" width="3" height="1"/><rect x="6" y="7" width="3" height="1"/><rect x="1" y="8" width="3" height="1"/><rect x="7" y="8" width="3" height="1"/><rect x="0" y="9" width="3" height="1"/><rect x="8" y="9" width="3" height="1"/><rect x="0" y="10" width="2" height="1"/><rect x="9" y="10" width="2" height="1"/></g></svg></span><span class="ss-label">X</span></a>
             <a id="shareIG" class="share-social ig-cta" href="#" aria-label="Share on Instagram" title="Copies your caption and link, prepares your current wrapped Picture and opens Instagram"><span class="ss-mark" aria-hidden="true"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="1" width="9" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="5" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="3" y="7" width="5" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="1" y="9" width="9" height="1"/></g></svg></span><span class="ss-label">Instagram</span></a>
           </div>
+          <button id="shareDownload" class="share-download" type="button" aria-label="Download this picture as PNG">
+            <svg class="sd-ico" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="5" y="0" width="1" height="3"/><rect x="3" y="3" width="5" height="1"/><rect x="4" y="4" width="3" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="1" y="7" width="1" height="2"/><rect x="9" y="7" width="1" height="2"/><rect x="2" y="9" width="7" height="1"/></g></svg>
+            <span>Download PNG</span>
+          </button>
           <div class="share-progress" id="shareProgress" hidden aria-hidden="true"><i id="shareProgressFill"></i></div>
           <p class="share-status" id="shareStatus" role="status" aria-live="polite">1080×1920 · no prompts, projects or titles</p>
         </div>
@@ -4983,7 +4999,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
   var shareSlide = byId('slide-share');
   var previewCanvas = byId('sharePreview');
   var chaptersEl = byId('reelChapters'), tabsEl = byId('shareTabs'), arrowsEl = byId('shareArrows'), prevPgBtn = byId('sharePgPrev'), nextPgBtn = byId('sharePgNext');
-  var shareBtn = byId('shareBtn'), shareBtnLabel = byId('shareBtnLabel'), shareStatus = byId('shareStatus'), shareProg = byId('shareProgress'), shareProgFill = byId('shareProgressFill');
+  var shareBtn = byId('shareBtn'), shareBtnLabel = byId('shareBtnLabel'), shareStatus = byId('shareStatus'), shareProg = byId('shareProgress'), shareProgFill = byId('shareProgressFill'), shareDlBtn = byId('shareDownload');
   var CLIP_STATUS_DEFAULT = '1080×1920 · no prompts or titles';
   var PICTURE_STATUS_DEFAULT = 'PNG 1080×1920 · no prompts or titles';
   var shareMode = 'clip';
@@ -5095,6 +5111,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
     if(shareMode === 'picture'){
       updatePictureAria();
       if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
+      if(shareDlBtn) shareDlBtn.setAttribute('aria-label', 'Download ' + summaryPageLabel() + ' as PNG');
       setShareStatus(defaultStatus());
       drawPreviewAt(0);
       if(changed && !reduce && previewCanvas && previewCanvas.animate){
@@ -5124,6 +5141,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
       syncPagerUi();
       updatePictureAria();
       if(shareBtn) shareBtn.setAttribute('aria-label', 'Share picture — ' + summaryPageLabel() + ' PNG summary card');
+      if(shareDlBtn) shareDlBtn.setAttribute('aria-label', 'Download ' + summaryPageLabel() + ' as PNG');
       setShareStatus(defaultStatus());
       reelPending = null;
       drawPreviewAt(0);
@@ -5228,6 +5246,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
     shareBusy = false;
     notifyRecording(false);
     setTabsDisabled(false);
+    if(shareDlBtn){ shareDlBtn.disabled = false; shareDlBtn.classList.remove('busy'); }
     if(!shareBtn) return;
     shareBtn.disabled = false; shareBtn.classList.remove('busy'); shareBtn.removeAttribute('aria-busy');
     if(shareBtnLabel) shareBtnLabel.textContent = shareMode === 'picture' ? 'Share picture' : 'Share clip';
@@ -5280,6 +5299,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
     if(!ctx){ setShareStatus('Sharing is not supported here.'); return; }
     shareBusy = true; setTabsDisabled(true);
     if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
+    if(shareDlBtn) shareDlBtn.disabled = true;
     if(shareBtnLabel) shareBtnLabel.textContent = 'Preparing…';
     setShareStatus('Rendering your summary picture…');
     try{ drawSummaryReel(ctx); }catch(e){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
@@ -5342,6 +5362,23 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
       catch(e){ done && done(false); }
     });
   }
+  function downloadPicture(){
+    if(shareBusy) return;
+    clearTimeout(statusTimer);
+    shareBusy = true; setTabsDisabled(true);
+    if(shareBtn) shareBtn.disabled = true;
+    if(shareDlBtn){ shareDlBtn.disabled = true; shareDlBtn.classList.add('busy'); }
+    setShareStatus('Saving your Picture…');
+    makeSummaryBlob(function(blob){
+      resetShareBtn();
+      if(!blob){ setShareStatus('Could not make the picture.'); return; }
+      try{
+        downloadBlob(blob, summaryFile(''));
+        setShareStatus('Picture saved to your downloads.');
+        clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3200);
+      }catch(e){ setShareStatus('Download was blocked here.'); }
+    });
+  }
   function shareInstagram(){
     if(shareBusy) return;
     clearTimeout(statusTimer);
@@ -5351,6 +5388,7 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
     if(!nativeOk){ try{ window.open('https://www.instagram.com/', '_blank', 'noopener'); }catch(e){} }
     shareBusy = true; setTabsDisabled(true);
     if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
+    if(shareDlBtn) shareDlBtn.disabled = true;
     setShareStatus('Making your Instagram card…');
     copyCaption(cap);
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
@@ -5525,6 +5563,10 @@ var EXTRA = {"icons":{"house":"<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><
       begin();
     });
   }
+  if(shareDlBtn) shareDlBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    downloadPicture();
+  });
   if(shareBtn) shareBtn.addEventListener('click', function(e){
     e.stopPropagation();
     if(shareBusy) return;
