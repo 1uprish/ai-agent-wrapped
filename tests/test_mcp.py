@@ -335,6 +335,8 @@ class OpenWrappedTests(unittest.TestCase):
         self.assertIn("python3 open_wrapped.py arcade-wrapped.html", PROMPT)
         self.assertIn("not in your in-app preview pane or coding-app browser", PROMPT)
         # fully autonomous prompt: no questions, no waiting for consent/confirmation
+        self.assertIn("ALWAYS refresh it before running even when collect_any.py is already present", PROMPT)
+        self.assertIn("stale cached copy", PROMPT)
         self.assertIn("Do NOT ask me anything", PROMPT)
         self.assertIn("ALWAYS include a clickable link to arcade-wrapped.html", PROMPT)
         self.assertNotIn("CONSENT FIRST", PROMPT)

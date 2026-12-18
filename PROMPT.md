@@ -12,10 +12,11 @@ NO QUESTIONS — RUN EVERYTHING END TO END
 - Do NOT ask me anything and do NOT use a question/structured-question UI. Do not pause, do not wait for confirmation, and do not wait for me to type "continue" or paste exports. Never ask about folders, files, commands, starter imports, exports or build confirmation. Go straight through every step below in one pass and report at the end.
 - If my message includes a year, name, country, currency or export, use it in the steps below.
 
-BOOTSTRAP
+BOOTSTRAP (always use the latest code + updated sample site)
 - If collect_any.py is not in this folder, work from ~/.ai-agent-wrapped instead:
   git clone --depth 1 https://github.com/1uprish/ai-agent-wrapped.git ~/.ai-agent-wrapped 2>/dev/null || (git -C ~/.ai-agent-wrapped fetch --depth 1 origin main && git -C ~/.ai-agent-wrapped reset --hard FETCH_HEAD)
   No git? Download https://github.com/1uprish/ai-agent-wrapped/archive/refs/heads/main.zip, unzip it to ~/.ai-agent-wrapped, and cd there.
+- If you are already inside ~/.ai-agent-wrapped (or any existing ai-agent-wrapped checkout), ALWAYS refresh it before running even when collect_any.py is already present: `git -C ~/.ai-agent-wrapped fetch --depth 1 origin main && git -C ~/.ai-agent-wrapped reset --hard FETCH_HEAD` (or run the same fetch + reset in that checkout). Ignored personal outputs (`data/wrapped.json`, `data/imports/`, `arcade-wrapped.html`) survive the reset, so the updated templates, prompt and sample site are used every time instead of a stale cached copy. Do not reset a developer checkout that has uncommitted edits.
 - cd ~/.ai-agent-wrapped (or stay put if collect_any.py is already here) and run every step below from that folder.
 - Do not ask me about folders, files or commands. Go straight to collecting.
 
