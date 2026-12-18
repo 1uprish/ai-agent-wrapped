@@ -17,10 +17,10 @@
     "typing": "{label} is typing"
   },
   "notes": {
-    "mixed_one_logger": "<b>{cost}</b> reports cost — <span class=\"lime\">{total}</span> for the year. {non} {verb} cost at all.",
-    "mixed_many_loggers": "<b>{cost}</b> report cost — <span class=\"lime\">{total}</span> for the year. {non} {verb} cost at all.",
-    "all_log": "Everyone here reports cost — <span class=\"lime\">{total}</span> across {n} tools.",
-    "none_log": "Nobody here reports cost. That’s a next-year problem."
+    "mixed_one_logger": "What you actually logged: {total} at {cost} — {non} {verb} record cost.",
+    "mixed_many_loggers": "What you actually logged: {total} at {cost} — {non} {verb} record cost.",
+    "all_log": "What you actually logged: {total} across {n} tools.",
+    "none_log": "None of these tools records dollar cost locally — that’s a next-year problem."
   },
   "hints": {
     "mixed_one": "{n} agents · one year · one cost not logged",

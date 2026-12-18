@@ -28,6 +28,7 @@
     hint.textContent = last ? 'Replay · share' : (idx === 0 ? 'Tap · swipe · ← →' : 'Tap sides · swipe · ← →');
     function pad2(n){ return (n < 10 ? '0' : '') + n; }
     if(hudCount) hudCount.innerHTML = pad2(idx + 1) + '<span> / ' + pad2(slides.length) + '</span>';
+    if(hudCount) hudCount.style.visibility = idx === 0 ? 'hidden' : '';
     if(live) live.textContent = 'Slide ' + (idx + 1) + ' of ' + slides.length + ': ' + (s.getAttribute('aria-label') || '');
     if(history.replaceState){ try{ history.replaceState(null, '', '#s' + (idx + 1)); }catch(e){} }
     if(idx === slides.length - 1) ensurePreview();

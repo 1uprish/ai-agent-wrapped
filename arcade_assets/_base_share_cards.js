@@ -393,7 +393,7 @@
         var b = el.querySelector('b'); return { value: b ? norm(b.textContent) : '', label: norm(el.textContent).replace(b ? norm(b.textContent) : '', '').trim() };
       });
       if(meta.length){
-        var ym = Math.min(1490, subEnd + 108), gap = 250;
+        var ym = Math.min(1520, subEnd + 140), gap = 250;
         var startX = 540 - (meta.length - 1) * gap / 2;
         meta.forEach(function(m, i){
           var mx = startX + i * gap;
@@ -402,12 +402,6 @@
         });
         ctx.textAlign = 'left';
       }
-      var ctaTxt = 'TAP OR PRESS  →  TO START';
-      pill(ctx, 540, 1512, [
-        { text: 'TAP OR PRESS  ', color: 'rgba(242,241,234,.86)', font: '700 23px ' + MONO, sp: 3.2 },
-        { text: '→', color: key, font: '400 28px ' + PIX },
-        { text: '  TO START', color: 'rgba(242,241,234,.86)', font: '700 23px ' + MONO, sp: 3.2 }
-      ], { h: 64, pad: 34 });
       footer(ctx, 'YEAR IN REVIEW');
     }
 
@@ -866,24 +860,59 @@
     // ---------- 09 Receipts
     function cardReceipts(ctx, slide){
       var key = base(ctx, 'coral', slide);
+      var artEl = slide.querySelector('#receiptArt');
+      var art = (artEl && artEl._full) || artEl;
+      var asy = 208, ash = CW * 32 / 96;
+      ctx.save(); pathRound(ctx, L, asy, CW, ash, 26); ctx.clip();
+      if(art && art.width){
+        ctx.fillStyle = '#070a14'; ctx.fillRect(L, asy, CW, ash);
+        var o = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(art, L, asy, CW, ash);
+        ctx.imageSmoothingEnabled = o;
+      } else {
+        var ag = ctx.createLinearGradient(0, asy, 0, asy + ash);
+        ag.addColorStop(0, '#0a1020'); ag.addColorStop(1, '#15233e');
+        ctx.fillStyle = ag; ctx.fillRect(L, asy, CW, ash);
+      }
+      ctx.restore();
+      ctx.strokeStyle = '#1b2740'; ctx.lineWidth = 2; pathRound(ctx, L, asy, CW, ash, 26); ctx.stroke();
       var tiles = Array.prototype.slice.call(slide.querySelectorAll('.rc')).slice(0, 6).map(function(el){
-        return { value: norm((el.querySelector('b') || {}).textContent || ''), label: norm((el.querySelector('span') || {}).textContent || '') };
+        var bEl = el.querySelector('b'), metaEl = el.querySelector('.rc-meta');
+        var labelEl = metaEl ? metaEl.querySelector('span') : el.querySelector('span');
+        var noteEl = metaEl ? metaEl.querySelector('em') : null;
+        return {
+          value: norm(bEl ? bEl.textContent : ''),
+          label: norm(labelEl ? labelEl.textContent : ''),
+          note: norm(noteEl ? noteEl.textContent : ''),
+          color: (el.style.getPropertyValue('--rc') || '').trim(),
+          line: (el.style.getPropertyValue('--rc-line') || '').trim(),
+          glow: (el.style.getPropertyValue('--rc-glow') || '').trim()
+        };
       });
       var n = Math.max(1, tiles.length), rowsN = Math.ceil(n / 2), gap = 24;
-      var tileH = Math.min(400, Math.floor((1400 - (rowsN - 1) * gap) / rowsN));
-      var totalH = rowsN * tileH + (rowsN - 1) * gap, startY = 236 + Math.max(0, (1400 - totalH) / 2);
+      var startY = asy + ash + 38, availH = 1668 - startY;
+      var tileH = Math.min(300, Math.max(110, Math.floor((availH - (rowsN - 1) * gap) / rowsN)));
       var colW = (CW - gap) / 2;
       tiles.forEach(function(t, i){
         var c = i % 2, r = Math.floor(i / 2), x = L + c * (colW + gap), y = startY + r * (tileH + gap);
-        var bg = i === 0 ? 'rgba(216,255,62,.06)' : 'rgba(10,12,21,.66)';
-        var stroke = i === 0 ? 'rgba(216,255,62,.38)' : (i === 3 ? 'rgba(95,227,255,.32)' : (i === 4 ? 'rgba(157,140,255,.32)' : '#232637'));
-        pathRound(ctx, x, y, colW, tileH, 22); ctx.fillStyle = bg; ctx.fill();
-        ctx.strokeStyle = stroke; ctx.lineWidth = 2; pathRound(ctx, x, y, colW, tileH, 22); ctx.stroke();
+        pathRound(ctx, x, y, colW, tileH, 22); ctx.fillStyle = 'rgba(10,12,21,.66)'; ctx.fill();
+        if(t.glow){
+          var tg = ctx.createRadialGradient(x + colW * .08, y, 0, x + colW * .08, y, colW * 1.15);
+          tg.addColorStop(0, t.glow); tg.addColorStop(1, 'rgba(10,12,21,0)');
+          ctx.save(); pathRound(ctx, x, y, colW, tileH, 22); ctx.clip();
+          ctx.fillStyle = tg; ctx.fillRect(x, y, colW, tileH); ctx.restore();
+        }
+        ctx.strokeStyle = t.line || '#232637'; ctx.lineWidth = 2; pathRound(ctx, x, y, colW, tileH, 22); ctx.stroke();
         var vs = fitSize(t.value, 102, colW - 72);
-        ctx.fillStyle = i === 0 ? key : FG; ctx.font = '400 ' + vs + 'px ' + PIX; ctx.fillText(t.value, x + 36, y + 48 + vs * .82);
+        ctx.fillStyle = t.color || FG; ctx.font = '400 ' + vs + 'px ' + PIX; ctx.fillText(t.value, x + 36, y + 48 + vs * .82);
         ctx.font = '400 29px ' + MONO; ctx.fillStyle = 'rgba(242,241,234,.62)';
         var lines = wrapLines(ctx, t.label, colW - 72); if(lines.length > 2) lines = lines.slice(0, 2);
-        for(var li = 0; li < lines.length; li++) ctx.fillText(lines[li], x + 36, y + tileH - 44 - (lines.length - 1 - li) * 40);
+        for(var li = 0; li < lines.length; li++) ctx.fillText(lines[li], x + 36, y + tileH - 48 - (lines.length - 1 - li) * 40);
+        if(t.note){
+          var ns = 21; ctx.font = '400 ' + ns + 'px ' + MONO;
+          while(ns > 13 && ctx.measureText(t.note).width > colW - 72){ ns -= 1; ctx.font = '400 ' + ns + 'px ' + MONO; }
+          ctx.fillStyle = 'rgba(242,241,234,.4)'; ctx.fillText(t.note, x + 36, y + tileH - 18);
+        }
       });
       footer(ctx, 'RECEIPTS');
     }
@@ -918,10 +947,11 @@
           var tcol = (el.style.getPropertyValue('--c') || '').trim() || key, bEl = el.querySelector('b');
           pushPlan({ kind: 'typing', label: bEl ? norm(bEl.textContent) : '', text: norm(el.textContent).replace(bEl ? norm(bEl.textContent) : '', '').trim(), color: tcol, h: 44, gap: 20 });
         } else if(el.classList.contains('gc-note')){
-          var segs = domSegs(el, '400 30px ' + SANS, 'rgba(242,241,234,.64)', { boldFont: '700 30px ' + SANS, boldColor: FG, limeColor: key });
-          ctx.font = '400 30px ' + SANS;
-          var plain = norm(el.textContent), nlines = wrapLines(ctx, plain, CW - 110); if(nlines.length > 3) nlines = nlines.slice(0, 3);
-          pushPlan({ kind: 'note', segs: segs, h: 40 + nlines.length * 44, lines: nlines.length, gap: 8 });
+          var noteText = norm(el.textContent);
+          ctx.font = '400 26px ' + MONO;
+          var noteLines = wrapLines(ctx, noteText, CW - 112);
+          if(noteLines.length > 4){ noteLines = noteLines.slice(0, 4); noteLines[3] = noteLines[3].replace(/\s+\S*$/, '') + '…'; }
+          pushPlan({ kind: 'note', lines: noteLines, h: noteLines.length * 44 + 24, gap: 10 });
         }
       });
       var barH = 78, memH = 192, logPadTop = 22, logPadBot = 20, noteExtra = 16;
@@ -1000,11 +1030,11 @@
           [0, 1, 2].forEach(function(di){ ctx.save(); ctx.globalAlpha = .55; ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(dotsX + di * 14, ty0 + 18, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore(); });
           cy += p.h + p.gap;
         } else if(p.kind === 'note'){
-          var ny = cy + 6, nh = 40 + p.lines * 44, nx = L + 20;
-          pathRound(ctx, nx, ny, CW - 40, nh, 20); ctx.fillStyle = 'rgba(216,255,62,.055)'; ctx.fill();
-          ctx.strokeStyle = 'rgba(216,255,62,.22)'; ctx.lineWidth = 2; pathRound(ctx, nx, ny, CW - 40, nh, 20); ctx.stroke();
-          drawRich(ctx, p.segs, nx + 30, ny + 22 + 30, CW - 40 - 60, { align: 'left', lineH: 44, maxLines: 3 });
-          cy += nh + p.gap + noteExtra;
+          var nx = L + logPadX + 8;
+          ctx.fillStyle = 'rgba(242,241,234,.58)';
+          ctx.font = '400 26px ' + MONO;
+          for(var nli = 0; nli < p.lines.length; nli++) ctx.fillText(p.lines[nli], nx, cy + 36 + nli * 44);
+          cy += p.h + p.gap + noteExtra;
         }
       });
       ctx.restore();
@@ -1247,12 +1277,6 @@
         pathRound(ctx, x + 26, my, Math.max(5, mw * b.scale), mh, 3); ctx.fillStyle = b.sel ? '#05060c' : b.color; ctx.fill();
         gEnd = y + bh;
       });
-      /* stamp */
-      var stamp = txt(slide, '.stamp') || 'BASED ON YOUR USAGE LOGS';
-      ctx.save(); ctx.translate(L, Math.min(1560, gEnd + 112)); ctx.rotate(-2 * Math.PI / 180);
-      ctx.font = '700 23px ' + MONO; var stW = trackedWidth(ctx, stamp, 2.4) + 42, stH = 58;
-      pathRound(ctx, 0, 0, stW, stH, 8); ctx.strokeStyle = key; ctx.lineWidth = 3; ctx.stroke();
-      ctx.fillStyle = key; tracked(ctx, stamp, 21, 37, 2.4); ctx.restore();
       footer(ctx, 'PERSONA');
     }
 
@@ -1291,14 +1315,9 @@
       var showForm = !!(rowEl && !rowEl.hidden);
       var showLink = !!(linkEl && !linkEl.hidden);
       var hasBoardUi = showForm || showLink;
-      var ctaY = Math.min(hasBoardUi ? 1320 : 1470, subEnd + 56);
-      pill(ctx, 540, ctaY, [
-        { text: 'SHARE YOUR YEAR', color: 'rgba(242,241,234,.88)', font: '700 23px ' + MONO, sp: 3.0 },
-        { text: '  →', color: key, font: '400 30px ' + PIX }
-      ], { h: 64, pad: 34 });
       /* leaderboard box (mirrors the slide's ending-board card with its current post form / link state) */
-      var boxY = Math.min(ctaY + 64 + 34, 1690 - (hasBoardUi ? 236 : 132));
       var boxH = hasBoardUi ? 236 : 132;
+      var boxY = Math.min(subEnd + 64, 1690 - boxH);
       var bgr = ctx.createLinearGradient(0, boxY, 0, boxY + boxH);
       bgr.addColorStop(0, 'rgba(216,255,62,.075)'); bgr.addColorStop(1, 'rgba(10,12,21,.72)');
       pathRound(ctx, L, boxY, CW, boxH, 26); ctx.fillStyle = bgr; ctx.fill();

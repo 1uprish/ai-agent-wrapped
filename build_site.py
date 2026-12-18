@@ -250,7 +250,7 @@ def render_leaderboard():
     }, separators=(",", ":")).replace("</", "<\\/")
     return env().get_template("site/leaderboard.html").render(
         board=data, entries=entries, entries_json=entries_json, avatar_art=avatar_art, count=len(entries),
-        top=entries[0] if entries else None, brand_svg=brand_svg(),
+        top=entries[0] if entries else None, brand_svg=brand_svg(), font_css=font_css(),
     )
 
 

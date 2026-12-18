@@ -11,5 +11,4 @@
           {% for tr in v.traits %}<button type="button" class="pr-badge{% if loop.first %} sel{% endif %}" data-trait="{{ tr.id }}" style="--c:{{ tr.color }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="pr-badge-top"><i class="pr-dot" aria-hidden="true"></i><span class="pr-badge-name">{{ tr.short }}</span><b class="pr-badge-pct">{{ tr.pct }}</b></span><span class="pr-mini" aria-hidden="true"><i style="--s:{{ tr.scale }}"></i></span></button>
           {% endfor %}
         </div>
-        <span class="stamp">BASED ON YOUR USAGE LOGS</span>
       </div>

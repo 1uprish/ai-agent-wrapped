@@ -447,6 +447,17 @@ def build_topprojects(d, X):
     return slide("slide-topprojects", "Top projects", "topprojects", {"head_html": Markup(head), "rows": rows})
 
 
+def hex_rgba(color, alpha):
+    h = str(color or "").lstrip("#")
+    if len(h) != 6:
+        return color
+    try:
+        r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    except ValueError:
+        return color
+    return f"rgba({r},{g},{b},{alpha:g})"
+
+
 def build_receipts(d, X):
     t, lb = d["totals"], d["leaderboards"]
     tiles = [(fmt_int(t["sessions"]), plural(t["sessions"], "session")), (str(t["active_months"]), f"active {plural(t['active_months'], 'month')}")]
@@ -481,7 +492,33 @@ def build_receipts(d, X):
         for e in extras:
             if e[1] not in [x[1] for x in tiles]:
                 tiles.append(e); break
-    return slide("slide-receipts", "The receipts", "receipts", {"tiles": [{"value": v, "label": l} for v, l in tiles]})
+    palette = ["#ff9788", "#5fe3ff", "#d8ff3e", "#9d8cff", "#ff5fb2", "#ffd24f"]
+
+    def tile_note(label):
+        if label.startswith("session"):
+            return "token-bearing runs"
+        if label.startswith("active month"):
+            return "months with usage"
+        if label.startswith("tokens on "):
+            return "your busiest day"
+        if label == "tokens in one session":
+            return "your biggest session"
+        if label.startswith("logged cost"):
+            return "only what your tools logged"
+        if label.startswith("tokens in "):
+            return "latest active month"
+        if label == "active days":
+            return "days with usage"
+        if label.startswith("of everything was "):
+            return "share of all tokens"
+        return "token total"
+
+    rows = []
+    for i, (value, label) in enumerate(tiles):
+        color = palette[i % len(palette)]
+        rows.append({"value": value, "label": label, "note": tile_note(label), "color": color,
+                     "line": hex_rgba(color, 0.34), "glow": hex_rgba(color, 0.085)})
+    return slide("slide-receipts", "The receipts", "receipts", {"tiles": rows})
 
 
 def build_chat(d, X):
@@ -542,10 +579,10 @@ def build_chat(d, X):
     non_labels = [bt[x]["label"] for x in non_tools if x in bt]
     if cost_tools and non_tools:
         if len(cost_labels) == 1:
-            verb = "doesn’t log" if len(non_labels) == 1 else "don’t log"
+            verb = "doesn’t" if len(non_labels) == 1 else "don’t"
             note_html = note_cfg["mixed_one_logger"].format(cost=esc(cost_labels[0]), total=fmt_usd(cost.get("total_usd")), non=esc(list_names(non_labels)), verb=verb)
         else:
-            verb = "doesn’t log" if len(non_labels) == 1 else "don’t log"
+            verb = "doesn’t" if len(non_labels) == 1 else "don’t"
             note_html = note_cfg["mixed_many_loggers"].format(cost=esc(list_names(cost_labels)), total=fmt_usd(cost.get("total_usd")), non=esc(list_names(non_labels)), verb=verb)
         hint = hint_cfg["mixed_one"] if (len(cost_labels) == 1 and len(non_labels) == 1) else hint_cfg["mixed_many"]
     elif cost_tools:
@@ -971,13 +1008,18 @@ def build_share(d, X):
     day_tiles = day_tiles[:6]
 
     sub_line = f"{fmt_tok(t['tokens'])} tokens · {sessions_label(t['sessions'])} · {fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')}"
-    summary_sub = f"{len(ids)} {plural(len(ids), 'agent')} · {sessions_label(t['sessions'])} · {fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')} · {t['active_months']} active {plural(t['active_months'], 'month')}"
+    summary_meta = [
+        f"{len(ids)} {plural(len(ids), 'agent')}",
+        sessions_label(t["sessions"]),
+        f"{fmt_int(t['active_days'])} active {plural(t['active_days'], 'day')}",
+    ]
+    summary_sub = " · ".join(summary_meta)
     days_sub = f"{fmt_tok(t['tokens'])} tokens · {sessions_label(t['sessions'])} · {t['active_months']} active {plural(t['active_months'], 'month')}"
     summary_pages = [
         {
             "id": "year-summary", "page": 1, "theme": "lime", "key": "#d8ff3e",
             "eyebrow": "YEAR SUMMARY", "pager_label": "Year summary", "kicker": "YOUR YEAR, WRAPPED",
-            "tokens": fmt_tok(t["tokens"]), "tokens_unit": "tokens", "sub": summary_sub,
+            "tokens": fmt_tok(t["tokens"]), "tokens_unit": "tokens", "sub": summary_sub, "meta": summary_meta,
             "label": "WHERE YOUR TOKENS WENT", "tools": sum_tools,
             "tiles": tiles,
             # keep legacy fields for older clip/picture consumers
@@ -999,13 +1041,6 @@ def build_share(d, X):
         "sub": sub_line,
         "tools": sum_tools, "tiles": tiles, "pages": summary_pages,
     }
-    tool_names = list_names([bt[i]["label"] for i in ids[:3]]) if ids else "coding agents"
-    if len(ids) > 3:
-        tool_names += " and more"
-    persona_short = traits[0]["short"] if traits else "Mystery"
-    x_text = f"{fmt_tok(t['tokens'])} tokens through {tool_names} in {year}. Persona: {persona_short}. Beat my score:"
-    X["reel"]["x_text"] = x_text
-    X["reel"]["ig_text"] = f"My AI Agent Wrapped {year}: {fmt_tok(t['tokens'])} tokens through {tool_names}. Persona: {persona_short}. Beat my score → {site_host}/leaderboard #AIWrapped #CodingAgents"
     chapter_labels = [{"label": sc["label"], "chapter": sc["chapter"], "dur": f"{sc['dur']:g}s"} for sc in scenes]
     scene_text = ", ".join(sc["chapter"] for sc in scenes[:-1]) + ", and " + scenes[-1]["chapter"]
     chip_names = {"TOP MODEL": "Top model", "PEAK MONTH": "Peak month", "LONGEST STREAK": "Streak", "PERSONA": "Persona",
@@ -1047,7 +1082,7 @@ def render(d, out_path=None, lightweight=False):
         return page, []
     X = {"icons": ICONS["ICONS"], "avatars": ICONS["AVATARS"]}
     slides = [s for s in (fn(d, X) for fn in BUILDERS) if s]
-    base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js", "_base_fields.js", "_base_share_cards.js"))
+    base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js", "_base_fields.js", "_base_receipts.js", "_base_share_cards.js"))
     runtime_js = base + "\n" + (ASSETS / "core_cards.js").read_text() + "\n" + (ASSETS / "reel.js").read_text()
     if lightweight:
         music_js, music_b64 = "", ""

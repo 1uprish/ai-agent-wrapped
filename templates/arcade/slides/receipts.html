@@ -1,5 +1,10 @@
       <p class="eyebrow"><span class="folio">{{ folio }}</span><span>A few numbers we didn't want to leave out</span></p>
-      <div class="dc-mid receipts">
-        {% for t in v.tiles %}<div class="rc" style="--i:{{ loop.index0 }}"><b>{{ t.value }}</b><span>{{ t.label }}</span></div>
+      <div class="dc-mid receipts-wrap">
+        <div class="rc-scene">
+          <canvas class="rc-art" id="receiptArt" width="96" height="32" role="img" aria-label="Pixel-art receipt tape printing out your year's highlights"></canvas>
+        </div>
+        <div class="receipts">
+          {% for t in v.tiles %}<div class="rc" style="--i:{{ loop.index0 }};--rc:{{ t.color }};--rc-line:{{ t.line }};--rc-glow:{{ t.glow }}"><b>{{ t.value }}</b><div class="rc-meta"><span>{{ t.label }}</span><em>{{ t.note }}</em></div></div>
         {% endfor %}
+        </div>
       </div>

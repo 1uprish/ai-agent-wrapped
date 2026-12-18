@@ -36,6 +36,7 @@ Open `arcade-wrapped.html` (deck) or `index.html` (landing + live sample/your de
 | Path | What it is |
 | --- | --- |
 | `prompt.txt` / `PROMPT.md` | The canonical copy-paste prompt (website embeds `prompt.txt` verbatim). |
+| `open_wrapped.py` | Opens the rendered deck in the user's real external browser (Chrome preferred, system default fallback) for the prompt and MCP handoff. |
 | `collect_any.py` | Reads local agent ledgers + `data/imports/*.json` → `data/wrapped.json`. WAL-safe read-only SQLite, reader warnings, optional `--player-name`. |
 | `render_arcade.py` + `arcade_assets/` + `templates/arcade/` | Renders the self-contained 16-card deck (`arcade-wrapped.html`) with inlined CSS/JS/music; Share slide in `templates/arcade/slides/share.html` + `arcade_assets/reel.js`. |
 | `build_site.py` + `templates/site/` | Rebuilds `index.html` and `leaderboard.html`; injects the exact prompt, embedded pixel font, sample deck, and YOUR_DECK handoff when a real deck exists. |
@@ -61,7 +62,7 @@ python3 mcp_server.py                      # stdio server
 python3 mcp_server.py --print-config all   # Claude Code, Codex, OpenCode, Cursor, Claude Desktop, Windsurf, Cline, Gemini CLI, VS Code, Zed
 ```
 
-The site's MCP card has copyable config tabs for all ten clients; connect once, restart the app, then ask **“Generate my wrapped.”**
+The site's MCP card has copyable config tabs for all ten clients; connect once, restart the app, then ask **“Generate my wrapped.”** The generator renders the deck and launches it in your real external browser (pass `open_browser: false` to skip the launch).
 
 ## Privacy
 

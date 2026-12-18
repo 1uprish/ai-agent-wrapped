@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#ffffff">
 <title>The Token Leaderboard — AI Agent Wrapped</title>
 <meta name="description" content="The AI Agent Wrapped token leaderboard: top token users, tools, models and personas. Drop your wrapped.json to see your rank.">
 <meta property="og:type" content="website">
@@ -22,17 +22,19 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <style>
+{{ font_css|safe }}
 :root{
-  --page:#f5f5f7; --bg:#ffffff; --ink:#15171c; --muted:#666b76; --dim:#6b7080;
-  --line:#e8e9ee; --line-2:#d6d9e0;
-  --lime:#d8ff3e;
+  --bg:#ffffff; --ink:#15171c; --muted:#666b76; --dim:#6b7080;
+  --line:#e9eaef; --line-2:#d6d9e0;
+  --lime:#d8ff3e; --pink:#ff4f9a;
+  --serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;color-scheme:light;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
 ::selection{background:var(--lime);color:var(--ink)}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -43,38 +45,44 @@ button{font:inherit;color:inherit}
 .wrap{width:min(860px,calc(100% - 40px));margin:0 auto}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:40;background:rgba(245,245,247,.82);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(21,23,28,.07)}
-.nav-in{height:60px;display:flex;align-items:center;gap:24px}
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(21,23,28,.07)}
+.nav-in{height:60px;display:flex;align-items:center;gap:28px}
 .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:620;letter-spacing:-.02em;font-size:15px;white-space:nowrap}
 .brand svg{display:block;width:22px;height:22px;flex:none;background:var(--ink);padding:3px;border-radius:6px}
-.nav .prompt-link{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:560;font-size:13px;text-decoration:none;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease}
+.nav-links{display:flex;align-items:center;gap:24px;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;transition:color .15s ease}
+@media (hover:hover) and (pointer:fine){.nav-links a:hover{color:var(--ink)}}
+.nav .prompt-link{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:570;font-size:13px;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease}
 @media (hover:hover) and (pointer:fine){.nav .prompt-link:hover{background:#2b2e36}}
 .nav .prompt-link:active{transform:scale(.97)}
 @media (max-width:720px){
-  .nav .prompt-link{height:40px;padding:0 15px}
+  .nav-in{gap:10px}
+  .nav-links{display:none}
+  .nav .prompt-link{margin-left:auto;height:40px;padding:0 16px}
 }
 @media (max-width:380px){
   .wrap{width:calc(100% - 28px)}
   .brand{font-size:14px;gap:7px}
   .brand svg{width:20px;height:20px}
-  .nav .prompt-link{height:38px;padding:0 12px;font-size:12px}
+  .nav .prompt-link{height:38px;padding:0 14px;font-size:12px}
 }
 
 /* page */
-.page{padding:40px 0 0}
-.board-card,.rank-card{border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(20,25,40,.04),0 14px 36px rgba(20,25,40,.04)}
-.board-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 30px 18px}
-h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.03em;font-weight:650}
-.lb-lead{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:440px}
-.lb-meta{margin:8px 0 0;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
-.filters{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:11px;background:#f1f2f5;max-width:100%}
+.page{padding:0 0 0}
+.lb-hero{padding:72px 0 36px;text-align:center}
+.lb-hero h1{margin:0;font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.03;letter-spacing:-.022em;font-weight:400;color:var(--ink)}
+.lb-hero h1 .ital{font-style:italic}
+.lb-hero h1 .dot{font-style:normal;color:var(--pink)}
+.lb-lead{margin:16px auto 0;max-width:480px;font-size:clamp(1rem,1.4vw,1.125rem);line-height:1.6;color:var(--muted);letter-spacing:-.005em}
+.board-card,.rank-card{border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(20,25,40,.03),0 14px 36px rgba(20,25,40,.05)}
+.board-top{display:flex;align-items:center;justify-content:space-between;gap:16px 20px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--line)}
+.lb-meta{margin:0;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:12px;background:#f2f3f6;max-width:100%}
 .filter{height:34px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:540;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s var(--ease)}
 .filter:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.filter:not(.sel):hover{color:var(--ink)}}
 .filter.sel{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,25,40,.12),0 0 0 1px rgba(20,25,40,.04)}
-.demo-note{margin:0;padding:0 30px 10px;font-size:12.5px;color:var(--dim)}
-.demo-note[hidden]{display:none}
-.demo-note b{font-weight:560;color:var(--muted)}
+.mfilter{display:none}
 
 /* podium */
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;padding:28px 30px 0;margin:0;border-bottom:1px solid var(--line)}
@@ -101,11 +109,16 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .podium-note[hidden]{display:none}
 .podium-note a{color:var(--ink);text-underline-offset:3px}
 @media (max-width:560px){
-  .board-top{padding:22px 18px 14px}
-  .demo-note{padding:0 18px 10px}
+  .board-top{padding:14px 18px;gap:10px}
   .podium-note{padding:11px 18px}
-  .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:12px}
-  .filter{height:36px;padding:0 6px;font-size:12px}
+  .filters{display:flex;align-items:center;gap:2px;width:100%;border-radius:12px}
+  .filter:not([data-filter="all"]){display:none}
+  .filter[data-filter="all"]{flex:1 1 0;height:36px;padding:0 6px;font-size:12px}
+  .mfilter{display:block;position:relative;flex:1 1 0;min-width:0}
+  .mfilter select{-webkit-appearance:none;appearance:none;width:100%;height:36px;padding:0 28px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:540;text-align:center;text-align-last:center;cursor:pointer;outline:none;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+  .mfilter select.sel{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,25,40,.12),0 0 0 1px rgba(20,25,40,.04)}
+  .mfilter select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .mfilter svg{position:absolute;right:10px;top:50%;width:12px;height:12px;transform:translateY(-50%);pointer-events:none;color:var(--dim)}
   .podium{padding:22px 18px 0;gap:8px}
   .podium-col .ava-lg{width:46px;height:46px;border-radius:14px;margin-bottom:8px}
   .podium-col .ava-lg svg{width:30px;height:30px}
@@ -123,7 +136,9 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
   .podium{gap:6px;padding-left:12px;padding-right:12px}
   .podium-name,.podium-col.p1 .podium-name{font-size:10px;letter-spacing:-.03em}
   .podium-tokens{font-size:10.4px}
-  .filter{padding:0 4px;font-size:11.5px}
+  .filter[data-filter="all"]{font-size:11.5px}
+  .mfilter select{font-size:11.5px;padding:0 24px}
+  .mfilter svg{right:8px}
 }
 
 /* list rows */
@@ -156,7 +171,7 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .rank-wrap{padding:18px 0 0}
 .rank-card{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
 .rank-copy{padding:28px 30px 28px}
-.rank-copy h2{font-size:clamp(1.2rem,2.2vw,1.45rem);line-height:1.25;letter-spacing:-.025em;font-weight:650;margin:0}
+.rank-copy h2{font-family:var(--serif);font-size:clamp(1.55rem,2.6vw,1.95rem);line-height:1.1;letter-spacing:-.022em;font-weight:400;margin:0}
 .rank-copy h2 code{font-family:var(--mono);font-size:.82em;color:#3a3f4b;background:#f1f2f5;padding:2px 6px;border-radius:6px;letter-spacing:-.02em}
 .rank-copy > p{font-size:14px;line-height:1.62;color:var(--muted);margin:10px 0 0;max-width:420px}
 .rank-copy > p code{font-family:var(--mono);font-size:.86em;color:#3a3f4b;background:#f1f2f5;padding:1px 5px;border-radius:5px}
@@ -176,7 +191,7 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .rank-empty p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
 .rank-empty code{font-family:var(--mono);font-size:.88em;color:#3a3f4b;background:#f1f2f5;padding:1px 5px;border-radius:5px}
 .rank-you{width:100%;max-width:310px;text-align:center}
-.you-rank{display:inline-block;font-size:clamp(2.9rem,7vw,3.8rem);font-weight:650;line-height:1;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
+.you-rank{display:inline-block;font-family:var(--serif);font-size:clamp(2.9rem,7vw,3.8rem);font-weight:400;line-height:1;letter-spacing:-.022em;color:var(--ink);font-variant-numeric:tabular-nums}
 .you-sub{margin:6px 0 14px;font-size:12.5px;color:var(--muted)}
 .you-name-wrap{display:flex;flex-direction:column;gap:6px;text-align:left;margin:0 0 12px}
 .you-name-wrap label{font-size:11.5px;letter-spacing:.01em;color:var(--muted);font-weight:540}
@@ -189,12 +204,12 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 .you-stat b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .you-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .js-copy-card{min-width:136px}
-.copy-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:570;font-size:13px;cursor:pointer;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:570;font-size:14px;letter-spacing:-.005em;cursor:pointer;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s ease}
 @media (hover:hover) and (pointer:fine){.copy-btn:hover{background:#2b2e36}}
 .copy-btn:active{transform:scale(.97)}
-.btn-ghost{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font-weight:570;font-size:13px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .12s var(--ease)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font-weight:570;font-size:14px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .15s ease,border-color .15s ease,transform .12s var(--ease)}
 .btn-ghost:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.btn-ghost:hover{background:#f5f5f8}}
+@media (hover:hover) and (pointer:fine){.btn-ghost:hover{background:#f5f5f8;border-color:#c3c7d1}}
 .you-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}
 @media (max-width:760px){
   .rank-card{grid-template-columns:1fr}
@@ -203,16 +218,17 @@ h1{margin:0;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15;letter-spacing:-.0
 }
 
 /* footer */
-footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
+footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .foot-note{font-size:12.5px;color:var(--dim)}
 .foot-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}
 .foot-links a{color:var(--muted);text-decoration:none;transition:color .15s ease}
 @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--ink)}}
 @media (max-width:640px){
-  .page{padding-top:26px}
+  .lb-hero{padding:48px 0 28px}
+  .page{padding-top:0}
   .board-card,.rank-card{border-radius:20px}
-  footer{margin-top:40px}
+  footer{margin-top:72px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -227,6 +243,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html" aria-label="AI Agent Wrapped — home">{{ brand_svg|safe }}<span>AI Agent Wrapped</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#mcp">MCP</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
     <a class="prompt-link" href="index.html#prompt">Get the prompt</a>
   </div>
 </header>
@@ -234,23 +255,32 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
 <main id="main">
   <section class="page" aria-labelledby="boardHeading">
     <div class="wrap">
+      <div class="lb-hero">
+        <h1 id="boardHeading">Who ran the <span class="ital">tokens<span class="dot">?</span></span></h1>
+        <p class="lb-lead">Tokens pushed through coding agents{% if board.year %} in {{ board.year }}{% endif %}.</p>
+      </div>
       <div class="board-card">
         <div class="board-top">
-          <div>
-            <h1 id="boardHeading">Who ran the tokens?</h1>
-            <p class="lb-lead">Tokens pushed through coding agents{% if board.year %} in {{ board.year }}{% endif %}.</p>
-            <p class="lb-meta" id="lbMeta">{{ count }} player{{ '' if count == 1 else 's' }}{% if board.updated %} · Updated&nbsp;{{ board.updated.replace('-', '‑') }}{% endif %}</p>
-          </div>
           <div class="filters" id="filters" role="group" aria-label="Filter leaderboard by top tool">
             <button type="button" class="filter sel" data-filter="all" aria-pressed="true" tabindex="0">All</button>
             <button type="button" class="filter" data-filter="Claude Code" aria-pressed="false" tabindex="-1">Claude Code</button>
             <button type="button" class="filter" data-filter="Codex" aria-pressed="false" tabindex="-1">Codex</button>
             <button type="button" class="filter" data-filter="OpenCode" aria-pressed="false" tabindex="-1">OpenCode</button>
             <button type="button" class="filter" data-filter="Other" aria-pressed="false" tabindex="-1">Other</button>
+            <label class="mfilter">
+              <select id="filterSelect" aria-label="More tool filters">
+                <option value="">Select tool</option>
+                <option value="Claude Code">Claude Code</option>
+                <option value="Codex">Codex</option>
+                <option value="OpenCode">OpenCode</option>
+                <option value="Other">Other</option>
+              </select>
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </label>
           </div>
+          <p class="lb-meta" id="lbMeta">{{ count }} player{{ '' if count == 1 else 's' }}{% if board.updated %} · Updated&nbsp;{{ board.updated.replace('-', '‑') }}{% endif %}</p>
         </div>
         <h2 id="boardTitle" class="sr-only" aria-live="polite">The board.</h2>
-        {% if board.demo %}<p class="demo-note" id="demoNote"><b>Demo roster</b> · sample players.</p>{% endif %}
 
         <div class="podium" id="podium" aria-label="Top three players">
           {% for idx in [1, 0, 2] %}{% if idx < entries|length %}{% set e = entries[idx] %}
@@ -349,6 +379,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
   var lbMeta = document.getElementById('lbMeta');
   var boardTitle = document.getElementById('boardTitle');
   var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var filterSelect = document.getElementById('filterSelect');
   var live = document.getElementById('live');
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -453,6 +484,16 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
       b.classList.toggle('sel', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
+    });
+    if(filterSelect){
+      filterSelect.value = activeFilter === 'all' ? '' : activeFilter;
+      filterSelect.classList.toggle('sel', activeFilter !== 'all');
+    }
+  }
+  if(filterSelect){
+    filterSelect.addEventListener('change', function(){
+      activeFilter = filterSelect.value || 'all';
+      renderBoard();
     });
   }
   filters.forEach(function(b, i){
@@ -590,7 +631,6 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 32px}
       var incoming = data.entries.map(function(e){ return normalize(e); });
       var mine = BOARD.filter(function(e){ return e.is_you; });
       BOARD = incoming.concat(mine);
-      var dn = document.getElementById('demoNote'); if(dn) dn.hidden = true;
       if(data.updated) UPDATED = data.updated;
       renderBoard();
     }).catch(function(){});

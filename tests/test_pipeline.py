@@ -69,6 +69,41 @@ class RenderTests(unittest.TestCase):
         self.assertIn("slide-corp", ids)
         self.assertIn("Cache reads, where reported: <b>Cursor 90%</b>", page)
 
+    def test_receipts_visual_chat_note_and_removed_extras(self):
+        page, ids = render_html(load_fixture("multitool"))
+        self.assertIn("slide-receipts", ids)
+        self.assertLess(page.index('id="receiptArt"'), page.index('class="receipts"'))
+        self.assertIn('class="rc-scene"', page)
+        self.assertNotIn('.pixel-sparkles', page)
+        self.assertNotIn('pixel-sparkles', page)
+        self.assertNotIn('.rc:nth-child(1){background:rgba(216,255,62', page)
+        self.assertNotIn("i === 0 ? 'rgba(216,255,62,.06)'", page)
+        for color in ("#ff9788", "#5fe3ff", "#d8ff3e", "#9d8cff", "#ff5fb2", "#ffd24f"):
+            self.assertIn(f"--rc:{color};", page)
+        self.assertIn("color:var(--rc,var(--ink))", page)
+        self.assertIn("el.style.getPropertyValue('--rc')", page)
+        self.assertIn('class="rc-meta"', page)
+        self.assertIn("<em>token-bearing runs</em>", page)
+        self.assertIn("<em>only what your tools logged</em>", page)
+        self.assertNotIn('class="rc-foot"', page)
+        self.assertIn("window.matchMedia('(prefers-reduced-motion: reduce)')", page)
+        self.assertIn("cv._full = full", page)
+        self.assertIn("(artEl && artEl._full) || artEl", page)
+        self.assertIn("prefers-reduced-motion: reduce", page)
+        for gone in ("cover-cta", "ending-cta", 'class="stamp"', "BASED ON YOUR USAGE LOGS",
+                     "SHARE YOUR YEAR", "TAP OR PRESS"):
+            self.assertNotIn(gone, page)
+        chat_a = page.index('id="slide-chat"')
+        chat = page[chat_a:page.index("</section>", chat_a)]
+        self.assertIn('What you actually logged: $1,341 at Cursor and Windsurf — Cline, Aider and Amp don’t record cost.', chat)
+        self.assertIn('<div class="gc-note ', chat)
+        self.assertNotIn('gc-note-k', chat)
+        self.assertNotIn('gc-note-pct', chat)
+        self.assertIn("Windsurf is typing", chat)
+        self.assertLess(chat.rindex("Windsurf is typing"), chat.index("What you actually logged:"))
+        self.assertNotIn('.gc-note-k', page)
+        self.assertIn('.gc-note{margin:2px 11px 10px', page)
+
     def test_cursor_only_is_honest_empty_state(self):
         page, ids = render_html(load_fixture("cursor_only"))
         self.assertEqual(ids, [])
@@ -76,19 +111,37 @@ class RenderTests(unittest.TestCase):
         self.assertIn("Cursor", page)
         self.assertNotIn("<section class=\"slide\"", page)
 
-    def test_share_slide_has_x_and_instagram_share(self):
+    def test_share_slide_has_no_x_or_instagram_share(self):
         page, ids = render_html(load_fixture("full_example"))
         self.assertIn("slide-share", ids)
-        for needle in ('id="shareX"', 'id="shareIG"', 'id="shareDownload"', "twitter.com/intent/tweet", "instagram.com", '"x_text":"', '"ig_text":"', "Beat my score:", "#AIWrapped",
-                       "Share on Instagram", 'id="boardLink"', "View leaderboard", "Post to board"):
+        for needle in ('id="shareDownload"', 'id="boardLink"', "View leaderboard", "Post to board", "share-picture"):
             self.assertIn(needle, page)
-        # Row 2 of the share sheet: primary action, X and Instagram share one row; mode toggle is row 1.
+        # Clip and Picture keep the header section ("Go on, brag a little.") visible.
+        self.assertNotIn('#slide-share.share-picture .h2-serif', page)
+        self.assertIn("#slide-share .h2-serif em{font-style:normal;color:var(--lime)}", page)
+        # Share and Download share one action row in picture mode; preview card anchors to the whole header.
+        act_block = page[page.index('class="share-actions"'):page.index('class="share-progress"')]
+        self.assertIn('id="shareBtn"', act_block)
+        self.assertIn('id="shareDownload"', act_block)
+        self.assertIn("flex:1 1 0;width:auto;min-width:0;height:44px", page)
+        self.assertIn("#slide-share.share-picture .share-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))", page)
+        self.assertIn("#slide-share .share-cta,#slide-share .share-download{height:50px}", page)
+        self.assertIn("linear-gradient(180deg,#b5a8ff 0%,#9d8cff 58%,#8877f2 100%)", page)
+        self.assertNotIn("var anchor = isPic ? eb : head", page)
+        self.assertIn("var anR = head ? head.getBoundingClientRect() : null", page)
+        for gone in ('id="shareX"', 'id="shareIG"', "twitter.com/intent/tweet", "instagram.com",
+                     '"x_text":', '"ig_text":', "Beat my score:", "#AIWrapped",
+                     "Share on Instagram", "share-social", "shareInstagram", "copyCaption",
+                     "copyImageToClipboard", "pasteKeyLabel", "saveSocialPicture"):
+            self.assertNotIn(gone, page)
+        # The share sheet's action row is just the primary action; X/Instagram buttons are gone.
         act = page.index('class="share-actions"')
         block = page[act:page.index('class="share-progress"', act)]
-        for needle in ('id="shareBtn"', 'id="shareX"', 'id="shareIG"', '>X</span>', '>Instagram</span>'):
-            self.assertIn(needle, block)
-        self.assertLess(block.index('id="shareBtn"'), block.index('id="shareX"'))
-        self.assertLess(block.index('id="shareX"'), block.index('id="shareIG"'))
+        self.assertIn('id="shareBtn"', block)
+        self.assertNotIn('id="shareX"', block)
+        self.assertNotIn('id="shareIG"', block)
+        self.assertNotIn(">X</span>", block)
+        self.assertNotIn(">Instagram</span>", block)
         self.assertNotIn("share-socials", page)
         self.assertNotIn("share-board", page)
         # clip recording mixes the bundled music bed into the saved video
@@ -111,7 +164,17 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(len(ids), 16)
         self.assertIn('aria-label="1 of 16: Cover"', page)
         self.assertIn('aria-label="16 of 16: Share your recap"', page)
+        self.assertIn('<span class="folio">02</span>', page)
         self.assertIn('<span class="folio">15</span>', page)
+        self.assertIn('<span class="folio">16</span>', page)
+        self.assertNotIn('<span class="folio">00</span>', page)
+        self.assertNotIn('<span class="folio">01</span>', page)
+        self.assertNotIn('<span class="folio"></span>', page)
+        # First slide (cover) starts with no top folio and hides the bottom counter until slide 2.
+        cover = page[page.index('id="slide-cover"'):page.index('id="slide-odometer"')]
+        self.assertNotIn('<span class="folio">', cover)
+        self.assertIn('id="hudCount" style="visibility:hidden"', page)
+        self.assertIn("hudCount.style.visibility = idx === 0 ? 'hidden' : '';", page)
         self.assertEqual(page.count("<section class=\"slide\""), 16)
         self.assertIn("Replay · share", page)
         self.assertNotIn('id="slide-hook"', page)
@@ -210,6 +273,9 @@ class ShareTests(unittest.TestCase):
         self.assertIn("₹4.28 crore", p1_by["AT API LIST PRICE"]["sub"])
         self.assertIn("models used", p1_by["TOP MODEL"]["sub"])
         self.assertNotIn("tokens", sm["pages"][0]["sub"])
+        self.assertEqual(sm["pages"][0]["meta"], ["3 agents", "2,737 sessions", "276 active days"])
+        self.assertEqual(sm["pages"][0]["sub"], "3 agents · 2,737 sessions · 276 active days")
+        self.assertNotIn("active months", sm["pages"][0]["sub"])
         self.assertIn("active days", sm["pages"][0]["sub"])
         self.assertIn("agents", sm["pages"][0]["sub"])
         self.assertEqual(sm["pages"][1]["hero_unit"], "days active")
@@ -253,6 +319,17 @@ class ShareTests(unittest.TestCase):
         blob = json.dumps(sm)
         for project in ("demoboy-main", "eve-github", "myvault-backend-main"):
             self.assertNotIn(project, blob)
+
+    def test_summary_page1_renders_three_vertical_meta_stats(self):
+        d = load_fixture("multitool")
+        X = {}
+        render_arcade.build_share(d, X)
+        p1 = X["reel"]["summary"]["pages"][0]
+        self.assertEqual(p1["meta"], ["5 agents", "540 sessions", "250 active days"])
+        self.assertEqual(p1["sub"], "5 agents · 540 sessions · 250 active days")
+        page, _ = render_html(d)
+        self.assertIn("5 agents", page)
+        self.assertIn("P.meta", page)
 
     def test_share_duration_follows_available_cards(self):
         codex = load_fixture("codex_only")
@@ -738,6 +815,9 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("width:440px;height:880px", built)
         self.assertIn("(w / 440).toFixed(4)", built)
         self.assertNotIn("aspect-ratio:760/880", built)
+        # Stacked mobile/tablet layout keeps the sample deck the same width as the prompt card.
+        self.assertNotIn(".viewport{max-width:360px;margin:0 auto;width:100%}", built)
+        self.assertIn("@media (max-width:920px){\n  .showcase-grid{grid-template-columns:1fr}\n  .prompt-pre{max-height:300px}\n  .viewport{width:100%}", built)
 
     def test_site_is_self_contained_with_existing_local_links(self):
         built = (ROOT / "index.html").read_text()
@@ -756,7 +836,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertTrue(board["entries"])
         for entry in board["entries"][:3]:
             self.assertIn(entry["name"], built)
-        for needle in ('id="podium"', 'id="boardList"', 'id="dropZone"', 'id="wrappedFile"', 'id="playerName"', 'data-filter="Codex"', "Demo roster", "<main id=\"main\">"):
+        for needle in ('id="podium"', 'id="boardList"', 'id="dropZone"', 'id="wrappedFile"', 'id="playerName"', 'data-filter="Codex"', 'id="lbMeta"', "<main id=\"main\">"):
             self.assertIn(needle, built)
         self.assertIsNone(re.search(r'(?:src|href)="https?://', built), "leaderboard must not load external assets")
         self.assertNotIn("<script src=", built)

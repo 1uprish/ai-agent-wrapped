@@ -44,6 +44,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import collect_any  # noqa: E402
+import open_wrapped  # noqa: E402
 import render_arcade  # noqa: E402
 
 SERVER_NAME = "wrapped"
@@ -63,6 +64,8 @@ INSTRUCTIONS = (
     "Local-first year-in-review generator. Ask the user for a year/currency if needed, then call "
     "generate_wrapped to scan local Claude Code / Codex / OpenCode ledgers (plus data/imports) and "
     "render arcade-wrapped.html. Metadata only; no network; no prompt or message bodies are read. "
+    "After the user confirms, call generate_wrapped with open_browser=true so the deck opens in "
+    "their real external browser (not an in-app preview). "
     "Report included tools, detected-but-uncounted tools, cards rendered and the deck path."
 )
 
@@ -352,6 +355,7 @@ def tool_render_wrapped_deck(args):
 
 def tool_generate_wrapped(args):
     do_render = _bool(args.get("render"), "render", True)
+    do_open = _bool(args.get("open_browser"), "open_browser", True)
     # Validate every output path before collecting so a bad deck_out can never clobber the dataset.
     deck_out = _resolve_inside(args.get("deck_out"), default="arcade-wrapped.html") if do_render else None
     data, data_path, days, _ = _do_collect(args)
@@ -360,7 +364,15 @@ def tool_generate_wrapped(args):
     page, ids = render_arcade.render(data)
     deck_out.parent.mkdir(parents=True, exist_ok=True)
     deck_out.write_text(page, encoding="utf-8")
-    return _summary_from_data(data, data_path, deck_path=deck_out, days_path=days, slides=len(ids), cards=ids)
+    summary = _summary_from_data(data, data_path, deck_path=deck_out, days_path=days, slides=len(ids), cards=ids)
+    if do_open and not summary.get("empty"):
+        result = open_wrapped.open_target(deck_out)
+        summary["opened"] = bool(result.get("opened"))
+        if result.get("opened") and result.get("command"):
+            summary["browser_command"] = " ".join(str(part) for part in result["command"])
+        elif not result.get("opened"):
+            summary["open_error"] = "Could not launch the external browser automatically; open the deck file directly."
+    return summary
 
 
 _PATH_PROP = {"type": "string", "description": "Repo-relative path inside this project folder (paths outside are rejected)."}
@@ -424,7 +436,7 @@ TOOLS = [
     {
         "name": "generate_wrapped",
         "title": "Generate my wrapped",
-        "description": "One-call happy path: collect local usage metadata, render arcade-wrapped.html, and return a compact summary with included tools, detected-but-uncounted tools, cards and headline numbers.",
+        "description": "One-call happy path: collect local usage metadata, render arcade-wrapped.html, open it in the user's real external browser (Chrome preferred, system default fallback), and return a compact summary with included tools, detected-but-uncounted tools, cards and headline numbers.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -437,6 +449,7 @@ TOOLS = [
                 "currency_rate": {"type": "number", "description": "Units of local currency per 1 USD."},
                 "price_per_million": {"type": "number", "description": "Reference list price per 1M tokens in USD (default 3)."},
                 "render": {"type": "boolean", "description": "Render the deck after collecting (default true)."},
+                "open_browser": {"type": "boolean", "description": "Open the rendered deck in the user's real external browser, not an in-app preview (default true). Set false to skip launching a browser."},
                 "out": {**_PATH_PROP, "description": "Output dataset path inside the project (default data/wrapped.json)."},
                 "deck_out": {**_PATH_PROP, "description": "Output deck path inside the project (default arcade-wrapped.html)."},
                 "use_builtins": {"type": "boolean", "description": "Read built-in ledgers (default true)."},

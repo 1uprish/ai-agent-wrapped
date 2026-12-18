@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests for the local wrapped-mcp stdio server (legacy + modern MCP protocol)."""
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -21,7 +22,7 @@ class MCPProc:
         self.proc = subprocess.Popen(
             [sys.executable, str(SERVER)], cwd=str(ROOT),
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            text=True, bufsize=1,
+            text=True, bufsize=1, env={**os.environ, "WRAPPED_NO_OPEN": "1"},
         )
         self._id = 0
 
@@ -257,6 +258,7 @@ class GenerateAndSafetyTests(unittest.TestCase):
         self.assertEqual(summary["data"], data_out)
         self.assertEqual(summary["deck"], deck_out)
         self.assertEqual(summary["deck"], payload_of(resp)["deck"])
+        self.assertFalse(summary["opened"])   # WRAPPED_NO_OPEN=1 in tests skips the browser launch
 
         # files written + days.json beside dataset
         self.assertTrue((ROOT / data_out).is_file())
@@ -326,6 +328,36 @@ class GenerateAndSafetyTests(unittest.TestCase):
         r = self.p.tool("collect_wrapped_usage", {"currency_rate": -1, "use_builtins": False, "use_probes": False, "use_auto_imports": False})["result"]
         self.assertTrue(r["isError"])
         self.assertEqual(self.p.request("ping")["result"], {})
+
+
+class OpenWrappedTests(unittest.TestCase):
+    def test_prompt_uses_external_browser_helper(self):
+        self.assertIn("python3 open_wrapped.py arcade-wrapped.html", PROMPT)
+        self.assertIn("not in your in-app preview pane or coding-app browser", PROMPT)
+
+    def test_dry_run_and_missing_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            deck = Path(tmp) / "deck.html"
+            deck.write_text("<!doctype html><title>deck</title>")
+            r = subprocess.run([sys.executable, str(ROOT / "open_wrapped.py"), str(deck), "--dry-run"], capture_output=True, text=True, timeout=10)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(r.stdout.strip())
+            missing = subprocess.run([sys.executable, str(ROOT / "open_wrapped.py"), str(Path(tmp) / "nope.html"), "--dry-run"], capture_output=True, text=True, timeout=10)
+            self.assertEqual(missing.returncode, 1)
+            self.assertIn("Deck not found", missing.stderr)
+
+    def test_command_attempts_for_platforms(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            deck = Path(tmp) / "deck.html"
+            deck.write_text("<!doctype html>")
+            for system in ("Darwin", "Windows"):
+                r = subprocess.run([sys.executable, "-c",
+                    "import sys; sys.path.insert(0, %r); import open_wrapped; "
+                    "from pathlib import Path; "
+                    "print(open_wrapped.command_attempts(Path(%r), system=%r))"
+                    % (str(ROOT), str(deck), system)], capture_output=True, text=True, timeout=10)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertTrue(r.stdout.strip() not in ("", "[]"), f"no launch command for {system}")
 
 
 class ConfigAndGuardTests(unittest.TestCase):

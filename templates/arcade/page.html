@@ -25,7 +25,7 @@
   <div class="track" id="track">
 {% for slide in slides %}
 {% set v = slide.view %}
-{% set folio = "%02d"|format(loop.index0) %}
+{% set folio = "%02d"|format(loop.index) %}
     <section class="slide" id="{{ slide.id }}" data-theme="{{ slide.theme }}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ slides|length }}: {{ slide.title }}">
 {% if slide.field %}<canvas class="slide-field" data-kind="{{ slide.field }}" aria-hidden="true"></canvas>{% endif %}
 {% if slide.cover %}{% include slide.template %}{% else %}<div class="slide-inner">{% include slide.template %}</div>{% endif %}
@@ -38,7 +38,7 @@
       <svg class="nav-ico" viewBox="0 0 7 7" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="2" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="2" height="1"/><rect x="2" y="5" width="1" height="1"/></svg><span>Back</span>
     </button>
     <div class="hud-mid">
-      <span class="hud-count" id="hudCount">01<span> / {{ "%02d"|format(slides|length) }}</span></span>
+      <span class="hud-count" id="hudCount" style="visibility:hidden">01<span> / {{ "%02d"|format(slides|length) }}</span></span>
       <span class="hint" id="hint">Tap · swipe · ← →</span>
     </div>
     <button class="nav-btn primary" id="nextBtn" type="button" data-mode="start" aria-label="Next slide">

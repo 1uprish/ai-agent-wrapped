@@ -3,10 +3,8 @@
     PIX:'"Geist Pixel","Courier New",monospace', MONO:'ui-monospace,Menlo,Consolas,monospace' };
   var REEL_D = EXTRA.reel, REEL_SCENES = REEL_D.scenes, REEL_SUMMARY = REEL_D.summary;
   var REEL_SITE = REEL_D.site || 'ai-agent-wrapped.pages.dev';
-  var REEL_X_TEXT = REEL_D.x_text || '';
-  var REEL_IG_TEXT = REEL_D.ig_text || '';
   var REEL_URL = 'https://' + REEL_SITE + '/leaderboard';
-  var REEL_CAPTION = REEL_IG_TEXT || (REEL_X_TEXT ? (REEL_X_TEXT + ' ' + REEL_URL) : ('My AI Agent Wrapped ' + META.year + ' — beat my score: ' + REEL_URL));
+  var REEL_CAPTION = 'My AI Agent Wrapped ' + META.year + ' — beat my score: ' + REEL_URL;
   var REEL_TOTAL = REEL_SCENES.reduce(function(s, sc){ return s + sc.dur; }, 0);
   var REEL_TOTAL_LABEL = String(Math.round(REEL_TOTAL * 10) / 10);
   var REEL_DUR_LABEL = '0:' + (REEL_TOTAL < 10 ? '0' : '') + Math.round(REEL_TOTAL);
@@ -274,7 +272,8 @@
     if(REEL_SUMMARY_PAGES[i]) return REEL_SUMMARY_PAGES[i];
     if(i === 0) return {
       id: 'year-summary', page: 1, theme: 'lime', key: REEL.LIME, eyebrow: 'YEAR SUMMARY', pager_label: 'Year summary', kicker: 'YOUR YEAR, WRAPPED',
-      tokens: REEL_SUMMARY.tokens || '', tokens_unit: 'tokens', sub: REEL_SUMMARY.sub || '', label: 'WHERE YOUR TOKENS WENT',
+      tokens: REEL_SUMMARY.tokens || '', tokens_unit: 'tokens', sub: REEL_SUMMARY.sub || '',
+      meta: REEL_SUMMARY.meta || String(REEL_SUMMARY.sub || '').split(' · ').slice(0, 3), label: 'WHERE YOUR TOKENS WENT',
       tools: REEL_SUMMARY.tools || [], tiles: (REEL_SUMMARY.tiles || []).slice(0, 6)
     };
     return {
@@ -380,74 +379,88 @@
   function drawSummaryPage1(ctx, P){
     var L = REEL.L, R = REEL.R, CW = R - L, FG = REEL.FG, PIX = REEL.PIX, MONO = REEL.MONO;
     var key = P.key || REEL.LIME;
+    var END_Y = 1238;
     drawSummaryBg(ctx, 'lime');
     ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     drawSummaryMasthead(ctx, key);
-    ctx.fillStyle = key; ctx.font = '700 30px ' + MONO; tracked(ctx, P.kicker || 'YOUR YEAR, WRAPPED', L, 300, 4.0);
+    ctx.fillStyle = key; ctx.font = '700 30px ' + MONO; tracked(ctx, P.kicker || 'YOUR YEAR, WRAPPED', L, 286, 4.0);
+    var meta = Array.isArray(P.meta) ? P.meta.filter(Boolean).slice(0, 3) : String(P.sub || '').split(' · ').filter(Boolean).slice(0, 3);
+    var metaW = meta.length ? 296 : 0;
     var tokens = P.tokens || REEL_SUMMARY.tokens || '';
-    var hs = fitPix(ctx, tokens, 216, CW + 8, '400');
-    ctx.fillStyle = key; ctx.font = '400 ' + hs + 'px ' + PIX; ctx.fillText(tokens, L - 8, 512);
-    ctx.fillStyle = FG; ctx.font = '400 56px ' + PIX; ctx.fillText(P.tokens_unit || 'tokens', L - 2, 586);
-    var sub = P.sub || '', ss = 30; ctx.font = '400 ' + ss + 'px ' + MONO;
-    while(ss > 20 && ctx.measureText(sub).width > CW){ ss -= 2; ctx.font = '400 ' + ss + 'px ' + MONO; }
-    ctx.fillStyle = hexA(FG, .62); ctx.fillText(sub, L, 652);
-    ctx.fillStyle = hexA(FG, .16); ctx.fillRect(L, 700, CW, 2);
-    ctx.fillStyle = hexA(FG, .6); ctx.font = '700 25px ' + MONO; tracked(ctx, P.label || 'WHERE YOUR TOKENS WENT', L, 760, 2.6);
+    var hs = fitPix(ctx, tokens, 196, CW - metaW, '400');
+    ctx.fillStyle = key; ctx.font = '400 ' + hs + 'px ' + PIX; ctx.fillText(tokens, L - 8, 468);
+    ctx.fillStyle = FG; ctx.font = '400 52px ' + PIX; ctx.fillText(P.tokens_unit || 'tokens', L - 2, 538);
+    if(meta.length){
+      ctx.fillStyle = key; ctx.fillRect(R - 4, 320, 4, 156);
+      meta.forEach(function(m, i){
+        var mtxt = String(m).toUpperCase();
+        ctx.font = '700 23px ' + MONO; ctx.fillStyle = hexA(FG, .78);
+        var mw = trackedWidth(ctx, mtxt, 1.5);
+        tracked(ctx, mtxt, R - 22 - mw, 350 + i * 56, 1.5);
+      });
+    }
+    ctx.fillStyle = hexA(FG, .16); ctx.fillRect(L, 588, CW, 2);
+    ctx.fillStyle = hexA(FG, .6); ctx.font = '700 25px ' + MONO; tracked(ctx, P.label || 'WHERE YOUR TOKENS WENT', L, 642, 2.6);
     var tools = (P.tools || []).slice(0, 4), sumShare = 0;
     tools.forEach(function(t){ sumShare += Math.max(0, t.share || 0); });
-    var barY = 788, barH = 26, x = L;
+    var barY = 668, barH = 24, x = L;
     tools.forEach(function(t, i){
       var share = Math.max(0, t.share || 0) / (sumShare || 1);
       var w = i === tools.length - 1 ? Math.max(10, R - x) : Math.max(10, Math.round(CW * share));
       ctx.fillStyle = t.color; rounded(ctx, x, barY, Math.max(6, w - 5), barH, 8); ctx.fill(); x += w;
     });
-    var rowY = 872;
+    var rowY = 752;
     tools.forEach(function(t){
       ctx.fillStyle = t.color; rounded(ctx, L, rowY - 26, 16, 16, 4); ctx.fill();
       ctx.fillStyle = FG; var ns = fitPix(ctx, t.name, 40, CW * .52, '400'); ctx.font = '400 ' + ns + 'px ' + PIX; ctx.fillText(t.name, L + 28, rowY);
       ctx.textAlign = 'right'; ctx.fillStyle = hexA(FG, .92); ctx.font = '400 36px ' + PIX; ctx.fillText(t.val, R - 136, rowY);
       ctx.fillStyle = t.color; ctx.fillText(t.pct, R, rowY); ctx.textAlign = 'left';
-      rowY += 56;
+      rowY += 51;
     });
-    var tiles = (P.tiles || []).slice(0, 4), gapX = 18, gapY = 16, colW = (CW - gapX) / 2, tileH = 150, startY = 1086;
+    var tiles = (P.tiles || []).slice(0, 4), gapX = 18, gapY = 16, colW = (CW - gapX) / 2;
+    var startY = tools.length ? Math.min(934, rowY - 22) : 934;
+    var tileH = Math.max(110, Math.floor((END_Y - startY - gapY) / 2));
     tiles.forEach(function(t, i){
       var col = i % 2, row = Math.floor(i / 2), tx = L + col * (colW + gapX), ty = startY + row * (tileH + gapY);
       ctx.fillStyle = 'rgba(8,11,20,.76)'; rounded(ctx, tx, ty, colW, tileH, 24); ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2; rounded(ctx, tx, ty, colW, tileH, 24); ctx.stroke();
-      ctx.fillStyle = t.color || key; rounded(ctx, tx + 24, ty + 24, 7, 22, 4); ctx.fill();
-      ctx.fillStyle = hexA(FG, .64); ctx.font = '700 24px ' + MONO; tracked(ctx, t.label, tx + 42, ty + 43, 2.1);
-      var val = String(t.value || ''), vs = t.sub ? 46 : 48; ctx.font = '400 ' + vs + 'px ' + PIX;
+      ctx.fillStyle = t.color || key; rounded(ctx, tx + 24, ty + 22, 7, 20, 4); ctx.fill();
+      ctx.fillStyle = hexA(FG, .64); ctx.font = '700 23px ' + MONO; tracked(ctx, t.label, tx + 42, ty + 41, 2.0);
+      var val = String(t.value || ''), vs = t.sub ? 42 : 44; ctx.font = '400 ' + vs + 'px ' + PIX;
       while(vs > 22 && ctx.measureText(val).width > colW - 48){ vs -= 2; ctx.font = '400 ' + vs + 'px ' + PIX; }
-      ctx.fillStyle = t.color || FG; ctx.fillText(val, tx + 24, ty + tileH - (t.sub ? 46 : 26));
-      if(t.sub){ ctx.fillStyle = hexA(FG, .58); ctx.font = '400 22px ' + MONO; ctx.fillText(String(t.sub), tx + 26, ty + tileH - 18); }
+      ctx.fillStyle = t.color || FG; ctx.fillText(val, tx + 24, ty + tileH - (t.sub ? 44 : 24));
+      if(t.sub){ ctx.fillStyle = hexA(FG, .58); ctx.font = '400 21px ' + MONO; ctx.fillText(String(t.sub), tx + 26, ty + tileH - 17); }
     });
     drawSummaryFooter(ctx, 1);
   }
   function drawSummaryPage2(ctx, P){
     var L = REEL.L, R = REEL.R, CW = R - L, FG = REEL.FG, PIX = REEL.PIX, MONO = REEL.MONO;
     var key = P.key || REEL.VIOLET;
+    var END_Y = 1238;
     drawSummaryBg(ctx, 'lilac');
     ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     drawSummaryMasthead(ctx, key);
-    ctx.fillStyle = key; ctx.font = '700 30px ' + MONO; tracked(ctx, P.kicker || 'YOU SHOWED UP', L, 300, 4.0);
-    var hv = String(P.hero_value || '0'), hs = fitPix(ctx, hv, 220, CW + 6, '400');
-    ctx.fillStyle = key; ctx.font = '400 ' + hs + 'px ' + PIX; ctx.fillText(hv, L - 8, 510);
-    var unit = P.hero_unit || 'days active', us = fitPix(ctx, unit, 56, CW, '400');
-    ctx.fillStyle = FG; ctx.font = '400 ' + us + 'px ' + PIX; ctx.fillText(unit, L - 2, 598);
+    ctx.fillStyle = key; ctx.font = '700 30px ' + MONO; tracked(ctx, P.kicker || 'YOU SHOWED UP', L, 286, 4.0);
+    var hv = String(P.hero_value || '0'), hs = fitPix(ctx, hv, 196, CW + 6, '400');
+    ctx.fillStyle = key; ctx.font = '400 ' + hs + 'px ' + PIX; ctx.fillText(hv, L - 8, 468);
+    var unit = P.hero_unit || 'days active', us = fitPix(ctx, unit, 50, CW, '400');
+    ctx.fillStyle = FG; ctx.font = '400 ' + us + 'px ' + PIX; ctx.fillText(unit, L - 2, 542);
     var sub = P.sub || '', ss = 30; ctx.font = '400 ' + ss + 'px ' + MONO;
     while(ss > 20 && ctx.measureText(sub).width > CW){ ss -= 2; ctx.font = '400 ' + ss + 'px ' + MONO; }
-    ctx.fillStyle = hexA(FG, .62); ctx.fillText(sub, L, 672);
-    ctx.fillStyle = hexA(FG, .16); ctx.fillRect(L, 724, CW, 2);
-    var tiles = (P.tiles || []).slice(0, 6), gapX = 18, gapY = 16, colW = (CW - gapX) / 2, tileH = 158, startY = 782;
+    ctx.fillStyle = hexA(FG, .62); ctx.fillText(sub, L, 604);
+    ctx.fillStyle = hexA(FG, .16); ctx.fillRect(L, 646, CW, 2);
+    var tiles = (P.tiles || []).slice(0, 6), gapX = 18, gapY = 16, colW = (CW - gapX) / 2, tileH = 172;
+    var rowsN = Math.max(1, Math.ceil(tiles.length / 2));
+    var startY = END_Y - (rowsN * tileH + (rowsN - 1) * gapY);
     tiles.forEach(function(t, i){
       var col = i % 2, row = Math.floor(i / 2), tx = L + col * (colW + gapX), ty = startY + row * (tileH + gapY);
       ctx.fillStyle = 'rgba(8,11,20,.74)'; rounded(ctx, tx, ty, colW, tileH, 24); ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2; rounded(ctx, tx, ty, colW, tileH, 24); ctx.stroke();
-      ctx.fillStyle = t.color || key; rounded(ctx, tx + 24, ty + 27, 7, 22, 4); ctx.fill();
-      ctx.fillStyle = hexA(FG, .64); ctx.font = '700 24px ' + MONO; tracked(ctx, t.label, tx + 42, ty + 46, 2.1);
-      var val = String(t.value || ''), vs = 52; ctx.font = '400 ' + vs + 'px ' + PIX;
+      ctx.fillStyle = t.color || key; rounded(ctx, tx + 24, ty + 26, 7, 20, 4); ctx.fill();
+      ctx.fillStyle = hexA(FG, .64); ctx.font = '700 23px ' + MONO; tracked(ctx, t.label, tx + 42, ty + 44, 2.0);
+      var val = String(t.value || ''), vs = 48; ctx.font = '400 ' + vs + 'px ' + PIX;
       while(vs > 24 && ctx.measureText(val).width > colW - 48){ vs -= 2; ctx.font = '400 ' + vs + 'px ' + PIX; }
-      ctx.fillStyle = t.color || FG; ctx.fillText(val, tx + 24, ty + tileH - 30);
+      ctx.fillStyle = t.color || FG; ctx.fillText(val, tx + 24, ty + tileH - 28);
     });
     drawSummaryFooter(ctx, 2);
   }
@@ -491,12 +504,9 @@
     if(!previewCanvas) return null;
     var bgR = previewCanvas.getBoundingClientRect();
     if(!bgR.width || !bgR.height) return null;
-    var isPic = shareMode === 'picture';
-    var eb = shareSlide ? shareSlide.querySelector('.share-head .eyebrow') : null;
     var head = shareSlide ? shareSlide.querySelector('.share-head') : null;
     var sheet = byId('shareSheet');
-    var anchor = isPic ? eb : head;
-    var anR = anchor ? anchor.getBoundingClientRect() : null, shR = sheet ? sheet.getBoundingClientRect() : null;
+    var anR = head ? head.getBoundingClientRect() : null, shR = sheet ? sheet.getBoundingClientRect() : null;
     var topCss = anR ? (anR.bottom - bgR.top + 8) : 70;
     var bottomCss = shR ? (shR.top - bgR.top - 10) : (bgR.height - 104);
     var availH = Math.max(120, bottomCss - topCss), availW = Math.max(120, bgR.width - 24);
@@ -784,43 +794,11 @@
     }
     if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
   }
-  function legacyCopyText(txt){
-    try{
-      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
-      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} ta.remove(); return ok;
-    }catch(e){ return false; }
-  }
-  function copyCaption(txt){
-    try{
-      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).catch(function(){ legacyCopyText(txt); }); return; }
-    }catch(e){}
-    legacyCopyText(txt);
-  }
-  function copyImageToClipboard(blob, done){
-    var CI = window.ClipboardItem;
-    if(!navigator.clipboard || !navigator.clipboard.write || !CI){ done && done(false); return; }
-    try{
-      var data = {}; data['image/png'] = blob;
-      navigator.clipboard.write([new CI(data)]).then(function(){ done && done(true); }, function(){ done && done(false); });
-    }catch(e){ done && done(false); }
-  }
-  function pasteKeyLabel(){
-    try{ var p = navigator.platform || navigator.userAgent || ''; if(/Mac|iPhone|iPad|iPod/i.test(p)) return '⌘V'; }catch(e){}
-    return 'Ctrl+V';
-  }
   function makeSummaryBlob(done){
     var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
     var ctx = c.getContext('2d'); if(!ctx){ done(null); return; }
     try{ drawSummaryReel(ctx); }catch(e){ done(null); return; }
     if(c.toBlob) c.toBlob(function(blob){ done(blob || null); }, 'image/png'); else done(null);
-  }
-  function saveSocialPicture(prefix, done){
-    makeSummaryBlob(function(blob){
-      if(!blob){ done && done(false); return; }
-      try{ downloadBlob(blob, summaryFile(prefix)); done && done(true); }
-      catch(e){ done && done(false); }
-    });
   }
   function downloadPicture(){
     if(shareBusy) return;
@@ -838,43 +816,6 @@
         clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3200);
       }catch(e){ setShareStatus('Download was blocked here.'); }
     });
-  }
-  function shareInstagram(){
-    if(shareBusy) return;
-    clearTimeout(statusTimer);
-    var cap = REEL_IG_TEXT || REEL_X_TEXT || ('My AI Agent Wrapped ' + META.year);
-    var nativeOk = false;
-    try{ var probe = new File([new Blob(['x'], {type:'image/png'})], 'probe.png', {type:'image/png'}); nativeOk = !!(navigator.canShare && navigator.canShare({files:[probe]})); }catch(e){}
-    if(!nativeOk){ try{ window.open('https://www.instagram.com/', '_blank', 'noopener'); }catch(e){} }
-    shareBusy = true; setTabsDisabled(true);
-    if(shareBtn){ shareBtn.disabled = true; shareBtn.classList.add('busy'); shareBtn.setAttribute('aria-busy', 'true'); }
-    if(shareDlBtn) shareDlBtn.disabled = true;
-    setShareStatus('Making your Instagram card…');
-    copyCaption(cap);
-    var c = document.createElement('canvas'); c.width = REEL.W; c.height = REEL.H;
-    var ctx = c.getContext('2d');
-    if(!ctx){ resetShareBtn(); setShareStatus('Sharing is not supported here.'); return; }
-    try{ drawSummaryReel(ctx); }catch(e){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
-    function finish(blob){
-      if(!blob){ resetShareBtn(); setShareStatus('Could not make the picture.'); return; }
-      var name = summaryFile('instagram');
-      var file = null; try{ file = new File([blob], name, {type:'image/png'}); }catch(e){}
-      var canNative = false; try{ canNative = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
-      if(canNative){
-        resetShareBtn(); setShareStatus('Opening share sheet · pick Instagram…');
-        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:cap}).then(function(){
-          setShareStatus('Shared · caption + link copied.'); notifyShared();
-          clearTimeout(statusTimer); statusTimer = setTimeout(function(){ setShareStatus(defaultStatus()); }, 3400);
-        }, function(err){
-          if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
-          try{ downloadBlob(blob, name); setShareStatus('Picture saved + caption copied — upload it to Instagram.'); notifyShared(); }catch(e){ setShareStatus('Sharing is blocked here.'); }
-        });
-      } else {
-        try{ downloadBlob(blob, name); setShareStatus('Instagram opened · Picture saved + caption copied — upload the PNG to post.'); notifyShared(); }catch(e){ setShareStatus('Download was blocked here.'); }
-        resetShareBtn();
-      }
-    }
-    if(c.toBlob) c.toBlob(finish, 'image/png'); else finish(null);
   }
   var clipMusicCtx = null, clipMusicBuf = null, clipMusicPromise = null, clipMusicFail = false;
   function clipMusicSource(){
@@ -1043,62 +984,6 @@
     sizePreview(); drawPreviewAt(reelT);
   });
   applyShareMode('clip');
-
-  // ---------- X + Instagram share shortcuts
-  var shareX = byId('shareX'), shareIG = byId('shareIG');
-  if(shareX){
-    var xShareText = REEL_X_TEXT + ' ' + REEL_URL;
-    shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(REEL_X_TEXT) + '&url=' + encodeURIComponent(REEL_URL);
-    shareX.addEventListener('click', function(e){
-      var nativeOk = false;
-      try{ var probe = new File([new Blob(['x'], {type:'image/png'})], 'probe.png', {type:'image/png'}); nativeOk = !!(navigator.canShare && navigator.canShare({files:[probe]})); }catch(err){}
-      if(!nativeOk){
-        copyCaption(xShareText);
-        setShareStatus('Opening X · preparing your Picture…');
-        makeSummaryBlob(function(blob){
-          if(!blob){ setShareStatus('X opened · add your stats and hit Post.'); return; }
-          copyImageToClipboard(blob, function(copied){
-            if(copied){
-              setShareStatus('X opened · Picture copied — press ' + pasteKeyLabel() + ' in X to attach it.');
-              notifyShared();
-            } else {
-              try{ downloadBlob(blob, summaryFile('x')); setShareStatus('X opened · Picture saved — attach it to your post.'); notifyShared(); }
-              catch(err){ setShareStatus('X opened · add your stats and hit Post.'); }
-            }
-          });
-        });
-        return;
-      }
-      e.preventDefault(); e.stopPropagation();
-      if(shareBusy) return;
-      shareBusy = true; copyCaption(xShareText); setShareStatus('Making your X card…');
-      makeSummaryBlob(function(blob){
-        shareBusy = false;
-        if(!blob){ setShareStatus('Could not make the picture.'); return; }
-        var fname = summaryFile('x');
-        var file = null; try{ file = new File([blob], fname, {type:'image/png'}); }catch(err){}
-        var can = false; try{ can = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }catch(err){}
-        if(!can){
-          copyImageToClipboard(blob, function(copied){
-            if(!copied){ try{ downloadBlob(blob, fname); }catch(err){} }
-            try{ window.open(shareX.href, '_blank', 'noopener'); }catch(err){}
-            setShareStatus(copied ? ('X opened · Picture copied — press ' + pasteKeyLabel() + ' in X to attach it.') : 'X opened · Picture saved — attach it to your post.');
-          });
-          return;
-        }
-        setShareStatus('Opening share sheet — pick X to post Picture + link…');
-        navigator.share({files:[file], title:'AI Agent Wrapped ' + META.year, text:xShareText}).then(function(){
-          setShareStatus('Shared · caption + link copied as backup.'); notifyShared();
-        }, function(err){
-          if(err && err.name === 'AbortError'){ setShareStatus(defaultStatus()); return; }
-          try{ downloadBlob(blob, fname); }catch(e2){}
-          try{ window.open(shareX.href, '_blank', 'noopener'); }catch(e2){}
-          setShareStatus('Picture saved · caption + link copied for X.');
-        });
-      });
-    });
-  }
-  if(shareIG) shareIG.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); shareInstagram(); });
 
   // ---------- deep link + initial enter
   var m0 = (location.hash || '').match(/^#s(\d+)$/);
