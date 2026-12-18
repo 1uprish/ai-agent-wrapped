@@ -7,20 +7,17 @@ Copy the prompt from the site (or everything inside the block below) and paste i
 ```text
 Build my personal "AI Agent Wrapped" from the AI coding-agent logs on this machine. Use the real pipeline (do not invent numbers, do not rewrite the templates or UI, do not upload anything, and do not read prompts, message bodies, code or credentials).
 
-CONSENT FIRST (ask, wait, then act — never assume yes)
-- Before reading any logs or running the collector: ask me ONE yes/no question using your structured question UI (or ask in plain text and STOP until I reply if you have none):
-  "Ready for your AI Agent Wrapped? I'll read only token metadata from your local agent logs (no prompts, code, credentials or message contents), nothing leaves this machine, and I'll show you what I found before building the deck. Scan my logs now?"
-  Options: "Yes, scan my logs" / "Not now".
-- If I answer "Not now" or don't reply: stop. Do not install, collect, render or browse until I say go.
-- If my reply includes a year, name, country, currency or export, use it in the steps below.
-- At most 2 short questions total: consent to scan, and confirmation before building. Never ask about starter import files, folders, files or commands after I say yes — just run the setup commands.
+NO QUESTIONS — RUN EVERYTHING END TO END
+- Sending this prompt is my consent to read only token metadata from my local agent logs (no prompts, code, credentials or message contents), nothing leaves this machine, and to collect, prepare starter import templates if useful, render, verify and open the deck.
+- Do NOT ask me anything and do NOT use a question/structured-question UI. Do not pause, do not wait for confirmation, and do not wait for me to type "continue" or paste exports. Never ask about folders, files, commands, starter imports, exports or build confirmation. Go straight through every step below in one pass and report at the end.
+- If my message includes a year, name, country, currency or export, use it in the steps below.
 
-BOOTSTRAP (after I say yes)
+BOOTSTRAP
 - If collect_any.py is not in this folder, work from ~/.ai-agent-wrapped instead:
   git clone --depth 1 https://github.com/1uprish/ai-agent-wrapped.git ~/.ai-agent-wrapped 2>/dev/null || (git -C ~/.ai-agent-wrapped fetch --depth 1 origin main && git -C ~/.ai-agent-wrapped reset --hard FETCH_HEAD)
   No git? Download https://github.com/1uprish/ai-agent-wrapped/archive/refs/heads/main.zip, unzip it to ~/.ai-agent-wrapped, and cd there.
 - cd ~/.ai-agent-wrapped (or stay put if collect_any.py is already here) and run every step below from that folder.
-- Do not ask me about folders, files or commands. Go straight to collecting after my consent.
+- Do not ask me about folders, files or commands. Go straight to collecting.
 
 FRESHNESS
 - Use the current year unless I tell you another year. Default to `python3 collect_any.py --out data/wrapped.json`; if the current year has no activity (or it's Jan–Feb and last year was bigger), the collector automatically wraps the latest active year and notes `meta.year_fallback_from` — report which year was wrapped.
@@ -45,13 +42,13 @@ DISPLAY NAME (optional, never block the deck for it)
    {"tool":"windsurf","label":"Windsurf","color":"#5fe3ff","sessions":[{"ts":"<YEAR>-04-02T10:00:00Z","tokens":120000,"model":"claude-sonnet-4","project":"my-app","cost_usd":0.42,"input":1000,"output":300,"cache_read":118000,"cache_write":0,"reasoning":0,"duration_minutes":25,"subagent":false}]}
    Only ts and tokens are required. If I have no exports, skip this and let the probes report what exists. An import for a tool that already has a built-in ledger merges with it (costs and cache splits are summed).
 
-3. COLLECT (only after my consent)
+3. COLLECT
    python3 collect_any.py --out data/wrapped.json
    This auto-detects country, timezone and local currency (e.g. US -> USD, IN -> INR ₹, DE -> EUR €, JP -> JPY ¥) from the machine and stores it in meta.personalization + totals.pricing. It shows local currency on the Price Tag and the summary picture when the currency is not USD.
    Optional overrides only if needed or if I ask: --country XX (e.g. IN, DE, JP), --no-auto-currency (USD only), --currency-code EUR, --currency-symbol €, --currency-rate 0.92 (override detected rate; rates in config/countries.json are approximate, offline, units per 1 USD), --price-per-million 3 (default 3).
    If the command prints "no token ledgers found", stop and show me the detected tools list and the import format above — do not render an empty deck.
 
-4. READ THE COVERAGE + PREPARE STARTER IMPORTS (while collecting — no question)
+4. READ THE COVERAGE + AUTO-CREATE STARTER IMPORTS (no question, no waiting)
    Open data/wrapped.json and check:
    - meta.tools / meta.tool_labels / meta.tool_colors — the tools that actually had token data and were included
    - meta.detected — tools found on disk with no local token counters (e.g. Cursor, GitHub Copilot)
@@ -59,28 +56,20 @@ DISPLAY NAME (optional, never block the deck for it)
    - player.name — optional display name (first name shown on the cover, clip and picture; also prefills the leaderboard)
    - meta.personalization + totals.pricing — detected country, timezone, currency code/symbol/rate and whether it came from timezone, locale, manual flag or none (if source/default is wrong, re-run with --country XX)
    - totals.tokens, totals.sessions (token-bearing sessions), totals.active_days (token-bearing days), totals.active_months, totals.cost, totals.breakdown_known_tools, session_span, subagents, persona.traits
-   Report these back to me briefly. Never hide a detected tool that was left out. If meta.detected lists a tool with no token data (e.g. Cursor, GitHub Copilot) or an import would fill missing cost/cache cards, automatically run `python3 collect_any.py --write-import-templates` — do NOT ask a question, do NOT stop, and do NOT wait for me to paste exports or type "continue". Mention any template paths it wrote in the pre-build summary, then continue immediately with the current data to the pre-build checkpoint below. If I later fill those templates and ask for a rebuild, re-run collect + render then. If nothing is missing, skip template creation and continue.
+   Never hide a detected tool that was left out. If meta.detected lists a tool with no token data (e.g. Cursor, GitHub Copilot) or an import would fill missing cost/cache cards, automatically run `python3 collect_any.py --write-import-templates`. Do NOT ask anything, do NOT stop, and do NOT wait for me to paste exports or type "continue". Note any template paths it wrote for the final report, then continue immediately with the current data to rendering. If I later fill those templates and ask for a rebuild, re-run collect + render then. If nothing is missing, skip template creation and continue.
 
-5. CONFIRM BEFORE BUILDING (never render until I say yes)
-   - After collecting (and any import loop above), show me the coverage summary: year wrapped, total tokens, sessions, active days/months, tools included, tools detected but not included, display name, country + currency and how it was chosen, and any reader warnings. Never hide a tool that was left out.
-   - Then ask ONE yes/no question (structured UI if available; otherwise plain text and WAIT for my reply):
-     Question: "Ready to build your wrapped? <year> · <tokens> tokens · <N> agents< · no cost/cache for some tools if applicable>. This renders arcade-wrapped.html and opens it in your browser."
-     Options: "Yes, build my wrapped" / "Adjust something first".
-   - If I choose "Adjust something first": wait for my corrections (year, name, country/currency, imports, etc.), re-run collect_any.py if needed, show the updated summary and ask again. Do not render until I confirm.
-   - Do NOT run render_arcade.py, build_site.py or open arcade-wrapped.html before I confirm.
-
-6. RENDER + HAND OFF
+5. RENDER + HAND OFF
    python3 render_arcade.py --data data/wrapped.json --out arcade-wrapped.html
    python3 build_site.py
    build_site.py rebuilds index.html so its hero shows YOUR_DECK (embedded arcade-wrapped.html) instead of the sample.
 
-7. VERIFY
+6. VERIFY
    python3 -m unittest discover -s tests -v
    Confirm the tests pass and that the printed slide count is >= 1. Do not fake missing cards. If a tool was dropped, the slide count simply reflects the cards this person's data supports.
    If you can open a browser, load index.html (its hero now embeds YOUR_DECK) and open arcade-wrapped.html full-page. Sweep all slides at 390x700 and 320x568, confirm no horizontal/vertical overflow and no console errors, try the Clip and Picture tabs (framed WYSIWYG previews) and interactive cards including keyboard controls. If you start a local HTTP server or any background process for browser checks, stop/kill it before you finish — leave no background shells running. Optionally run Lighthouse on the Share slide: accessibility and best practices should be 100.
    After verification, run `python3 open_wrapped.py arcade-wrapped.html` — it launches the full deck in my real external browser (Chrome preferred on macOS/Linux/Windows, falling back to the system default), not in your in-app preview pane or coding-app browser. Do not use your in-app browser/tool preview as the handoff; only use a browser tool for testing if needed. If the helper cannot launch a browser, run the platform command directly: `open -a "Google Chrome" arcade-wrapped.html` (fallback `open arcade-wrapped.html`) on macOS, `google-chrome arcade-wrapped.html` or `xdg-open arcade-wrapped.html` on Linux, `start chrome arcade-wrapped.html` or `start arcade-wrapped.html` on Windows. Do not make me hunt for the file.
 
-8. REPORT BACK (short)
+7. REPORT BACK (short)
    - Total tokens, sessions, active days/months, list price value if shown (USD + local currency when configured)
    - Detected country + currency and how it was chosen (timezone / locale / override), so I can correct it
    - Display name used on the wrapped / leaderboard (saved as player.name)

@@ -334,6 +334,13 @@ class OpenWrappedTests(unittest.TestCase):
     def test_prompt_uses_external_browser_helper(self):
         self.assertIn("python3 open_wrapped.py arcade-wrapped.html", PROMPT)
         self.assertIn("not in your in-app preview pane or coding-app browser", PROMPT)
+        # fully autonomous prompt: no questions, no waiting for consent/confirmation
+        self.assertIn("Do NOT ask me anything", PROMPT)
+        self.assertIn("ALWAYS include a clickable link to arcade-wrapped.html", PROMPT)
+        self.assertNotIn("CONSENT FIRST", PROMPT)
+        self.assertNotIn("CONFIRM BEFORE BUILDING", PROMPT)
+        self.assertNotIn("Question:", PROMPT)
+        self.assertNotIn("Options:", PROMPT)
 
     def test_dry_run_and_missing_file(self):
         with tempfile.TemporaryDirectory() as tmp:
