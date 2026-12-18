@@ -13,7 +13,7 @@ CONSENT FIRST (ask, wait, then act — never assume yes)
   Options: "Yes, scan my logs" / "Not now".
 - If I answer "Not now" or don't reply: stop. Do not install, collect, render or browse until I say go.
 - If my reply includes a year, name, country, currency or export, use it in the steps below.
-- At most 3 short questions total: consent to scan, starter import files only if tools are missing, and confirmation before building. Never ask me about folders, files or commands after I say yes — just run the setup commands.
+- At most 2 short questions total: consent to scan, and confirmation before building. Never ask about starter import files, folders, files or commands after I say yes — just run the setup commands.
 
 BOOTSTRAP (after I say yes)
 - If collect_any.py is not in this folder, work from ~/.ai-agent-wrapped instead:
@@ -51,7 +51,7 @@ DISPLAY NAME (optional, never block the deck for it)
    Optional overrides only if needed or if I ask: --country XX (e.g. IN, DE, JP), --no-auto-currency (USD only), --currency-code EUR, --currency-symbol €, --currency-rate 0.92 (override detected rate; rates in config/countries.json are approximate, offline, units per 1 USD), --price-per-million 3 (default 3).
    If the command prints "no token ledgers found", stop and show me the detected tools list and the import format above — do not render an empty deck.
 
-4. READ THE COVERAGE + ASK ABOUT MISSING TOOLS (while collecting)
+4. READ THE COVERAGE + PREPARE STARTER IMPORTS (while collecting — no question)
    Open data/wrapped.json and check:
    - meta.tools / meta.tool_labels / meta.tool_colors — the tools that actually had token data and were included
    - meta.detected — tools found on disk with no local token counters (e.g. Cursor, GitHub Copilot)
@@ -59,13 +59,7 @@ DISPLAY NAME (optional, never block the deck for it)
    - player.name — optional display name (first name shown on the cover, clip and picture; also prefills the leaderboard)
    - meta.personalization + totals.pricing — detected country, timezone, currency code/symbol/rate and whether it came from timezone, locale, manual flag or none (if source/default is wrong, re-run with --country XX)
    - totals.tokens, totals.sessions (token-bearing sessions), totals.active_days (token-bearing days), totals.active_months, totals.cost, totals.breakdown_known_tools, session_span, subagents, persona.traits
-   Report these back to me briefly. Never hide a detected tool that was left out; if a tool is missing data, offer starter imports as a quick yes/no and then keep going — never end your turn waiting for exports or for me to type "continue".
-   - If meta.detected lists a tool with no token data (e.g. Cursor, GitHub Copilot) or an import would fill missing cost/cache cards, ask ONE quick question now:
-     Question: "I found <tool labels> on disk without local token counters. I can place starter import files in data/imports/ so you can paste usage exports later — place them before building?"
-     Options: "Yes, place the starter files" / "No, build with what I have".
-   - If I answer Yes: run `python3 collect_any.py --write-import-templates`, mention the file paths it wrote, and continue immediately with the current data to the pre-build checkpoint below. Do NOT stop, do NOT wait for me to paste exports, and do NOT ask me to type "continue". If I later fill the templates and ask for a rebuild, re-run collect + render then.
-   - If I answer No or nothing is missing: continue to the pre-build checkpoint below.
-   - If your agent has no question UI: skip the popup and note the missing tools (and any starter template paths worth creating) in the pre-build summary instead, then continue.
+   Report these back to me briefly. Never hide a detected tool that was left out. If meta.detected lists a tool with no token data (e.g. Cursor, GitHub Copilot) or an import would fill missing cost/cache cards, automatically run `python3 collect_any.py --write-import-templates` — do NOT ask a question, do NOT stop, and do NOT wait for me to paste exports or type "continue". Mention any template paths it wrote in the pre-build summary, then continue immediately with the current data to the pre-build checkpoint below. If I later fill those templates and ask for a rebuild, re-run collect + render then. If nothing is missing, skip template creation and continue.
 
 5. CONFIRM BEFORE BUILDING (never render until I say yes)
    - After collecting (and any import loop above), show me the coverage summary: year wrapped, total tokens, sessions, active days/months, tools included, tools detected but not included, display name, country + currency and how it was chosen, and any reader warnings. Never hide a tool that was left out.
@@ -94,7 +88,7 @@ DISPLAY NAME (optional, never block the deck for it)
    - Cards rendered (and cards dropped because the data does not exist)
    - Any reader warnings (meta.reader_errors) or empty/missing ledgers
    - ALWAYS include a clickable link to arcade-wrapped.html in your final reply (markdown link to the absolute file path, e.g. `[Open your wrapped](file:///Users/you/.ai-agent-wrapped/arcade-wrapped.html)`), plus the plain absolute path — even if you already opened it. People should be able to click the link in chat to open it straight in Chrome / their real browser, not only inside the agent app (index.html hero now opens YOUR_DECK directly).
-   - If starter import templates were written: their paths (imports only unlock more cards after the sessions carry real fields). Otherwise omit this line.
+   - If starter import templates were auto-created: their paths (imports only unlock more cards after the sessions carry real fields). Otherwise omit this line.
 ```
 
 ---
