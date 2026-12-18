@@ -114,7 +114,7 @@ class RenderTests(unittest.TestCase):
     def test_share_slide_has_no_x_or_instagram_share(self):
         page, ids = render_html(load_fixture("full_example"))
         self.assertIn("slide-share", ids)
-        for needle in ('id="shareDownload"', 'id="boardLink"', "View leaderboard", "Post to board", "share-picture"):
+        for needle in ('id="shareDownload"', 'id="boardLink"', "Check it out for yourself", "Post to board", "share-picture"):
             self.assertIn(needle, page)
         # Clip and Picture keep the header section ("Go on, brag a little.") visible.
         self.assertNotIn('#slide-share.share-picture .h2-serif', page)
@@ -154,10 +154,42 @@ class RenderTests(unittest.TestCase):
         share_a = page.index('id="slide-share"', end_a)
         ending = page[end_a:share_a]
         share = page[share_a:page.index('</section>', share_a)]
-        for needle in ('id="endingBoard"', 'id="boardRow"', 'id="boardName"', 'id="boardBtn"', 'id="boardLink"', "Post to board", "View leaderboard"):
+        for needle in ('id="endingBoard"', 'id="boardRow"', 'id="boardName"', 'id="boardBtn"', 'id="boardLink"', "Post to board", "Check it out for yourself"):
             self.assertIn(needle, ending)
         for needle in ('id="boardBtn"', 'id="boardName"', "Post to board"):
             self.assertNotIn(needle, share)
+
+    def test_ending_inline_name_edit_and_leaderboard_states(self):
+        d = load_fixture("full_example")
+        page, _ = render_html(d)
+        for needle in ('id="endingNameRow"', 'id="nameEdit"', 'id="boardSub"', 'id="boardView"',
+                       'id="boardRank"', 'id="endingPodium"', "Check it out for yourself", "on the leaderboard",
+                       "Pick a name to post to the board", "You\u2019re #", "You\u2019d be #",
+                       "applyWrappedName", "wrappedCleanName", "localStorage"):
+            self.assertIn(needle, page)
+        self.assertIn("txt(slide, '.ending-board #boardView')", page)
+        # rank fetch works from local file:// decks too, and the card has its own pixel artwork
+        self.assertNotIn("location.protocol === 'http:'", page)
+        self.assertIn("Pixel art: a gold crown", page)
+        self.assertIn("crownPal", page)
+        self.assertIn("artEl", page)
+        self.assertIn("drawCanvasArt(ctx, artEl", page)
+        self.assertIn("txt(slide, '.ending-board #boardSub')", page)
+        # No name: soft inline ask, no gradient name, Add name affordance.
+        end_no_name = page[page.index('id="slide-ending"'):page.index('id="slide-share"')]
+        self.assertIn('>Add name</button>', end_no_name)
+        self.assertIn('placeholder="Add your name"', end_no_name)
+        self.assertIn("Add a name to post to the board", end_no_name)
+        self.assertNotIn('class="grad"', end_no_name)
+        # With a full name: first name greets the ending, full handle prefills the board input.
+        d2 = load_fixture("full_example")
+        d2["player"] = {"name": "Maya Lopez"}
+        page2, _ = render_html(d2)
+        end2 = page2[page2.index('id="slide-ending"'):page2.index('id="slide-share"')]
+        self.assertIn('<span class="grad">Maya</span>', end2)
+        self.assertIn('value="Maya Lopez"', end2)
+        self.assertIn('>Edit name</button>', end2)
+        self.assertNotIn("Add a name to post to the board", end2)
 
     def test_full_example_keeps_dynamic_folios_and_aria(self):
         page, ids = render_html(load_fixture("full_example"))
@@ -265,12 +297,12 @@ class ShareTests(unittest.TestCase):
         self.assertTrue(sm["pages"][0]["tokens"])
         self.assertTrue(sm["pages"][0]["tools"])
         p1_labels = [t["label"] for t in sm["pages"][0]["tiles"]]
-        for need in ("TOP MODEL", "AT API LIST PRICE", "THAT'S ABOUT", "LOGGED COST"):
+        for need in ("TOP MODEL", "FLAT RATE ESTIMATE", "THAT'S ABOUT", "LOGGED COST"):
             self.assertIn(need, p1_labels)
         self.assertNotIn("PERSONA", p1_labels)
         self.assertNotIn("CACHE READS", p1_labels)
         p1_by = {t["label"]: t for t in sm["pages"][0]["tiles"]}
-        self.assertIn("₹4.28 crore", p1_by["AT API LIST PRICE"]["sub"])
+        self.assertIn("₹4.28 crore", p1_by["FLAT RATE ESTIMATE"]["sub"])
         self.assertIn("models used", p1_by["TOP MODEL"]["sub"])
         self.assertNotIn("tokens", sm["pages"][0]["sub"])
         self.assertEqual(sm["pages"][0]["meta"], ["3 agents", "2,737 sessions", "276 active days"])
@@ -290,12 +322,13 @@ class ShareTests(unittest.TestCase):
         # brag-first picture: list-price flex hero, basket flex and logged cost
         self.assertTrue(sm["money"].startswith("$"))
         self.assertEqual(sm["local"], "₹4.28 crore")
-        self.assertIn("worth of AI", sm["tagline"])
+        self.assertIn("flat reference rate", sm["tagline"])
+        self.assertIn("not a bill", sm["tagline"])
         labels = [t["label"] for t in sm["tiles"]]
         self.assertIn("THAT'S ABOUT", labels)
         self.assertIn("LOGGED COST", labels)
         self.assertNotIn("BUSIEST DAY", labels)
-        self.assertEqual(X["reel"]["scenes"][-1]["data"]["sub2"], "₹4.28 crore of AI at list prices.")
+        self.assertEqual(X["reel"]["scenes"][-1]["data"]["sub2"], "₹4.28 crore at a flat $3/M, not a bill.")
         page, ids = render_html(d)
         self.assertIn('data-mode="clip"', page)
         self.assertIn('data-mode="picture"', page)
@@ -441,6 +474,13 @@ class CurrencyPersonalizationTests(unittest.TestCase):
         page, _ = render_html(d)
         self.assertIn("slide-price", page)
         self.assertIn("€", page)
+        # price wording is explicitly a flat reference estimate, not a bill
+        self.assertIn("Flat $3/M reference", page)
+        self.assertIn("A $3/M estimate, not a bill", page)
+        self.assertIn("Estimate, not an invoice", page)
+        self.assertIn("flat reference, not a bill", page)
+        self.assertNotIn("At API list price", page)
+        self.assertNotIn("frontier API input list price", page)
 
 
 class MusicTests(unittest.TestCase):

@@ -1,7 +1,7 @@
-      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>What your tokens were worth</span></p>
+      <p class="eyebrow"><span class="folio">{{ folio }}</span><span>{{ v.eyebrow }}</span></p>
       <div class="dc-mid pt">
         <div class="pt-val">
-          <div class="pt-val-head"><span class="pt-k">At API list price</span><span class="pt-math">{{ v.math_label }}</span></div>
+          <div class="pt-val-head"><span class="pt-k">{{ v.k }}</span><span class="pt-math">{{ v.math_label }}</span></div>
           <div class="pt-usd{% if v.usd_long %} long{% endif %}">{{ v.usd }}</div>
           {% if v.local %}<div class="pt-inr{% if v.local.long %} long{% endif %}"><span>≈</span>{{ v.local.text }}</div><div class="pt-rate">{{ v.local.rate_text }}</div>{% endif %}
         </div>

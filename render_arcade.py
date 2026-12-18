@@ -647,10 +647,10 @@ def local_currency(value_usd, pricing):
             txt = f"{sym}{v / 1e5:.2f} lakh"
         else:
             txt = f"{sym}{v:,.{dec}f}"
-        rate_txt = f"at {sym}{float(rate):g} a dollar · approx. · every token priced as input"
+        rate_txt = f"at {sym}{float(rate):g} a dollar · approx. · flat reference, not a bill"
     else:
         txt = f"{sym}{v:,.{dec}f}" if sym and len(sym) <= 2 else f"{code} {v:,.{dec}f}"
-        rate_txt = f"at {float(rate):g} {code} per USD · approx. · every token priced as input"
+        rate_txt = f"at {float(rate):g} {code} per USD · approx. · flat reference, not a bill"
     return txt, rate_txt
 
 
@@ -687,7 +687,7 @@ def build_price(d, X):
     cost = t.get("cost") or {}
     cost_tools, non_tools = cost.get("tools") or [], cost.get("non_logging_tools") or []
     bt = t["by_tool"]
-    foot = f"Estimate: {fmt_tok(t['tokens'])} tokens × ${price:g} per million (frontier API input list price; cache discounts ignored)."
+    foot = f"Estimate, not an invoice: {fmt_tok(t['tokens'])} tokens × ${price:g} per million (flat reference rate; all tokens priced as input, cache discounts, output rates and per-model prices ignored)."
     if local_txt:
         foot += f" {esc(local_txt)} at {float(pricing.get('currency_rate')):g} per USD (approx.)."
     if cost_tools and non_tools:
@@ -697,10 +697,11 @@ def build_price(d, X):
     elif cost_tools:
         foot += f" What you actually logged: {fmt_usd(cost.get('total_usd'))} across {len(cost_tools)} {plural(len(cost_tools), 'tool')}."
     else:
-        foot += " None of these tools records dollar cost locally — this is a list-price estimate, not an invoice."
+        foot += " None of these tools records dollar cost locally — this is a flat-rate estimate, not an invoice."
     local = {"text": local_txt, "long": len(local_txt) > 12, "rate_text": rate_text} if local_txt else None
     first = items[0]
     return slide("slide-price", "Price tag", "price", {
+        "eyebrow": f"A ${price:g}/M estimate, not a bill", "k": f"Flat ${price:g}/M reference",
         "math_label": f"{fmt_tok(t['tokens'])} tokens × ${price:g}/M", "usd": usd, "usd_long": len(usd) > 9,
         "local": local, "basket": items, "first": first,
         "first_aria": f"What that money could have bought: {first['label']}, {first['how']}. Tap for the next idea.",
@@ -915,7 +916,8 @@ def build_share(d, X):
     basket_flex = basket[0]["label"] if basket else None
     basket_color = basket[0]["color"] if basket else "#5fe3ff"
     st2 = f"{st['days']} days in a row." if st.get("days", 0) >= 3 else f"{fmt_int(t.get('active_days', 0))} active days."
-    money_sub = f"{money_local} of AI at list prices." if money_local else f"{money_usd} of AI at list prices."
+    money_sub = (f"{money_local} at a flat ${price_pm:g}/M, not a bill." if money_local
+                 else f"{money_usd} at a flat ${price_pm:g}/M, not a bill.")
     scenes.append({"kind": "outro", "label": "Outro", "chapter": "Outro", "data": {
         "kicker": "THAT'S A WRAP", "title1": "Your move,", "title2": f"{year + 1}.", "sub1": f"{fmt_tok(t['tokens'])} tokens. {sessions_label(t['sessions'])}.",
         "sub2": money_sub, "pill": f"AI AGENT WRAPPED · {year}"}})
@@ -960,7 +962,7 @@ def build_share(d, X):
     if tms:
         tiles.append({"label": "TOP MODEL", "value": f"{tms[0]['name']} · {fmt_pct(tms[0]['share_pct'])}", "color": "#5fe3ff",
                       "sub": (f"{mc} {plural(mc, 'model')} used" if mc else "")})
-    tiles.append({"label": "AT API LIST PRICE", "value": money_usd, "color": "#d8ff3e",
+    tiles.append({"label": "FLAT RATE ESTIMATE", "value": money_usd, "color": "#d8ff3e",
                   "sub": (f"≈ {money_local}" if money_local else "USD estimate")})
     if basket_flex:
         tiles.append({"label": "THAT'S ABOUT", "value": basket_flex, "color": basket_color})
@@ -1023,7 +1025,7 @@ def build_share(d, X):
             "label": "WHERE YOUR TOKENS WENT", "tools": sum_tools,
             "tiles": tiles,
             # keep legacy fields for older clip/picture consumers
-            "money": money_usd, "local": money_local or "", "tagline": "worth of AI at API list prices.",
+            "money": money_usd, "local": money_local or "", "tagline": "at a flat reference rate — not a bill.",
             "top_model": ({"label": "TOP MODEL", "name": str(tms[0]["name"]), "pct": fmt_pct(tms[0]["share_pct"])} if tms else None),
         },
         {
@@ -1036,7 +1038,7 @@ def build_share(d, X):
     ]
     X["reel"]["summary"] = {
         "name": dn,
-        "money": money_usd, "local": money_local or "", "tagline": "worth of AI at API list prices.",
+        "money": money_usd, "local": money_local or "", "tagline": "at a flat reference rate — not a bill.",
         "tokens": fmt_tok(t["tokens"]),
         "sub": sub_line,
         "tools": sum_tools, "tiles": tiles, "pages": summary_pages,
@@ -1082,7 +1084,7 @@ def render(d, out_path=None, lightweight=False):
         return page, []
     X = {"icons": ICONS["ICONS"], "avatars": ICONS["AVATARS"]}
     slides = [s for s in (fn(d, X) for fn in BUILDERS) if s]
-    base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js", "_base_fields.js", "_base_receipts.js", "_base_share_cards.js"))
+    base = "".join((ASSETS / f).read_text() for f in ("_base_nav.js", "_base_star.js", "_base_sunset.js", "_base_hourglass.js", "_base_ice.js", "_base_fields.js", "_base_receipts.js", "_base_podium.js", "_base_share_cards.js"))
     runtime_js = base + "\n" + (ASSETS / "core_cards.js").read_text() + "\n" + (ASSETS / "reel.js").read_text()
     if lightweight:
         music_js, music_b64 = "", ""

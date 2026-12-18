@@ -1379,7 +1379,7 @@ def main():
     ap.add_argument("--import", dest="imports", action="append", default=[], help="import JSON file or directory (repeatable)")
     ap.add_argument("--no-probe", action="store_true", help="do not probe detected-but-unsupported tools")
     ap.add_argument("--no-builtins", action="store_true", help="skip built-in Claude Code / Codex / OpenCode readers (use with --import)")
-    ap.add_argument("--price-per-million", type=float, default=DEFAULT_PRICE_PER_M, help="reference API price per 1M tokens for the Price Tag card (USD)")
+    ap.add_argument("--price-per-million", type=float, default=DEFAULT_PRICE_PER_M, help="flat reference price per 1M tokens for the Price Tag estimate (USD; illustrative, not a bill)")
     ap.add_argument("--player-name", default=None, help="optional display name (stored as player.name; first name shown on the wrapped cover/clip/picture and prefills the leaderboard)")
     ap.add_argument("--country", default=None, help="ISO country code to personalize currency (e.g. IN, DE, JP); auto-detected when omitted")
     ap.add_argument("--no-auto-currency", action="store_true", help="skip locale/timezone currency detection and stay USD-only")

@@ -3,7 +3,7 @@
         <div class="pr-top"><span class="pr-ico" id="prIco" style="--c:{{ v.first.color }}" aria-hidden="true">{{ v.first.sprite_html|safe }}</span><span class="pr-count" id="prCount">01 / {{ "%02d"|format(v.traits|length) }}</span></div>
         <div class="pr-body" id="prSwap">
           <div class="verdict grad" id="prVerdict">{{ v.first.name }}</div>
-          <p class="psub" id="prSub">{{ v.first.copy|safe }}</p>
+          <p class="psub" id="prSub">{{ v.first['copy']|safe }}</p>
           <div class="pr-score"><div class="pr-score-top"><span id="prLabel">{{ v.first.label }}</span><b id="prPct">{{ v.first.pct }}</b></div><div class="trait-bar"><i id="prBar" style="transform:scaleX({{ v.first.scale }})"></i></div></div>
         </div>
         <div class="pr-head"><span>All your sides · {{ v.traits|length }} {{ v.persona_word }}</span><span>Tap to swap</span></div>

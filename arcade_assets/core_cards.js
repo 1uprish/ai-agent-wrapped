@@ -609,3 +609,64 @@
     if(slideEl) slideEl.__enter = function(){ show(cur, 'enter'); };
   })();
 
+
+  // ---------- shared player name — inline edit propagates across the deck, share media and board payload
+  function wrappedCleanName(raw){
+    return String(raw == null ? '' : raw).replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 32);
+  }
+  function wrappedFirstName(raw){
+    var clean = wrappedCleanName(raw);
+    if(!clean) return '';
+    var first = clean.split(' ')[0].replace(/^[.,;:!?"'()\[\]{}]+|[.,;:!?"'()\[\]{}]+$/g, '');
+    if(!first) return '';
+    first = first.slice(0, 16);
+    return first.charAt(0).toUpperCase() + first.slice(1);
+  }
+  function applyWrappedName(raw){
+    var full = wrappedCleanName(raw), disp = wrappedFirstName(full);
+    if(!WRAPPED.player) WRAPPED.player = {};
+    if(full) WRAPPED.player.name = full; else delete WRAPPED.player.name;
+    var hey = document.querySelector('#slide-cover .cover-hey');
+    if(hey){
+      hey.textContent = '';
+      if(disp){
+        hey.appendChild(document.createTextNode('hey, '));
+        var hb = document.createElement('b'); hb.textContent = disp; hey.appendChild(hb);
+        hey.appendChild(document.createTextNode('.'));
+      } else {
+        hey.appendChild(document.createTextNode('hey '));
+        var ht = document.createElement('b'); ht.textContent = 'there'; hey.appendChild(ht);
+        hey.appendChild(document.createTextNode('.'));
+      }
+    }
+    var title = document.querySelector('#slide-ending .ending-title');
+    if(title){
+      title.textContent = '';
+      if(disp){
+        title.appendChild(document.createTextNode('that\u2019s a wrap,'));
+        title.appendChild(document.createElement('br'));
+        var nm = document.createElement('span'); nm.className = 'grad'; nm.textContent = disp; title.appendChild(nm);
+      } else {
+        title.appendChild(document.createTextNode('that\u2019s a wrap'));
+      }
+      var dot = document.createElement('span'); dot.className = 'end-dot'; dot.textContent = '.'; title.appendChild(dot);
+    }
+    var ep = document.querySelector('#slide-ending .hint-pill');
+    if(ep) ep.textContent = 'See you on the leaderboard' + (disp ? ', ' + disp : '');
+    var ice = document.getElementById('iceConfession');
+    if(ice) ice.textContent = 'A small confession' + (disp ? ', ' + disp : '');
+    var ne = document.getElementById('nameEdit');
+    if(ne){
+      ne.textContent = disp ? 'Edit name' : 'Add name';
+      ne.setAttribute('aria-label', disp ? 'Edit your name on this wrap' : 'Add your name to this wrap');
+    }
+    if(EXTRA && EXTRA.reel){
+      var sc = EXTRA.reel.scenes || [];
+      for(var i = 0; i < sc.length; i++){
+        if(sc[i] && sc[i].kind === 'intro' && sc[i].data){ sc[i].data.name = disp; break; }
+      }
+      if(EXTRA.reel.summary) EXTRA.reel.summary.name = disp;
+    }
+    if(EXTRA && EXTRA.board && EXTRA.board.payload) EXTRA.board.payload.name = full;
+    return { full: full, display: disp };
+  }
