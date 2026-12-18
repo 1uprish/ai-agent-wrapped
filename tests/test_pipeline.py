@@ -162,10 +162,11 @@ class RenderTests(unittest.TestCase):
     def test_ending_inline_name_edit_and_leaderboard_states(self):
         d = load_fixture("full_example")
         page, _ = render_html(d)
-        for needle in ('id="endingNameRow"', 'id="nameEdit"', 'id="boardSub"', 'id="boardView"',
+        for needle in ('id="endingNameRow"', 'id="nameEdit"', 'id="nameInput"', 'id="boardSub"', 'id="boardView"',
                        'id="boardRank"', 'id="endingPodium"', "Check it out for yourself", "on the leaderboard",
-                       "Pick a name to post to the board", "You\u2019re #", "You\u2019d be #",
-                       "applyWrappedName", "wrappedCleanName", "localStorage"):
+                       "Add an X username to post to the board", "X usernames use letters, numbers and _ (1–15).",
+                       "applyWrappedName", "wrappedCleanName", "wrappedXHandle", "wrappedXHandleValid", "localStorage",
+                       "x_handle: handle"):
             self.assertIn(needle, page)
         self.assertIn("txt(slide, '.ending-board #boardView')", page)
         # rank fetch works from local file:// decks too, and the card has its own pixel artwork
@@ -175,21 +176,24 @@ class RenderTests(unittest.TestCase):
         self.assertIn("artEl", page)
         self.assertIn("drawCanvasArt(ctx, artEl", page)
         self.assertIn("txt(slide, '.ending-board #boardSub')", page)
-        # No name: soft inline ask, no gradient name, Add name affordance.
+        # No name: soft inline ask, no gradient name, Add name affordance; X username is the board field.
         end_no_name = page[page.index('id="slide-ending"'):page.index('id="slide-share"')]
         self.assertIn('>Add name</button>', end_no_name)
-        self.assertIn('placeholder="Add your name"', end_no_name)
-        self.assertIn("Add a name to post to the board", end_no_name)
+        self.assertIn('placeholder="@username (optional)"', end_no_name)
+        self.assertIn("Add an X username to post to the board", end_no_name)
         self.assertNotIn('class="grad"', end_no_name)
-        # With a full name: first name greets the ending, full handle prefills the board input.
+        self.assertNotIn('placeholder="Add your name"', end_no_name)
+        # With a full name: first name greets the ending; the board field asks for X username, not display name.
         d2 = load_fixture("full_example")
-        d2["player"] = {"name": "Maya Lopez"}
+        d2["player"] = {"name": "Maya Lopez", "x_handle": "@maya_99"}
         page2, _ = render_html(d2)
         end2 = page2[page2.index('id="slide-ending"'):page2.index('id="slide-share"')]
         self.assertIn('<span class="grad">Maya</span>', end2)
-        self.assertIn('value="Maya Lopez"', end2)
+        self.assertIn('value="Maya Lopez" hidden', end2)
+        self.assertRegex(end2, r'id="boardName"[^>]*value="maya_99"')
         self.assertIn('>Edit name</button>', end2)
-        self.assertNotIn("Add a name to post to the board", end2)
+        self.assertIn("Your X username (optional)", end2)
+        self.assertNotIn("Add an X username to post to the board", end2)
 
     def test_full_example_keeps_dynamic_folios_and_aria(self):
         page, ids = render_html(load_fixture("full_example"))
@@ -876,8 +880,16 @@ class WebsiteTests(unittest.TestCase):
         self.assertTrue(board["entries"])
         for entry in board["entries"][:3]:
             self.assertIn(entry["name"], built)
-        for needle in ('id="podium"', 'id="boardList"', 'id="dropZone"', 'id="wrappedFile"', 'id="playerName"', 'data-filter="Codex"', 'id="lbMeta"', "<main id=\"main\">"):
+        for needle in ('id="podium"', 'id="boardList"', 'id="dropZone"', 'id="wrappedFile"', 'id="playerName"', 'data-filter="Codex"', 'id="lbMeta"', "<main id=\"main\">",
+                       "X username (optional)", ".x-name", "xNameHtml", "normXHandle", "https://x.com/"):
             self.assertIn(needle, built)
+        # optional X handles become safe external profile links; empty/invalid handles do not
+        e = build_site.format_entry({"name": "Maya", "tokens": 1234, "x_handle": "@maya_99"}, 1)
+        self.assertEqual((e["x_handle"], e["x_url"]), ("maya_99", "https://x.com/maya_99"))
+        bad = build_site.format_entry({"name": "Maya", "tokens": 1234, "x_handle": "bad handle!"}, 1)
+        self.assertEqual((bad["x_handle"], bad["x_url"]), ("", ""))
+        self.assertEqual(build_site.clean_x_handle("@@ok_1"), "ok_1")
+        self.assertEqual(build_site.clean_x_handle("x" * 16), "")
         self.assertIsNone(re.search(r'(?:src|href)="https?://', built), "leaderboard must not load external assets")
         self.assertNotIn("<script src=", built)
         for rel in ("index.html", "builds/multitool.html", "MCP_PLAN.md"):

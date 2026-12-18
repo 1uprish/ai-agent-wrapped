@@ -52,8 +52,8 @@ Open `arcade-wrapped.html` (deck) or `index.html` (landing + live sample/your de
 ## Leaderboard
 
 - **Hall of Tokens**: top-three podium with deterministic pixel avatars, tool filters, persona labels; “you” row computed locally from a dropped `data/wrapped.json` (parsed in-browser, never uploaded).
-- **Live board**: when the site is served with `functions/api/` and KV bound, `leaderboard.html` reads `/api/board`; the deck's Share slide can post the score card to `/api/score` when `config/leaderboard.json` has `api_base`.
-- **Rules**: self-reported, handle-only (2–32 chars), no accounts, scores public, bragging rights only. Only well-formed score fields are accepted and stored.
+- **Live board**: when the site is served with `functions/api/` and KV bound, `leaderboard.html` reads `/api/board`; the deck's Ending card can post the score card to `/api/score` when `config/leaderboard.json` has `api_base`.
+- **Rules**: self-reported, optional X username (`^[A-Za-z0-9_]{1,15}$`, linked to `x.com/<handle>`) or plain handle (2–32 chars), no accounts, scores public, bragging rights only. Only well-formed score fields are accepted and stored.
 
 ## MCP (optional upgrade)
 

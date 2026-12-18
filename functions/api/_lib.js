@@ -22,6 +22,12 @@ export function cleanText(value, max) {
     .slice(0, max);
 }
 
+export function cleanXHandle(value) {
+  const raw = cleanText(value, 20).replace(/^@+/, '');
+  if (!raw) return '';
+  return /^[A-Za-z0-9_]{1,15}$/.test(raw) ? raw : null;
+}
+
 export function cleanNumber(value, max) {
   const n = Number(value);
   if (!Number.isFinite(n) || n < 0) return null;

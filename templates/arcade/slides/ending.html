@@ -4,12 +4,13 @@
           <canvas class="cover-sunset" id="endingSunset" width="120" height="76" role="img" aria-label="Pixel-art neon sunset afterglow over mountains and a shimmering sea"></canvas>
         </div>
         <h2 class="ending-title">that’s a wrap{% if v.name %},<br><span class="grad">{{ v.name }}</span>{% endif %}<span class="end-dot">.</span></h2>
-        <div class="ending-meta">
+        <div class="ending-meta" id="endingMeta">
           <p class="ending-sub"><b>{{ v.year }}</b> · {{ v.tokens_label }} tokens · {{ v.tools_label }}</p>
           {% if v.board %}
           <div class="ending-name-row" id="endingNameRow">
             <button id="nameEdit" class="ending-name-edit" type="button" aria-label="Edit your name on this wrap">{% if v.board.name %}Edit name{% else %}Add name{% endif %}</button>
           </div>
+          <input id="nameInput" class="ending-name-input" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Your name" aria-label="Your name on the wrap" value="{{ v.board.name }}" hidden>
           {% endif %}
         </div>
         <div class="ending-board" id="endingBoard">
@@ -26,14 +27,14 @@
           </div>
           {% if v.board %}
           <div class="eb-board" id="boardRow">
-            <label class="sr-only" for="boardName">Your name on the leaderboard</label>
-            <input id="boardName" class="eb-input" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Add your name" value="{{ v.board.name }}">
+            <label class="sr-only" for="boardName">Your X username (optional)</label>
+            <input id="boardName" class="eb-input" type="text" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username (optional)" value="{{ v.board.x_handle }}">
             <button id="boardBtn" class="eb-post" type="button" aria-label="Post your score to the public leaderboard">
               <svg class="sb-ico" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="2" width="1" height="1"/><rect x="4" y="1" width="1" height="2"/><rect x="6" y="1" width="1" height="2"/><rect x="9" y="2" width="1" height="1"/><rect x="1" y="3" width="2" height="1"/><rect x="8" y="3" width="2" height="1"/><rect x="1" y="4" width="9" height="1"/><rect x="2" y="5" width="7" height="1"/><rect x="2" y="6" width="7" height="1"/><rect x="2" y="7" width="2" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="7" y="7" width="2" height="1"/></g></svg>
               <span id="boardBtnLabel">Post to board</span>
             </button>
           </div>
-          <p class="eb-status" id="boardStatus" role="status" aria-live="polite">{% if not v.board.name %}Add a name to post to the board — it updates your whole wrap.{% endif %}</p>
+          <p class="eb-status" id="boardStatus" role="status" aria-live="polite">{% if not v.board.name and not v.board.x_handle %}Add an X username to post to the board.{% endif %}</p>
           {% endif %}
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { json, cleanText, cleanNumber, loadScores, CORS } from './_lib.js';
+import { json, cleanText, cleanXHandle, cleanNumber, loadScores, CORS } from './_lib.js';
 
 const MAX_ENTRIES = 200;
 
@@ -14,8 +14,14 @@ export async function onRequestPost({ request, env }) {
     try { body = JSON.parse(text); } catch { return json({ ok: false, error: 'Invalid JSON' }, 400); }
     if (!body || typeof body !== 'object') return json({ ok: false, error: 'Invalid score' }, 400);
 
-    const name = cleanText(body.name, 32);
-    if (!name || name.length < 2) return json({ ok: false, error: 'Pick a handle (2-32 characters)' }, 400);
+    const x_handle = cleanXHandle(body.x_handle);
+    if (x_handle === null) return json({ ok: false, error: 'X username can use letters, numbers and _ (1-15 characters)' }, 400);
+    let name = cleanText(body.name, 32);
+    if (x_handle) {
+      name = '@' + x_handle;
+    } else if (!name || name.length < 2) {
+      return json({ ok: false, error: 'Add your X username or a name (2-32 characters)' }, 400);
+    }
     const tokens = cleanNumber(body.tokens, 1e15);
     if (!tokens || tokens <= 0) return json({ ok: false, error: 'tokens must be a positive number' }, 400);
     const sessions = cleanNumber(body.sessions, 1e9) ?? 0;
@@ -25,20 +31,28 @@ export async function onRequestPost({ request, env }) {
     const persona = cleanText(body.persona, 40) || 'Mystery';
 
     const existing = await loadScores(env);
-    const key = name.toLowerCase();
+    const entryKey = (e) => {
+      const h = cleanXHandle(e && e.x_handle);
+      return String(h || (e && e.name) || '').replace(/^@+/, '').trim().toLowerCase();
+    };
+    const key = (x_handle || name).replace(/^@+/, '').trim().toLowerCase();
     const entry = { name, tokens, sessions, active_days, top_tool, top_model, persona };
-    let merged = existing.filter((e) => String(e.name || '').toLowerCase() !== key);
-    const prev = existing.find((e) => String(e.name || '').toLowerCase() === key);
+    if (x_handle) entry.x_handle = x_handle;
+    let merged = existing.filter((e) => entryKey(e) !== key);
+    const prev = existing.find((e) => entryKey(e) === key);
     if (prev && (prev.tokens || 0) >= tokens) {
-      // same handle already has a higher score — keep it, still return their rank
-      merged = existing.slice();
-      entry.tokens = prev.tokens;
+      // same handle/username already has a higher score — keep the score, still return their rank
+      const kept = x_handle ? { ...prev, name: '@' + x_handle, x_handle } : prev;
+      merged = existing.map((e) => (e === prev ? kept : e));
+      entry.tokens = kept.tokens;
+      if (kept.x_handle) entry.x_handle = kept.x_handle;
+      entry.name = kept.name || entry.name;
     } else {
       merged.push(entry);
     }
     merged.sort((a, b) => (b.tokens || 0) - (a.tokens || 0));
     const total = merged.length;
-    const rank = merged.findIndex((e) => String(e.name || '').toLowerCase() === key) + 1;
+    const rank = merged.findIndex((e) => entryKey(e) === key) + 1;
     await env.BOARD.put('scores', JSON.stringify(merged.slice(0, MAX_ENTRIES)));
     return json({ ok: true, rank: rank || total, total, entry, updated: new Date().toISOString().slice(0, 10) });
   } catch (err) {

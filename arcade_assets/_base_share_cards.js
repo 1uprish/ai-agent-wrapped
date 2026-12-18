@@ -1383,10 +1383,11 @@
         pathRound(ctx, fx, fy, fw - bw - 18, fh, 18); ctx.fillStyle = 'rgba(5,6,12,.55)'; ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 2; pathRound(ctx, fx, fy, fw - bw - 18, fh, 18); ctx.stroke();
         var inputEl = slide.querySelector('.ending-board #boardName');
-        var handle = inputEl ? (inputEl.value || '').trim() : '';
+        var rawHandle = inputEl ? (inputEl.value || '').trim() : '';
+        var handle = rawHandle ? (rawHandle.charAt(0) === '@' ? rawHandle : '@' + rawHandle) : '';
         ctx.font = '400 28px ' + MONO; ctx.textAlign = 'left';
         ctx.fillStyle = handle ? FG : 'rgba(242,241,234,.42)';
-        ctx.fillText(handle || (inputEl ? (inputEl.getAttribute('placeholder') || 'Add your name') : 'Add your name'), fx + 22, fy + fh / 2 + 10);
+        ctx.fillText(handle || (inputEl ? (inputEl.getAttribute('placeholder') || '@username (optional)') : '@username (optional)'), fx + 22, fy + fh / 2 + 10);
         var pgrad = ctx.createLinearGradient(0, fy, 0, fy + fh); pgrad.addColorStop(0, '#e9ff86'); pgrad.addColorStop(.58, '#d8ff3e'); pgrad.addColorStop(1, '#cbf32f');
         pathRound(ctx, bx, fy, bw, fh, 18); ctx.fillStyle = pgrad; ctx.fill();
         var br = [[1,2,1,1],[4,1,1,2],[6,1,1,2],[9,2,1,1],[1,3,2,1],[8,3,2,1],[1,4,9,1],[2,5,7,1],[2,6,7,1],[2,7,2,1],[5,7,1,1],[7,7,2,1]];

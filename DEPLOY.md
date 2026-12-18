@@ -23,8 +23,8 @@ On a hosted copy the hero always shows the bundled **SAMPLE_DECK**; each visitor
    - Add for Production (and Preview if you like), then **re-deploy**.
 3. That's it. The endpoints are already in the repo:
    - `GET /api/board` → `{ live: true, entries: [{ name, tokens, sessions, active_days, top_tool, top_model, persona }], updated: "YYYY-MM-DD" }`
-   - `POST /api/score` → body `{ name, tokens, sessions, active_days, top_tool, top_model, persona }` → `{ ok: true, rank, total, entry, updated }`
-   - CORS is `*` so the local deck can post; scores are self-reported, public, bragging rights only. `BOARD` stores up to 200 entries, deduped by lowercase handle (higher token count wins).
+   - `POST /api/score` → body `{ name, x_handle, tokens, sessions, active_days, top_tool, top_model, persona }` → `{ ok: true, rank, total, entry, updated }` (`x_handle` optional; when set, `name` is stored as `@handle` and linked on the board)
+   - CORS is `*` so the local deck can post; scores are self-reported, public, bragging rights only. `BOARD` stores up to 200 entries, deduped by lowercase handle/X username (higher token count wins).
 4. `leaderboard.html` automatically fetches `/api/board` when served over http(s). If the endpoint is missing or empty, it keeps the bundled demo roster (`data/leaderboard.json`), clearly labelled **Demo roster**.
 
 ## 3. Turn on “Post to board” inside every generated deck

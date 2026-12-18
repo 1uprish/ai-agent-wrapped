@@ -151,6 +151,14 @@ button{font:inherit;color:inherit}
 .player{display:flex;align-items:center;gap:12px;min-width:0}
 .who{display:flex;flex-direction:column;gap:1px;min-width:0}
 .pname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600;font-size:14.5px;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.x-name{display:inline-flex;align-items:center;gap:4px;max-width:100%;color:inherit;text-decoration:none;border-radius:4px;outline:none;transition:color 150ms var(--ease)}
+.x-name::after{content:"\2197";font-family:var(--mono);font-size:.72em;line-height:1;color:var(--dim);transform:translateY(-.06em);transition:transform 160ms var(--ease),color 150ms ease}
+.x-name:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .x-name:hover{color:#0f1419}
+  .x-name:hover::after{color:var(--pink);transform:translate(1px,-1px)}
+}
+.x-name:active::after{transform:translate(1px,-1px) scale(.94)}
 .psub{font-size:12.5px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tok{display:flex;justify-content:flex-end;white-space:nowrap}
 .tok b{font-size:14.5px;font-variant-numeric:tabular-nums;font-weight:620;color:var(--ink);letter-spacing:-.01em}
@@ -198,6 +206,7 @@ button{font:inherit;color:inherit}
 .you-name{width:100%;height:42px;padding:0 12px;border-radius:11px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font:600 13.5px/1 var(--sans);outline:none;transition:border-color .15s ease,box-shadow .15s ease}
 .you-name::placeholder{color:var(--dim);font-weight:500}
 .you-name:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(21,23,28,.08)}
+.you-name[aria-invalid="true"]{border-color:#b42318;box-shadow:0 0 0 3px rgba(180,35,24,.08)}
 .you-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
 .you-stat{padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:#fff;min-width:0}
 .you-stat span{display:block;font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:2px;font-weight:500}
@@ -429,15 +438,15 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
               <div class="you-rank" id="youRank">#—</div>
               <p class="you-sub" id="youSub"></p>
               <div class="you-name-wrap">
-                <label for="playerName">Display name on the board</label>
-                <input id="playerName" class="you-name" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Your handle">
+                <label for="playerName">X username (optional)</label>
+                <input id="playerName" class="you-name" type="text" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username">
               </div>
               <div class="you-stats" id="youStats"></div>
               <div class="you-actions">
                 <button type="button" class="copy-btn js-copy-card">Copy score card</button>
                 <button type="button" class="btn-ghost js-clear-you">Remove me</button>
               </div>
-              <p class="you-note">Post it to the board from your deck’s Share card.</p>
+              <p class="you-note">Post it to the board from your deck’s Ending card.</p>
             </div>
           </div>
         </div>
@@ -462,7 +471,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
 <script>
 (function(){
   'use strict';
-  var BOARD = [{"rank":1,"name":"cache_goblin","tokens":1284000000000,"tokens_label":"1.28T","tokens_exact":"1,284,000,000,000","sessions":9412,"sessions_label":"9,412","active_days":318,"top_tool":"Claude Code","top_model":"claude-sonnet-4-6","persona":"Cache Whisperer","country":"US","is_you":false},{"rank":2,"name":"codex_cowboy","tokens":1041500000000,"tokens_label":"1.04T","tokens_exact":"1,041,500,000,000","sessions":7218,"sessions_label":"7,218","active_days":301,"top_tool":"Codex","top_model":"gpt-5.5","persona":"Delegator","country":"US","is_you":false},{"rank":3,"name":"midnight_merger","tokens":842300000000,"tokens_label":"842.3B","tokens_exact":"842,300,000,000","sessions":5106,"sessions_label":"5,106","active_days":288,"top_tool":"Codex","top_model":"gpt-5.2-codex","persona":"Night Owl","country":"DE","is_you":false},{"rank":4,"name":"sonnet_swan","tokens":612800000000,"tokens_label":"612.8B","tokens_exact":"612,800,000,000","sessions":4480,"sessions_label":"4,480","active_days":344,"top_tool":"Claude Code","top_model":"claude-sonnet-4-6","persona":"Marathoner","country":"GB","is_you":false},{"rank":5,"name":"token_gremlin","tokens":488200000000,"tokens_label":"488.2B","tokens_exact":"488,200,000,000","sessions":6023,"sessions_label":"6,023","active_days":271,"top_tool":"OpenCode","top_model":"gpt-5.5","persona":"Model-Hopper","country":"SG","is_you":false},{"rank":6,"name":"opus_of_the_day","tokens":371900000000,"tokens_label":"371.9B","tokens_exact":"371,900,000,000","sessions":3190,"sessions_label":"3,190","active_days":234,"top_tool":"Claude Code","top_model":"claude-opus-4-6","persona":"Finisher","country":"JP","is_you":false},{"rank":7,"name":"prompt_wrangler","tokens":294600000000,"tokens_label":"294.6B","tokens_exact":"294,600,000,000","sessions":2874,"sessions_label":"2,874","active_days":265,"top_tool":"Cursor","top_model":"claude-sonnet-4-6","persona":"Homebody","country":"CA","is_you":false},{"rank":8,"name":"context_window","tokens":233400000000,"tokens_label":"233.4B","tokens_exact":"233,400,000,000","sessions":2601,"sessions_label":"2,601","active_days":196,"top_tool":"OpenCode","top_model":"gpt-5.2-codex","persona":"Weekend Warrior","country":"IN","is_you":false},{"rank":9,"name":"aider_abider","tokens":188700000000,"tokens_label":"188.7B","tokens_exact":"188,700,000,000","sessions":1988,"sessions_label":"1,988","active_days":221,"top_tool":"Aider","top_model":"gpt-5.5","persona":"Finisher","country":"AU","is_you":false},{"rank":10,"name":"gemini_gremlin","tokens":142300000000,"tokens_label":"142.3B","tokens_exact":"142,300,000,000","sessions":1510,"sessions_label":"1,510","active_days":174,"top_tool":"Gemini CLI","top_model":"gemini-3-pro","persona":"Model-Hopper","country":"BR","is_you":false},{"rank":11,"name":"pixel_pilot","tokens":96500000000,"tokens_label":"96.5B","tokens_exact":"96,500,000,000","sessions":1204,"sessions_label":"1,204","active_days":202,"top_tool":"Codex","top_model":"gpt-5.5","persona":"Delegator","country":"NL","is_you":false},{"rank":12,"name":"cache_me_if_you_can","tokens":58900000000,"tokens_label":"58.9B","tokens_exact":"58,900,000,000","sessions":806,"sessions_label":"806","active_days":158,"top_tool":"Claude Code","top_model":"claude-haiku-4-5","persona":"Cache Whisperer","country":"FR","is_you":false}];
+  var BOARD = [{"rank":1,"name":"cache_goblin","x_handle":"","x_url":"","tokens":1284000000000,"tokens_label":"1.28T","tokens_exact":"1,284,000,000,000","sessions":9412,"sessions_label":"9,412","active_days":318,"top_tool":"Claude Code","top_model":"claude-sonnet-4-6","persona":"Cache Whisperer","country":"US","is_you":false},{"rank":2,"name":"codex_cowboy","x_handle":"","x_url":"","tokens":1041500000000,"tokens_label":"1.04T","tokens_exact":"1,041,500,000,000","sessions":7218,"sessions_label":"7,218","active_days":301,"top_tool":"Codex","top_model":"gpt-5.5","persona":"Delegator","country":"US","is_you":false},{"rank":3,"name":"midnight_merger","x_handle":"","x_url":"","tokens":842300000000,"tokens_label":"842.3B","tokens_exact":"842,300,000,000","sessions":5106,"sessions_label":"5,106","active_days":288,"top_tool":"Codex","top_model":"gpt-5.2-codex","persona":"Night Owl","country":"DE","is_you":false},{"rank":4,"name":"sonnet_swan","x_handle":"","x_url":"","tokens":612800000000,"tokens_label":"612.8B","tokens_exact":"612,800,000,000","sessions":4480,"sessions_label":"4,480","active_days":344,"top_tool":"Claude Code","top_model":"claude-sonnet-4-6","persona":"Marathoner","country":"GB","is_you":false},{"rank":5,"name":"token_gremlin","x_handle":"","x_url":"","tokens":488200000000,"tokens_label":"488.2B","tokens_exact":"488,200,000,000","sessions":6023,"sessions_label":"6,023","active_days":271,"top_tool":"OpenCode","top_model":"gpt-5.5","persona":"Model-Hopper","country":"SG","is_you":false},{"rank":6,"name":"opus_of_the_day","x_handle":"","x_url":"","tokens":371900000000,"tokens_label":"371.9B","tokens_exact":"371,900,000,000","sessions":3190,"sessions_label":"3,190","active_days":234,"top_tool":"Claude Code","top_model":"claude-opus-4-6","persona":"Finisher","country":"JP","is_you":false},{"rank":7,"name":"prompt_wrangler","x_handle":"","x_url":"","tokens":294600000000,"tokens_label":"294.6B","tokens_exact":"294,600,000,000","sessions":2874,"sessions_label":"2,874","active_days":265,"top_tool":"Cursor","top_model":"claude-sonnet-4-6","persona":"Homebody","country":"CA","is_you":false},{"rank":8,"name":"context_window","x_handle":"","x_url":"","tokens":233400000000,"tokens_label":"233.4B","tokens_exact":"233,400,000,000","sessions":2601,"sessions_label":"2,601","active_days":196,"top_tool":"OpenCode","top_model":"gpt-5.2-codex","persona":"Weekend Warrior","country":"IN","is_you":false},{"rank":9,"name":"aider_abider","x_handle":"","x_url":"","tokens":188700000000,"tokens_label":"188.7B","tokens_exact":"188,700,000,000","sessions":1988,"sessions_label":"1,988","active_days":221,"top_tool":"Aider","top_model":"gpt-5.5","persona":"Finisher","country":"AU","is_you":false},{"rank":10,"name":"gemini_gremlin","x_handle":"","x_url":"","tokens":142300000000,"tokens_label":"142.3B","tokens_exact":"142,300,000,000","sessions":1510,"sessions_label":"1,510","active_days":174,"top_tool":"Gemini CLI","top_model":"gemini-3-pro","persona":"Model-Hopper","country":"BR","is_you":false},{"rank":11,"name":"pixel_pilot","x_handle":"","x_url":"","tokens":96500000000,"tokens_label":"96.5B","tokens_exact":"96,500,000,000","sessions":1204,"sessions_label":"1,204","active_days":202,"top_tool":"Codex","top_model":"gpt-5.5","persona":"Delegator","country":"NL","is_you":false},{"rank":12,"name":"cache_me_if_you_can","x_handle":"","x_url":"","tokens":58900000000,"tokens_label":"58.9B","tokens_exact":"58,900,000,000","sessions":806,"sessions_label":"806","active_days":158,"top_tool":"Claude Code","top_model":"claude-haiku-4-5","persona":"Cache Whisperer","country":"FR","is_you":false}];
   var DEMO = true;
   var UPDATED = "2026-12-17";
   var AV_ART = {"heads":[["...........","...........","...XXXXX...","..XXXXXXX..",".XXXXXXXXX.","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX",".XXXXXXXXX.","..XXXXXXX.."],["...........","...........",".XXXXXXXXX.","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX",".XXXXXXXXX."],["...........","..X.....X..",".XXX...XXX.",".XXXXXXXXX.","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX",".XXXXXXXXX."],["...........","...........","..XXXXXXX..",".XXXXXXXXX.","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","XXXXXXXXXXX","..XXXXXXX.."]],"eyes":[[[4,2],[4,3],[5,2],[5,3],[4,7],[4,8],[5,7],[5,8]],[[4,3],[5,3],[4,7],[5,7]],[[5,2],[5,3],[5,7],[5,8]],[[4,2],[4,3],[5,2],[5,3],[5,7],[5,8]],[[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[4,8],[5,2],[5,3],[5,4],[5,5],[5,6],[5,7],[5,8]]],"mouths":[[],[[7,4],[7,5],[7,6]],[[7,3],[7,7],[8,4],[8,5],[8,6]],[[8,4],[8,5],[8,6],[9,4],[9,5],[9,6]],[[7,3],[7,4],[7,5],[7,6],[7,7]]],"tops":[[],[[0,4],[0,5],[0,6],[1,5]],[[0,3],[0,4],[0,6],[0,7],[1,5]],[[0,2],[0,5],[0,8],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8]],[[0,3],[0,4],[0,5],[0,6],[0,7]]],"palette":[["#E8F0FF","#2F5BD3"],["#EFEAFF","#6741D9"],["#E4F6EC","#1A7F4B"],["#FFEEDD","#D9621A"],["#FFE8F0","#D6336C"],["#E3F5F7","#0B7F8A"],["#FBF3D5","#9C7400"],["#ECEEF3","#3A4150"]]};
@@ -479,6 +488,15 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   var live = document.getElementById('live');
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function normXHandle(v){ return String(v == null ? '' : v).replace(/^[\s@]+/, '').replace(/\s+$/, ''); }
+  function validXHandle(v){ return /^[A-Za-z0-9_]{1,15}$/.test(String(v || '')); }
+  function xUrlFor(v){ var h = normXHandle(v); return (h && validXHandle(h)) ? 'https://x.com/' + encodeURIComponent(h) : ''; }
+  function xNameHtml(e){
+    var nm = esc(e && e.name);
+    var url = e && e.x_url;
+    if(!url) return nm;
+    return '<a class="x-name" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow" aria-label="' + esc((e && e.name) || '') + ' on X (opens in a new tab)">' + nm + '</a>';
+  }
   function fmtTok(n){
     n = Number(n) || 0;
     if(n >= 1e12) return (n / 1e12).toFixed(2) + 'T';
@@ -518,10 +536,14 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
       '<svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><g fill="' + esc(pal[1]) + '">' + rects + '</g></svg></span>';
   }
   function normalize(e){
+    var xh = normXHandle(e && e.x_handle);
+    if(xh && !validXHandle(xh)) xh = '';
+    var nm = e.name || (xh ? '@' + xh : 'anonymous');
     return {
-      name: e.name || 'anonymous', tokens: Number(e.tokens) || 0, sessions: Number(e.sessions) || 0,
+      name: nm, tokens: Number(e.tokens) || 0, sessions: Number(e.sessions) || 0,
       active_days: Number(e.active_days) || 0, top_tool: e.top_tool || 'Unknown', top_model: e.top_model || 'unknown',
-      persona: e.persona || 'Mystery', country: e.country || '', is_you: !!e.is_you
+      persona: e.persona || 'Mystery', country: e.country || '', is_you: !!e.is_you,
+      x_handle: xh, x_url: xh ? 'https://x.com/' + encodeURIComponent(xh) : ''
     };
   }
   function matches(e, f){
@@ -545,7 +567,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
       var e = list[idx];
       html += '<article class="podium-col p' + rank + '">' +
         avatarHtml(e, 'ava-lg') +
-        '<h3 class="podium-name">' + esc(e.name) + (e.country ? '<span class="cc">' + esc(e.country) + '</span>' : '') + '</h3>' +
+        '<h3 class="podium-name">' + xNameHtml(e) + (e.country ? '<span class="cc">' + esc(e.country) + '</span>' : '') + '</h3>' +
         '<p class="podium-tokens">' + fmtTok(e.tokens) + ' tokens</p>' +
         '<div class="podium-step"><span>' + rank + '</span></div>' +
       '</article>';
@@ -556,7 +578,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
     return '<li class="board-row' + (e.is_you ? ' you' : '') + '">' +
       '<span class="rank">' + (rank < 10 ? '0' : '') + rank + '</span>' +
       '<span class="player">' + avatarHtml(e, '') +
-        '<span class="who"><span class="pname">' + esc(e.name) + (e.country ? '<span class="cc">' + esc(e.country) + '</span>' : '') + '</span>' +
+        '<span class="who"><span class="pname">' + xNameHtml(e) + (e.country ? '<span class="cc">' + esc(e.country) + '</span>' : '') + '</span>' +
         '<span class="psub">' + esc(e.top_tool) + ' · ' + esc(e.persona) + '</span></span>' +
       '</span>' +
       '<span class="tok"><b title="' + esc(fmtInt(e.tokens)) + ' tokens">' + fmtTok(e.tokens) + '</b></span>' +
@@ -616,7 +638,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   var youRank = document.getElementById('youRank'), youSub = document.getElementById('youSub'), youStats = document.getElementById('youStats');
   var playerName = document.getElementById('playerName');
   var cardBtn = document.querySelector('.js-copy-card'), clearBtn = document.querySelector('.js-clear-you');
-  var youEntry = null, cardTimer = 0;
+  var youEntry = null, cardTimer = 0, youBaseName = 'You';
 
   function setError(msg){ if(!dropError) return; dropError.hidden = !msg; dropError.textContent = msg || ''; }
   function extractEntry(d){
@@ -632,17 +654,22 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
     if(d.player && typeof d.player.name === 'string'){
       displayName = d.player.name.replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 32);
     }
-    return normalize({
-      name: displayName || 'You', tokens: t.tokens, sessions: t.sessions, active_days: t.active_days,
+    var xh = normXHandle(d.player && d.player.x_handle);
+    if(xh && !validXHandle(xh)) xh = '';
+    var entry = normalize({
+      name: xh ? '@' + xh : (displayName || 'You'), x_handle: xh, tokens: t.tokens, sessions: t.sessions, active_days: t.active_days,
       top_tool: topTool, top_model: tm ? tm.name : 'unknown', persona: persona,
       country: '', is_you: true
     });
+    entry._fallback = displayName || (xh ? '@' + xh : 'You');
+    return entry;
   }
   function showYou(entry, rank){
     youEntry = entry;
+    youBaseName = entry._fallback || entry.name || 'You';
     youRank.textContent = '#' + rank;
     youSub.textContent = 'of ' + BOARD.length + (BOARD.length === 1 ? ' player' : ' players') + (DEMO ? ' on the demo roster' : '');
-    if(playerName) playerName.value = (entry.name && entry.name !== 'You') ? entry.name : '';
+    if(playerName) playerName.value = entry.x_handle || '';
     youStats.innerHTML =
       '<div class="you-stat"><span>Tokens</span><b title="' + esc(fmtInt(entry.tokens)) + '">' + esc(fmtTok(entry.tokens)) + '</b></div>' +
       '<div class="you-stat"><span>Sessions</span><b>' + esc(fmtInt(entry.sessions)) + '</b></div>' +
@@ -696,14 +723,24 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:24px 0 34px}
   }
   if(playerName) playerName.addEventListener('input', function(){
     if(!youEntry) return;
-    var nm = String(playerName.value || '').replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 32) || 'You';
-    youEntry.name = nm;
+    var raw = normXHandle(playerName.value);
+    if(raw && !validXHandle(raw)){ playerName.setAttribute('aria-invalid', 'true'); return; }
+    playerName.removeAttribute('aria-invalid');
+    if(raw){
+      youEntry.x_handle = raw;
+      youEntry.x_url = xUrlFor(raw);
+      youEntry.name = '@' + raw;
+    } else {
+      youEntry.x_handle = '';
+      youEntry.x_url = '';
+      youEntry.name = youBaseName || 'You';
+    }
     BOARD = BOARD.map(function(e){ return e.is_you ? youEntry : e; });
     renderBoard();
   });
   if(cardBtn) cardBtn.addEventListener('click', function(){
     if(!youEntry) return;
-    var card = { name: youEntry.name, tokens: youEntry.tokens, sessions: youEntry.sessions, active_days: youEntry.active_days, top_tool: youEntry.top_tool, top_model: youEntry.top_model, persona: youEntry.persona };
+    var card = { name: youEntry.name, x_handle: youEntry.x_handle || '', tokens: youEntry.tokens, sessions: youEntry.sessions, active_days: youEntry.active_days, top_tool: youEntry.top_tool, top_model: youEntry.top_model, persona: youEntry.persona };
     Promise.resolve(copyText(JSON.stringify(card))).then(function(ok){
       var okk = ok !== false;
       cardBtn.textContent = okk ? 'Copied ✓' : 'Press ⌘/Ctrl+C';

@@ -789,6 +789,11 @@ def build_persona(d, X):
     return slide("slide-persona", traits[0]["name"].rstrip("."), "persona", {"first": first, "traits": trs, "persona_word": plural(len(trs), "persona")})
 
 
+def clean_x_handle(value):
+    raw = re.sub(r"^@+", "", str(value or "").strip())
+    return raw if re.fullmatch(r"[A-Za-z0-9_]{1,15}", raw) else ""
+
+
 def make_board(d):
     board_api = leaderboard_api_base()
     if not board_api:
@@ -797,9 +802,11 @@ def make_board(d):
     tms = d["leaderboards"].get("top_models") or []
     traits = (d.get("persona") or {}).get("traits") or []
     bt0 = bt[ids[0]] if ids else {}
+    player = d.get("player") or {}
     return {
         "url": board_api.rstrip("/") + "/leaderboard",
-        "name": str(((d.get("player") or {}).get("name") or "")).strip()[:32],
+        "name": str((player.get("name") or "")).strip()[:32],
+        "x_handle": clean_x_handle(player.get("x_handle")),
         "tokens": int(t.get("tokens") or 0),
         "sessions": int(t.get("sessions") or 0),
         "active_days": int(t.get("active_days") or 0),

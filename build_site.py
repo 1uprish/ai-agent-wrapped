@@ -187,13 +187,21 @@ def fmt_tokens(n):
     return str(int(round(n)))
 
 
+def clean_x_handle(value):
+    raw = re.sub(r"^@+", "", str(value or "").strip())
+    return raw if re.fullmatch(r"[A-Za-z0-9_]{1,15}", raw) else ""
+
+
 def format_entry(e, rank):
     tokens = int(e.get("tokens") or 0)
-    name = e.get("name") or "anonymous"
+    x_handle = clean_x_handle(e.get("x_handle"))
+    name = e.get("name") or ("@" + x_handle if x_handle else "anonymous")
     avatar_bg, avatar_fg, avatar_markup = avatar_svg(name)
     return {
         "rank": rank,
         "name": name,
+        "x_handle": x_handle,
+        "x_url": ("https://x.com/" + x_handle) if x_handle else "",
         "avatar_bg": avatar_bg,
         "avatar_fg": avatar_fg,
         "avatar_svg": avatar_markup,

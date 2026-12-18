@@ -614,6 +614,12 @@
   function wrappedCleanName(raw){
     return String(raw == null ? '' : raw).replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 32);
   }
+  function wrappedXHandle(raw){
+    return String(raw == null ? '' : raw).replace(/[\x00-\x1f\x7f]/g, '').trim().replace(/^@+/, '');
+  }
+  function wrappedXHandleValid(raw){
+    return /^[A-Za-z0-9_]{1,15}$/.test(wrappedXHandle(raw));
+  }
   function wrappedFirstName(raw){
     var clean = wrappedCleanName(raw);
     if(!clean) return '';
@@ -668,5 +674,7 @@
       if(EXTRA.reel.summary) EXTRA.reel.summary.name = disp;
     }
     if(EXTRA && EXTRA.board && EXTRA.board.payload) EXTRA.board.payload.name = full;
+    var ni = document.getElementById('nameInput');
+    if(ni && document.activeElement !== ni) ni.value = full;
     return { full: full, display: disp };
   }

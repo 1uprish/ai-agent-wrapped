@@ -990,7 +990,7 @@
   idx = m0 ? Math.max(0, Math.min(slides.length - 1, parseInt(m0[1], 10) - 1)) : 0;
   go(idx, {instant:true, force:true});
 
-  // ---------- live leaderboard rank + post + inline name edit (only when a hosted board API is configured)
+  // ---------- live leaderboard rank + X-username post + inline name edit (only when a hosted board API is configured)
   (function(){
     var B = EXTRA.board; if(!B || !B.api || !B.payload) return;
     var boardEl = document.getElementById('endingBoard');
@@ -1000,38 +1000,47 @@
     var statusEl = document.getElementById('boardStatus') || document.getElementById('shareStatus');
     var subEl = document.getElementById('boardSub');
     var nameEdit = document.getElementById('nameEdit'), nameRow = document.getElementById('endingNameRow');
-    var initialName = wrappedCleanName((input && input.value) || B.payload.name || '');
+    var nameInput = document.getElementById('nameInput'), endingMeta = document.getElementById('endingMeta');
+    var initialName = wrappedCleanName(B.payload.name || '');
     var storeBase = 'ai-agent-wrapped-' + META.year + '-' + TOT.tokens;
     var nameKey = storeBase + '-name-' + initialName;
+    var handleKey = storeBase + '-x-' + initialName;
     var boardKey = storeBase + '-board-' + initialName;
-    var postedActive = false, liveEntries = null;
+    var postedActive = false, liveEntries = null, editingName = false;
     function say(t){ if(statusEl) statusEl.textContent = t; }
     function readStore(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
     function writeStore(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
-    function currentName(){ return wrappedCleanName(input ? input.value : (B.payload.name || '')); }
+    function currentHandle(){ return wrappedXHandle(input ? input.value : ''); }
+    function validHandle(){ var h = currentHandle(); return h && wrappedXHandleValid(h) ? h : ''; }
+    function currentFallbackName(){ return wrappedCleanName(B.payload.name || ''); }
+    function postedName(handle){ return handle ? '@' + handle : currentFallbackName(); }
     function setInvalid(on){ if(!input) return; if(on) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
-    if(input && !input.value && B.payload.name) input.value = B.payload.name;
-    var savedName = readStore(nameKey);
-    if(savedName != null && input) input.value = savedName;
-    applyWrappedName(input ? input.value : (B.payload.name || ''));
+    applyWrappedName(readStore(nameKey) != null ? readStore(nameKey) : initialName);
+    if(input && B.payload.x_handle) input.value = wrappedXHandle(B.payload.x_handle);
+    if(input){ var savedHandle = readStore(handleKey); if(savedHandle != null) input.value = savedHandle; }
     if(!btn) return;
 
     function computeProjection(entries){
       var ours = Number(B.payload.tokens) || 0;
-      var name = currentName(), key = name.toLowerCase();
+      var h = validHandle(), f = currentFallbackName();
+      var key = (h || f.replace(/^@+/, '')).toLowerCase();
+      var name = h ? '@' + h : f;
       var list = [];
       for(var i = 0; i < entries.length; i++){
-        list.push({ name: String(entries[i].name == null ? '' : entries[i].name), tokens: Number(entries[i].tokens) || 0, mine: false });
+        var en = String(entries[i].name == null ? '' : entries[i].name);
+        var eh = wrappedXHandle(entries[i].x_handle);
+        var ek = (eh && wrappedXHandleValid(eh) ? eh : en.replace(/^@+/, '')).toLowerCase();
+        list.push({ name: en, x_handle: eh || '', tokens: Number(entries[i].tokens) || 0, mine: false, k: ek });
       }
       var mine = null;
       if(key){
-        for(var k = 0; k < list.length; k++){ if(list[k].name.toLowerCase() === key){ mine = list[k]; break; } }
+        for(var j = 0; j < list.length; j++){ if(list[j].k === key){ mine = list[j]; break; } }
       }
       if(mine && mine.tokens >= ours){
-        // the board keeps an existing higher score for the same handle
+        // the board keeps an existing higher score for the same username
       } else {
         if(mine) list = list.filter(function(e){ return e !== mine; });
-        mine = { name: name, tokens: ours, mine: true };
+        mine = { name: name, x_handle: h || '', tokens: ours, mine: true, k: key };
         list.push(mine);
       }
       list.sort(function(a, b){ return (b.tokens - a.tokens) || String(a.name).localeCompare(String(b.name)); });
@@ -1050,9 +1059,35 @@
     function updateProjection(){
       if(postedActive || !liveEntries) return;
       var pr = computeProjection(liveEntries);
-      if(pr) setRank(pr.rank, pr.total, false, !!currentName());
+      if(pr) setRank(pr.rank, pr.total, false, !!(validHandle() || currentFallbackName()));
     }
-    function showPosted(rank, total, save, who){
+    function startNameEdit(){
+      if(postedActive || !nameInput) return;
+      editingName = true;
+      if(endingMeta) endingMeta.classList.add('is-editing');
+      nameInput.hidden = false;
+      nameInput.value = wrappedCleanName((WRAPPED.player && WRAPPED.player.name) || B.payload.name || '');
+      nameInput.focus();
+      try{ nameInput.select(); }catch(e){}
+    }
+    function finishNameEdit(save){
+      if(!editingName) return;
+      editingName = false;
+      if(save && nameInput){
+        var res = applyWrappedName(nameInput.value);
+        writeStore(nameKey, res.full);
+        nameInput.value = res.full;
+        if(!postedActive){
+          updateProjection();
+          if(!validHandle() && !currentFallbackName()) say('Add an X username to post to the board.');
+          else if(validHandle() || currentFallbackName()) say('');
+        }
+      }
+      if(nameInput) nameInput.hidden = true;
+      if(endingMeta) endingMeta.classList.remove('is-editing');
+    }
+    function showPosted(rank, total, save, who, handle){
+      if(editingName) finishNameEdit(false);
       postedActive = true;
       setRank(rank, total, true, true);
       if(row) row.hidden = true;
@@ -1060,32 +1095,31 @@
       if(nameEdit) nameEdit.hidden = true;
       if(nameRow) nameRow.hidden = true;
       say('Posted · #' + rank + ' of ' + (Number(total) || 1) + ' on the board');
-      if(save) writeStore(boardKey, JSON.stringify({ rank: rank, total: total, name: who || currentName() }));
+      if(save) writeStore(boardKey, JSON.stringify({ rank: rank, total: total, name: who || postedName(validHandle()), x_handle: handle || '' }));
     }
     var savedPosted = null;
     try{ savedPosted = JSON.parse(readStore(boardKey) || 'null'); }catch(e){ savedPosted = null; }
-    if(savedPosted && savedPosted.rank) showPosted(savedPosted.rank, savedPosted.total || 1, false, savedPosted.name);
+    if(savedPosted && savedPosted.rank) showPosted(savedPosted.rank, savedPosted.total || 1, false, savedPosted.name, savedPosted.x_handle || '');
 
     if(input){
       input.addEventListener('input', function(){
-        setInvalid(false);
-        var res = applyWrappedName(input.value);
-        writeStore(nameKey, res.full);
-        if(!postedActive){
-          updateProjection();
-          if(!res.full) say('Add a name to post to the board — it updates your whole wrap.');
-          else say('');
+        var rawH = wrappedXHandle(input.value);
+        writeStore(handleKey, rawH);
+        if(postedActive) return;
+        if(rawH && !wrappedXHandleValid(rawH)){
+          setInvalid(true); say('X usernames use letters, numbers and _ (1–15).'); return;
         }
+        setInvalid(false);
+        updateProjection();
+        if(!rawH && !currentFallbackName()) say('Add an X username to post to the board.');
+        else say('');
       });
       input.addEventListener('blur', function(){
         if(postedActive) return;
-        var clean = wrappedCleanName(input.value);
-        if(input.value !== clean){
-          input.value = clean;
-          var res2 = applyWrappedName(clean);
-          writeStore(nameKey, res2.full);
-          updateProjection();
-        }
+        var rawH = wrappedXHandle(input.value);
+        if(!rawH){ input.value = ''; writeStore(handleKey, ''); setInvalid(false); updateProjection(); if(!currentFallbackName()) say('Add an X username to post to the board.'); else say(''); return; }
+        if(wrappedXHandleValid(rawH)){ input.value = rawH; writeStore(handleKey, rawH); setInvalid(false); updateProjection(); say(''); return; }
+        setInvalid(true); say('X usernames use letters, numbers and _ (1–15).');
       });
       input.addEventListener('keydown', function(e){
         if(e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); post(); return; }
@@ -1093,33 +1127,36 @@
         if(e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'Home' || e.key === 'End' || e.key === ' '){ e.stopPropagation(); }
       });
     }
-    if(nameEdit){
-      nameEdit.addEventListener('click', function(e){
-        e.stopPropagation();
-        if(postedActive || !input) return;
-        input.focus();
-        try{ input.select(); }catch(err){}
-        try{ input.scrollIntoView({ block: 'nearest' }); }catch(err){}
-        if(!currentName()) say('Pick a name to post to the board — it updates your whole wrap.');
-        else say('Edit your name above — it updates your whole wrap.');
+    if(nameEdit) nameEdit.addEventListener('click', function(e){ e.stopPropagation(); if(postedActive) return; startNameEdit(); });
+    if(nameInput){
+      nameInput.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); finishNameEdit(true); return; }
+        if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); finishNameEdit(false); return; }
+        if(e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'Home' || e.key === 'End' || e.key === ' '){ e.stopPropagation(); }
       });
+      nameInput.addEventListener('blur', function(){ if(editingName) finishNameEdit(true); });
     }
     function post(){
       if(postedActive) return;
-      var name = currentName();
-      if(!name){ setInvalid(true); say('Pick a name to post to the board'); if(input) input.focus(); return; }
-      if(name.length < 2){ setInvalid(true); say('Use at least 2 characters for your name'); if(input) input.focus(); return; }
+      var rawH = wrappedXHandle(input ? input.value : '');
+      var handle = '';
+      if(rawH){
+        if(!wrappedXHandleValid(rawH)){ setInvalid(true); say('X usernames use letters, numbers and _ (1–15).'); if(input) input.focus(); return; }
+        handle = rawH;
+      } else if(input) input.value = '';
+      var name = handle ? '@' + handle : currentFallbackName();
+      if(!handle && (!name || name.length < 2)){ setInvalid(true); say('Add an X username to post to the board.'); if(input) input.focus(); return; }
       if(btn.disabled) return;
       setInvalid(false);
       btn.disabled = true; if(btnLabel) btnLabel.textContent = 'Posting…';
       if(input) input.disabled = true;
       say('Posting your score to the leaderboard…');
-      var body = { name: name, tokens: B.payload.tokens, sessions: B.payload.sessions, active_days: B.payload.active_days, top_tool: B.payload.top_tool, top_model: B.payload.top_model, persona: B.payload.persona };
+      var body = { name: name, x_handle: handle, tokens: B.payload.tokens, sessions: B.payload.sessions, active_days: B.payload.active_days, top_tool: B.payload.top_tool, top_model: B.payload.top_model, persona: B.payload.persona };
       fetch(String(B.api).replace(/\/$/, '') + '/api/score', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
         .then(function(res){
           if(!res.ok || !res.j || !res.j.ok) throw new Error((res.j && res.j.error) || 'failed');
-          showPosted(res.j.rank, res.j.total || 1, true, name);
+          showPosted(res.j.rank, res.j.total || 1, true, name, handle);
         })
         .catch(function(err){
           if(postedActive) return;
